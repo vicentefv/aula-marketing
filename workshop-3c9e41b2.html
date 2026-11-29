@@ -2906,10 +2906,10 @@ window.ACT={
  wsala:{wk:true,type:'lobby',t:'Sala do workshop'},
  entrega:{wk:true,type:'deliver',t:'O trabalho da equipa',steps:[
   {t:'O brief',brief:1,s:'O que vos saiu nos dados. Toquem numa opção ou escrevam a vossa.',f:[
-   {k:'marca',l:'Marca',ph:'Pizzaria',opts:['Pastelaria','Pizzaria','Restaurante','Supermercado do bairro','Ginásio','Cabeleireiro','Loja de roupa','Loja de desporto','Loja de telemóveis','Escola de condução']},
-   {k:'heroi',l:'Herói da história',ph:'Estudante universitário',opts:['Estudante universitário','Estudante do secundário','Jovem no primeiro emprego','Trabalhador de escritório','Mãe com filhos pequenos','Pai com filhos pequenos','Casal jovem','Pessoa que vive sozinha','Pessoa reformada','Turista em Lisboa']},
-   {k:'conflito',l:'Conflito',ph:'Falta de tempo',opts:['Falta de tempo','Pouco dinheiro','Cansaço','Stress','Não sabe escolher','Falta de motivação','Sente-se sozinho','Mudou de cidade','Come mal','Dorme mal']},
-   {k:'canal',l:'Canal',ph:'Reel no Instagram',opts:['TikTok','Reel no Instagram','Stories no Instagram','Post no Instagram','Anúncio no Instagram','YouTube Shorts','Vídeo no YouTube','Post no Facebook','Email','WhatsApp']}]},
+   {k:'marca',l:'Marca',ph:'Pizzaria',opts:['Pastelaria', 'Pizzaria', 'Restaurante', 'Supermercado do bairro', 'Ginásio', 'Cabeleireiro', 'Loja de roupa', 'Loja de desporto', 'Loja de telemóveis', 'Escola de condução']},
+   {k:'heroi',l:'Herói da história',ph:'Estudante universitário',opts:['Trabalhador de escritório', 'Estudante universitário', 'Pessoa reformada', 'Mãe com filhos pequenos', 'Casal jovem', 'Pai com filhos pequenos', 'Jovem no primeiro emprego', 'Grupo de amigos', 'Turista em Lisboa', 'Família com filhos', 'Pessoa que vive sozinha', 'Estudante do secundário']},
+   {k:'conflito',l:'Conflito',ph:'Pouco dinheiro',opts:['Não toma o pequeno-almoço', 'Falta de tempo de manhã', 'Pouco dinheiro', 'Quer um lanche rápido', 'Quer um sítio para conversar', 'Chega tarde a casa', 'Sem vontade de cozinhar', 'Não sabe onde jantar', 'Quer jantar com amigos', 'Pouco tempo para almoçar', 'Não sabe onde comer', 'Saudades de comida caseira', 'Quer celebrar uma data', 'Falta de tempo para compras', 'Esquece-se sempre de algo', 'Não gosta de filas', 'Quer comer melhor', 'Falta de motivação', 'Falta de tempo', 'Stress', 'Quer perder peso', 'Vergonha de começar', 'Tem uma entrevista de emprego', 'Vai a um casamento', 'Não gosta do cabelo', 'Não sabe o que vestir', 'Vem aí o inverno', 'Tem uma festa', 'Quer começar a correr', 'Não sabe que ténis escolher', 'Quer ficar em forma', 'Telemóvel partido', 'A bateria não dura', 'Não percebe de tecnologia', 'Não sabe que telemóvel escolher', 'Medo de conduzir', 'Depende dos transportes', 'Chumbou no exame']},
+   {k:'canal',l:'Canal',ph:'Reel no Instagram',opts:['TikTok', 'Reel no Instagram', 'Stories no Instagram', 'Post no Instagram', 'Anúncio no Instagram', 'YouTube Shorts', 'Vídeo no YouTube', 'Post no Facebook', 'Email', 'WhatsApp']}]},
   {t:'A persona',ctx:['heroi','conflito'],s:'A pessoa por trás do herói. Escrevam como se a conhecessem.',f:[
    {k:'pnome',l:'Nome e idade',ph:'Inês, 19 anos'},
    {k:'pdor',l:'Que problema tem no dia a dia?',ph:'Mudou-se para Lisboa e ainda não conhece ninguém no curso.',ta:1},
@@ -2938,6 +2938,9 @@ window.ACT={
  votacao:{wk:true,type:'rate',t:'Votação dos pitches',pitch:120,
   crit:[['História','Prendeu-nos do início ao fim.'],['Gancho e peça','Parávamos o scroll para ver.'],['Apresentação','Clara e convincente.']]}
 };
+/* workshop: cada marca tem os seus heróis e conflitos, para o sorteio fazer sempre sentido */
+window.WK_BRIEF={'Pastelaria':{h:["Trabalhador de escritório", "Estudante universitário", "Pessoa reformada", "Mãe com filhos pequenos", "Casal jovem"],c:["Não toma o pequeno-almoço", "Falta de tempo de manhã", "Pouco dinheiro", "Quer um lanche rápido", "Quer um sítio para conversar"]},'Pizzaria':{h:["Estudante universitário", "Casal jovem", "Pai com filhos pequenos", "Jovem no primeiro emprego", "Grupo de amigos"],c:["Pouco dinheiro", "Chega tarde a casa", "Sem vontade de cozinhar", "Não sabe onde jantar", "Quer jantar com amigos"]},'Restaurante':{h:["Casal jovem", "Trabalhador de escritório", "Turista em Lisboa", "Família com filhos", "Pessoa reformada"],c:["Pouco tempo para almoçar", "Não sabe onde comer", "Saudades de comida caseira", "Quer celebrar uma data", "Pouco dinheiro"]},'Supermercado do bairro':{h:["Pessoa reformada", "Mãe com filhos pequenos", "Pessoa que vive sozinha", "Estudante universitário", "Trabalhador de escritório"],c:["Falta de tempo para compras", "Pouco dinheiro", "Esquece-se sempre de algo", "Não gosta de filas", "Quer comer melhor"]},'Ginásio':{h:["Trabalhador de escritório", "Estudante universitário", "Mãe com filhos pequenos", "Pessoa reformada", "Jovem no primeiro emprego"],c:["Falta de motivação", "Falta de tempo", "Stress", "Quer perder peso", "Vergonha de começar"]},'Cabeleireiro':{h:["Jovem no primeiro emprego", "Estudante universitário", "Pessoa reformada", "Mãe com filhos pequenos", "Trabalhador de escritório"],c:["Tem uma entrevista de emprego", "Vai a um casamento", "Falta de tempo", "Não gosta do cabelo", "Pouco dinheiro"]},'Loja de roupa':{h:["Estudante universitário", "Jovem no primeiro emprego", "Estudante do secundário", "Mãe com filhos pequenos", "Trabalhador de escritório"],c:["Não sabe o que vestir", "Tem uma entrevista de emprego", "Pouco dinheiro", "Vem aí o inverno", "Tem uma festa"]},'Loja de desporto':{h:["Estudante do secundário", "Jovem no primeiro emprego", "Pai com filhos pequenos", "Pessoa reformada", "Trabalhador de escritório"],c:["Quer começar a correr", "Não sabe que ténis escolher", "Pouco dinheiro", "Falta de motivação", "Quer ficar em forma"]},'Loja de telemóveis':{h:["Pessoa reformada", "Estudante do secundário", "Estudante universitário", "Trabalhador de escritório", "Pai com filhos pequenos"],c:["Telemóvel partido", "A bateria não dura", "Não percebe de tecnologia", "Pouco dinheiro", "Não sabe que telemóvel escolher"]},'Escola de condução':{h:["Estudante do secundário", "Estudante universitário", "Jovem no primeiro emprego", "Mãe com filhos pequenos", "Trabalhador de escritório"],c:["Pouco dinheiro", "Medo de conduzir", "Falta de tempo", "Depende dos transportes", "Chumbou no exame"]}};
+window.WK_CANAIS=["TikTok", "Reel no Instagram", "Stories no Instagram", "Post no Instagram", "Anúncio no Instagram", "YouTube Shorts", "Vídeo no YouTube", "Post no Facebook", "Email", "WhatsApp"];
 /* workshop: campos, progresso e sugestões de nota (as sugestões só orientam: a nota é do professor) */
 window.WK={
  fields:()=>ACT.entrega.steps.flatMap(s=>s.f),
@@ -3737,24 +3740,34 @@ S('wk-regras','ink','Workshop · 40 min','Como funciona',FW,`
  </div>
  <div data-a="up" class="lead mut" style="${abs(128,860,'right:128px;font-size:34px')}">Em equipas de 3, o estratega e o guionista juntam-se. Sem IA no workshop: é o vosso olhar que estamos a treinar.</div>`);
 
-const DC=[['Marca',['Pastelaria','Pizzaria','Restaurante','Supermercado do bairro','Ginásio','Cabeleireiro','Loja de roupa','Loja de desporto','Loja de telemóveis','Escola de condução']],['Herói',['Estudante universitário','Estudante do secundário','Jovem no primeiro emprego','Trabalhador de escritório','Mãe com filhos pequenos','Pai com filhos pequenos','Casal jovem','Pessoa que vive sozinha','Pessoa reformada','Turista em Lisboa']],['Conflito',['Falta de tempo','Pouco dinheiro','Cansaço','Stress','Não sabe escolher','Falta de motivação','Sente-se sozinho','Mudou de cidade','Come mal','Dorme mal']],['Canal',['TikTok','Reel no Instagram','Stories no Instagram','Post no Instagram','Anúncio no Instagram','YouTube Shorts','Vídeo no YouTube','Post no Facebook','Email','WhatsApp']]];
+const DC=[['Marca',Object.keys(WK_BRIEF)],['Herói',[]],['Conflito',[]],['Canal',WK_CANAIS]];
 S('wk-dados','ember','Workshop · 40 min','Lança os dados',FW+' · Marcas e personagens fictícias',`
  ${eb('Workshop · Brief')}${ti('Lança os dados')}
  <div class="timer" data-min="3" data-a="pop" style="right:128px;top:84px;--sz:210px"></div>
  <div data-a="up" style="${abs(128,292,'width:1664px;display:flex;align-items:center;gap:34px')}"><div class="k" style="white-space:nowrap">Sorteio para</div><div class="dteam"></div><div class="dchips"></div></div>
  <div data-a="kids" style="${abs(128,420,'width:1664px;display:grid;grid-template-columns:repeat(4,1fr);gap:28px')}">
- ${DC.map((c,i)=>`<div><div class="k k2" style="margin-bottom:14px">${c[0]} <span class="mut" style="letter-spacing:.06em">· ${c[1].length} opções</span></div><div class="reel" data-r="${i}"><div class="rw"><div class="rl"></div></div></div></div>`).join('')}
+ ${DC.map((c,i)=>`<div><div class="k k2" style="margin-bottom:14px">${c[0]} <span class="mut" style="letter-spacing:.06em">· ${i===1||i===2?'5 por marca':c[1].length+' opções'}</span></div><div class="reel" data-r="${i}"><div class="rw"><div class="rl"></div></div></div></div>`).join('')}
  </div>
  <div data-a="pop" style="${abs(128,690,'width:1664px;display:flex;justify-content:center')}"><button class="btn" data-rollall data-int style="font-size:34px;padding:26px 60px;margin:0">Lançar</button></div>
- <div data-a="up" class="lead mut" style="${abs(128,830,'width:1664px;text-align:center;font-size:30px')}">Cada equipa lança uma vez e pode passar uma coluna.</div>
+ <div data-a="up" class="lead mut" style="${abs(128,830,'width:1664px;text-align:center;font-size:30px')}">O herói e o conflito combinam sempre com a marca. Cada equipa pode passar uma coluna.</div>
  <div class="dpan"><div class="dcard"><div class="k">O vosso brief</div><div class="dpn"></div><div class="dgrid"></div><div class="dact"><button class="btn" data-next data-int style="margin:0">Próxima equipa →</button><button class="btn sm" data-close data-int style="margin:0">Fechar</button><span class="mut dpx" style="font:600 22px 'DM Sans';margin-left:auto"></span></div></div></div>`,
  {init:(r)=>{
   /* sorteio por equipa: cada coluna nunca repete o resultado anterior; no fim aparece o painel com o brief da equipa */
   const H=170,MEM=window.__dice||(window.__dice={}),RES=window.__diceRes||(window.__diceRes={}),KEYS=['marca','heroi','conflito','canal'];
   const me=SL.find(s=>s.id==='wk-dados');q('.dpan',r).style.setProperty('--pb',((me&&TH[me.th])||TH.ink).base);
-  const reels=qq('.reel',r).map((el,i)=>{const items=DC[i][1],N=items.length,rl=q('.rl',el);rl.innerHTML=Array.from({length:14},()=>items.map(t=>`<div class="it">${t}</div>`).join('')).join('');const o={idx:MEM[i]!=null?MEM[i]:Math.floor(Math.random()*N),N,el,rl,i,spinning:false};G.set(rl,{y:-o.idx*H});return o});
-  const roll=(o,cb)=>{if(o.spinning)return;o.spinning=true;o.el.classList.remove('hit');let k=Math.floor(Math.random()*(o.N-1));if(k>=o.idx)k++;const end=-(k+o.N*(4+o.i))*H;let last=-1;
-   G.fromTo(o.rl,{y:-o.idx*H},{y:end,duration:2.2+o.i*.55,ease:'power4.out',onUpdate:function(){const j=Math.floor(-G.getProperty(o.rl,'y')/H);if(j!==last){last=j;TK()}},onComplete:()=>{o.idx=k;MEM[o.i]=k;o.spinning=false;G.set(o.rl,{y:-k*H});o.el.classList.add('hit');G.fromTo(o.el,{scale:1.04},{scale:1,duration:.45,ease:'back.out(3)'});cb&&cb()}})};
+  const lists=(i,brand)=>i===0?DC[0][1]:i===3?DC[3][1]:(WK_BRIEF[brand]||{})[i===1?'h':'c']||[];
+  const fill=(o,items)=>{o.items=items;o.N=items.length;o.rl.innerHTML=Array.from({length:14},()=>items.map(t=>`<div class="it">${t}</div>`).join('')).join('');const k=Math.max(0,items.indexOf(o.cur));o.idx=k;G.set(o.rl,{y:-k*H})};
+  const reels=qq('.reel',r).map((el,i)=>({el,rl:q('.rl',el),i,spinning:false,cur:MEM[i]||null}));
+  {const b0=reels[0].cur&&DC[0][1].includes(reels[0].cur)?reels[0].cur:DC[0][1][Math.floor(Math.random()*DC[0][1].length)];reels[0].cur=b0;reels.forEach(o=>{const L=lists(o.i,b0);if(!L.includes(o.cur))o.cur=L[Math.floor(Math.random()*L.length)];fill(o,L)})}
+  /* roda uma coluna até um resultado diferente do anterior (k já escolhido quando é a marca, para as outras usarem a lista certa) */
+  const roll=(o,cb,items,k)=>{if(o.spinning)return;o.spinning=true;o.el.classList.remove('hit');if(items)fill(o,items);if(k==null){const p=o.items.indexOf(o.cur);k=Math.floor(Math.random()*(o.N-(p>=0?1:0)));if(p>=0&&k>=p)k++}
+   const end=-(k+o.N*(4+o.i+(o.N<8?2:0)))*H;let last=-1;
+   G.fromTo(o.rl,{y:-o.idx*H},{y:end,duration:2.2+o.i*.55,ease:'power4.out',onUpdate:function(){const j=Math.floor(-G.getProperty(o.rl,'y')/H);if(j!==last){last=j;TK()}},onComplete:()=>{o.idx=k;o.cur=o.items[k];MEM[o.i]=o.cur;o.spinning=false;G.set(o.rl,{y:-k*H});o.el.classList.add('hit');G.fromTo(o.el,{scale:1.04},{scale:1,duration:.45,ease:'back.out(3)'});cb&&cb()}})};
+  const pickBrand=()=>{const L=DC[0][1],p=L.indexOf(reels[0].cur);let k=Math.floor(Math.random()*(L.length-1));if(k>=p)k++;return k};
+  /* lança a marca e as colunas que dependem dela (herói e conflito) */
+  const rollSet=(ids,cb)=>{let n=0;const fin=()=>{if(++n===ids.length)cb()};let brand=reels[0].cur;
+   if(ids.includes(0)){const k=pickBrand();brand=DC[0][1][k];roll(reels[0],fin,null,k)}
+   ids.filter(i=>i!==0).forEach(i=>roll(reels[i],fin,(i===1||i===2)?lists(i,brand):null))};
   const getT=()=>{try{return LV.teamsNow()}catch(e){return []}};
   let teams=getT(),cur=Math.max(0,teams.findIndex(x=>!RES[x.id])),gen=1,busy=false,passed=-1;
   const curT=()=>teams.length?teams[cur%teams.length]:{id:'e'+gen,name:'Equipa '+gen,color:'var(--acc)'};
@@ -3764,12 +3777,12 @@ S('wk-dados','ember','Workshop · 40 min','Lança os dados',FW+' · Marcas e per
    qq('.dchip',r).forEach(b=>b.onclick=e=>{e.stopPropagation();if(busy)return;cur=+b.dataset.i;passed=-1;pan.classList.remove('on');paint()})};
   const showPan=()=>{const t=curT(),R=RES[t.id];if(!R)return;
    q('.dpn',r).innerHTML=`<i style="background:${t.color}"></i><span>${esc(t.name)}</span>`;
-   q('.dgrid',r).innerHTML=DC.map((c,i)=>`<div class="dit${passed===i?' new':''}"><small>${c[0]}</small><b>${esc(R[KEYS[i]])}</b>${passed<0?`<button class="btn sm" data-p="${i}" data-int style="margin:0">Passar ↻</button>`:''}</div>`).join('');
-   q('.dpx',r).textContent=passed<0?'Podem passar uma coluna.':'Já passaram uma coluna.';
-   qq('[data-p]',r).forEach(b=>b.onclick=e=>{e.stopPropagation();if(busy||passed>=0)return;const i=+b.dataset.p;passed=i;busy=true;pan.classList.remove('on');setTimeout(()=>roll(reels[i],()=>done()),350)});
+   q('.dgrid',r).innerHTML=DC.map((c,i)=>`<div class="dit${passed===i||(passed===0&&i<3)?' new':''}"><small>${c[0]}</small><b>${esc(R[KEYS[i]])}</b>${passed<0?`<button class="btn sm" data-p="${i}" data-int style="margin:0">Passar ↻</button>`:''}</div>`).join('');
+   q('.dpx',r).textContent=passed<0?'Podem passar uma coluna. Passar a marca muda também o herói e o conflito.':'Já passaram uma coluna.';
+   qq('[data-p]',r).forEach(b=>b.onclick=e=>{e.stopPropagation();if(busy||passed>=0)return;const i=+b.dataset.p;passed=i;busy=true;pan.classList.remove('on');setTimeout(()=>rollSet(i===0?[0,1,2]:[i],()=>done()),350)});
    pan.classList.add('on')};
-  const done=()=>{const t=curT();RES[t.id]=KEYS.reduce((a,k,i)=>(a[k]=DC[i][1][reels[i].idx],a),{});try{LV.saveDice(t.id,RES[t.id])}catch(e){}busy=false;paint();setTimeout(showPan,600)};
-  go.onclick=e=>{e&&e.stopPropagation&&e.stopPropagation();if(busy)return;busy=true;passed=-1;pan.classList.remove('on');let n=0;reels.forEach(o=>roll(o,()=>{if(++n===reels.length)done()}))};
+  const done=()=>{const t=curT();RES[t.id]=KEYS.reduce((a,k,i)=>(a[k]=reels[i].cur,a),{});try{LV.saveDice(t.id,RES[t.id])}catch(e){}busy=false;paint();setTimeout(showPan,600)};
+  go.onclick=e=>{e&&e.stopPropagation&&e.stopPropagation();if(busy)return;busy=true;passed=-1;pan.classList.remove('on');rollSet([0,1,2,3],done)};
   q('[data-close]',r).onclick=e=>{e.stopPropagation();pan.classList.remove('on')};
   q('[data-next]',r).onclick=e=>{e.stopPropagation();pan.classList.remove('on');passed=-1;
    if(teams.length){let j=-1;for(let s=1;s<=teams.length;s++){const k=(cur+s)%teams.length;if(!RES[teams[k].id]){j=k;break}}cur=j>=0?j:(cur+1)%teams.length}else gen++;paint()};

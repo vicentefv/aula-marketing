@@ -74,6 +74,8 @@ function boardP(f){f=f||{};const has=k=>!!String(f[k]||'').trim(),e=k=>has(k)?es
   '<div class="wb-h"><b>2</b>A história</div><ol class="wb-sp">'+SP.map(x=>{const t=WK.line(x.l,f[x.k]);return '<li><small>'+esc(x.l)+'</small> '+(t?esc(t):'<span class="sub">—</span>')+'</li>'}).join('')+'</ol>'+
   '<div class="wb-c"><small>Gancho</small><q>'+(uq(f.gancho)?esc(uq(f.gancho)):'—')+'</q></div><div class="wb-c"><small>A peça'+(has('canal')?' · '+esc(f.canal):'')+'</small><p>'+e('peca')+'</p>'+(has('cta')?'<small>No fim pedem</small><p>'+esc(f.cta)+'</p>':'')+'</div></div>'}
 
+/* no brief escrito à mão, o herói e o conflito propostos são os que combinam com a marca escolhida */
+const wkOpts=f=>{const B=window.WK_BRIEF&&window.WK_BRIEF[local.ent&&local.ent.marca];return B&&(f.k==='heroi'||f.k==='conflito')?B[f.k==='heroi'?'h':'c']:f.opts};
 const DLAB={marca:'Marca',heroi:'Herói',conflito:'Conflito',canal:'Canal'};
 const diceH=d=>'<div class="wdraw">'+['marca','heroi','conflito','canal'].map(k=>'<div><small>'+DLAB[k]+'</small><b>'+esc((d||{})[k]||'—')+'</b></div>').join('')+'</div>';
 /* ---------- vistas por tipo ---------- */
@@ -99,11 +101,11 @@ deliver:{render(){const d=D(),TM=Object.values(players).some(x=>x.team);
   if(s.intro){setMain(head()+dots+'<h2 style="font-size:clamp(24px,6.4vw,32px)">O vosso sorteio</h2><p class="sub">É isto que vos saiu. Vão criar a campanha a partir daqui.</p>'+diceH(local.ent)+'<div class="wnav"><button class="btn" id="nx">Começar</button></div>');$('#nx').onclick=()=>{local.st=1;VIEWS.deliver.render();scrollTo(0,0)};return}
   const cx=(s.ctx||[]).filter(k=>String(local.ent[k]||'').trim());
   setMain(head()+dots+'<p class="sub" style="font-weight:700">Passo '+(i+1-off)+' de '+(S_.length-off)+'</p><h2 style="font-size:clamp(24px,6.4vw,32px)">'+esc(s.t)+'</h2>'+(cx.length?'<div class="wctx">'+cx.map(k=>'<div><small>'+DLAB[k]+'</small><b>'+esc(local.ent[k])+'</b></div>').join('')+'</div>':'')+'<p class="sub">'+esc(s.s)+'</p><div>'+s.f.map((f,j)=>{const v=esc(local.ent[f.k]||'');
-    return '<label class="wl">'+(s.spine?'<em>'+(j+1)+'</em>':'')+esc(f.l)+'</label>'+(f.opts?'<div class="wopts">'+f.opts.map(o=>'<button class="wop'+(local.ent[f.k]===o?' sel':'')+'" data-o="'+f.k+'">'+esc(o)+'</button>').join('')+'</div>':'')+
+    return '<label class="wl">'+(s.spine?'<em>'+(j+1)+'</em>':'')+esc(f.l)+'</label>'+(f.opts?'<div class="wopts">'+wkOpts(f).map(o=>'<button class="wop'+(local.ent[f.k]===o?' sel':'')+'" data-o="'+f.k+'">'+esc(o)+'</button>').join('')+'</div>':'')+
      (f.ta||s.spine?'<textarea class="ta" data-k="'+f.k+'" maxlength="'+(s.spine?220:500)+'" placeholder="'+esc(s.spine?f.ph:'Ex.: '+f.ph)+'" style="min-height:'+(s.spine?64:96)+'px">'+v+'</textarea>':'<input class="fi" data-k="'+f.k+'" maxlength="'+(s.spine?220:160)+'" placeholder="'+esc(s.spine?f.ph:'Ex.: '+f.ph)+'" value="'+v+'">')+(f.chk?'<div class="chips" id="ck-'+f.k+'" style="margin-top:8px"></div>':'')}).join('')+'</div><div class="wnav">'+(i?'<button class="btn ghost" id="bk">Anterior</button>':'')+'<button class="btn" id="nx">'+(i<S_.length-1?'Seguinte':'Rever')+'</button></div>');
   const chk=k=>{const el=$('#ck-'+k),f=s.f.find(x=>x.k===k);if(!el||!f)return;const t=local.ent[k]||'';el.innerHTML=t.trim()?chipH(f.chk==='smart'?smartCheck(t):hookCheck(t)):''};
   main.querySelectorAll('[data-k]').forEach(el=>{chk(el.dataset.k);el.oninput=()=>{local.ent[el.dataset.k]=el.value;chk(el.dataset.k);wkSave();if(el.dataset.k in {marca:1,heroi:1,conflito:1,canal:1})main.querySelectorAll('[data-o="'+el.dataset.k+'"]').forEach(b=>b.classList.toggle('sel',b.textContent===el.value))}});
-  main.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{const k=b.dataset.o;local.ent[k]=b.textContent;const inp=main.querySelector('[data-k="'+k+'"]');if(inp)inp.value=b.textContent;main.querySelectorAll('[data-o="'+k+'"]').forEach(x=>x.classList.toggle('sel',x===b));vib();wkSave()});
+  main.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{const k=b.dataset.o;local.ent[k]=b.textContent;if(k==='marca'){wkSave();const y=scrollY;VIEWS.deliver.render();scrollTo(0,y);return}const inp=main.querySelector('[data-k="'+k+'"]');if(inp)inp.value=b.textContent;main.querySelectorAll('[data-o="'+k+'"]').forEach(x=>x.classList.toggle('sel',x===b));vib();wkSave()});
   if($('#bk'))$('#bk').onclick=()=>{local.st=i-1;VIEWS.deliver.render();scrollTo(0,0)};
   $('#nx').onclick=()=>{local.st=i+1;local.ok=0;wkSave(true);VIEWS.deliver.render();scrollTo(0,0)}}},
 evalw:{render(){const A=ACT.avaliacao||{},CR=A.crit||[],RB=A.rub||[];

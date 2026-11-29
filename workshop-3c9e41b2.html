@@ -389,8 +389,9 @@ mark.s::after{content:attr(data-n);display:inline-block;vertical-align:top;font:
 .lv-evb .lv-b{min-width:48px;padding:8px 0}
 .lv-rm{margin-left:10px;width:30px;height:30px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:inherit;font:700 20px/30px 'DM Sans';cursor:pointer;opacity:.55}
 .lv-rm:hover{opacity:1;background:#E5484D;color:#fff}
-.lv-pit{display:grid;grid-template-columns:540px minmax(0,1fr);gap:50px;align-items:start}
-.lv-pit .lv-clock{font-size:160px;margin-top:18px}
+.lv-pit{display:grid;grid-template-columns:600px minmax(0,1fr);gap:48px;align-items:start}
+.lv-pit .lv-clock{font-size:112px;line-height:1;margin-top:18px;white-space:nowrap}
+.lv-pit .lv-rt{overflow-wrap:break-word}
 .lv-wbb{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
 .lv-wbb span{padding:10px 18px;border-radius:16px;background:var(--card);border:1px solid var(--cardb);font:700 22px/1.2 'DM Sans'}
 .lv-wbb small,.lv-wbc small{display:block;font:700 14px 'DM Sans';letter-spacing:.12em;text-transform:uppercase;color:var(--acc);margin-bottom:3px}
@@ -424,14 +425,16 @@ mark.s::after{content:attr(data-n);display:inline-block;vertical-align:top;font:
 .dpan.on{opacity:1;pointer-events:auto}
 .dcard{width:1260px;padding:52px 60px;border-radius:36px;background:var(--pb,#080C0A);border:3px solid var(--acc);box-shadow:0 30px 90px rgba(0,0,0,.3);transform:translateY(30px) scale(.96);transition:transform .55s cubic-bezier(.2,1.3,.4,1)}
 .dpan.on .dcard{transform:none}
-.dpn{display:flex;align-items:center;gap:20px;font:800 72px/1.05 Syne;color:var(--fg);margin:12px 0 32px}
-.dgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.dit{position:relative;padding:24px 28px;border-radius:22px;background:var(--card);border:2px solid var(--cardb);display:flex;flex-direction:column;gap:8px;min-height:140px;justify-content:center}
-.dit small{font:700 18px 'DM Sans';letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
-.dit b{font:800 40px/1.15 Syne;color:var(--fg);padding-right:150px}
+.dpn{display:flex;align-items:center;gap:20px;font:800 64px/1.05 Syne;color:var(--fg);margin:12px 0 30px}
+.dgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.dit{padding:22px 24px 22px 28px;border-radius:22px;background:var(--card);border:2px solid var(--cardb);display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:18px;row-gap:6px;align-items:center;min-height:150px;align-content:center}
+.dit small{grid-column:1;font:700 18px 'DM Sans';letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
+.dit b{grid-column:1;font:800 34px/1.15 Syne;color:var(--fg);overflow-wrap:break-word}
 .dit.new{border-color:var(--acc)}
-.dit .btn{position:absolute;right:22px;top:50%;transform:translateY(-50%)}
-.dact{display:flex;align-items:center;gap:16px;margin-top:32px}
+.dit .btn{grid-column:2;grid-row:1/3;white-space:nowrap;font-size:20px;padding:12px 20px}
+.dact{display:flex;align-items:center;gap:16px;margin-top:30px}
+.dact .btn{white-space:nowrap;flex:none}
+.dact .dpx{font-size:20px!important;line-height:1.35;text-align:right;max-width:520px}
 
 html,body{background:#040806}
 body{color:var(--paper)}
@@ -4916,7 +4919,7 @@ V.result={
  body(){if(!online())return offMsg();const R=resRows();
   const rv=act.phase==='rev'&&act.id===M.id;if(rv&&R[0]&&M.podKey!==act.key+act.t0){M.podKey=act.key+act.t0;setTimeout(()=>{try{ENG.confetti(960,380,160)}catch(e){}},400)}
   const row=(r,i)=>`<div class="lv-evr${rv&&i===0?' lv-w1':''}"><span>${rv?(i+1)+'. ':''}${dot(r.p.color)}${H(tnm(r.p))}</span><span>${r.e!=null?f1(r.e):'–'}</span><span>${r.v!=null?f1(r.v):'–'}</span><b>${rv?f1(r.tot):'?'}</b></div>`;
-  return `${rv&&R[0]?winH(Object.assign({},R[0].p,{name:tnm(R[0].p)}),f1(R[0].tot)+' de 5'):''}<div class="lv-evt lv-res4"><div class="lv-evr lv-evh"><span>Equipa</span><span>Avaliação do trabalho</span><span>Votação da turma</span><span>Total</span></div>${(rv?R:R.slice().sort((a,b)=>tnm(a.p).localeCompare(tnm(b.p)))).map(row).join('')}</div><p class="mut" style="margin-top:14px;font-size:22px">Total = média entre a avaliação do trabalho e a votação da turma (as duas de 1 a 5). Sem trabalho enviado, a avaliação é 1. Cada equipa vê as suas notas no telemóvel.</p>${!rv&&R.some(r=>r.e==null)?`<p style="margin-top:10px;font:700 24px 'DM Sans';color:#E8735A">Ainda falta avaliar: ${R.filter(r=>r.e==null).map(r=>H(tnm(r.p))).join(', ')}.</p>`:''}`},
+  return `${rv&&R[0]?winH(Object.assign({},R[0].p,{name:tnm(R[0].p)}),f1(R[0].tot)+' de 5'):''}<div class="lv-evt lv-res4"><div class="lv-evr lv-evh"><span>Equipa</span><span>Avaliação</span><span>Votação</span><span>Total</span></div>${(rv?R:R.slice().sort((a,b)=>tnm(a.p).localeCompare(tnm(b.p)))).map(row).join('')}</div><p class="mut" style="margin-top:14px;font-size:22px">Total = média entre a avaliação do trabalho e a votação da turma (as duas de 1 a 5). Sem trabalho enviado, a avaliação é 1. Cada equipa vê as suas notas no telemóvel.</p>${!rv&&R.some(r=>r.e==null)?`<p style="margin-top:10px;font:700 24px 'DM Sans';color:#E8735A">Ainda falta avaliar: ${R.filter(r=>r.e==null).map(r=>H(tnm(r.p))).join(', ')}.</p>`:''}`},
  ctl(){if(!online())return mode==='offline'?offCtl():[];
   return act.phase==='rev'?[{t:'Esconder',f:()=>{db.ref(P+'/fin').set(null);patch({phase:'in'})}}]:[{t:'Revelar vencedor',p:1,f:()=>{const R=resRows(),fin={};R.forEach((r,i)=>{fin[r.p.id]={e:r.e,v:r.v,t:r.tot,r:i+1,n:R.length,ev:EV[r.p.id]||null}});db.ref(P+'/fin').set(fin).then(()=>patch({phase:'rev',t0:TS()}))}}]}
 };
@@ -5021,7 +5024,7 @@ V.rate={
   const cur=act.cur&&players[act.cur]?Object.assign({id:act.cur},players[act.cur]):null,ph=act.phase,dn=act.done||{};
   ps.forEach(p=>{const v=st[p.id]?Math.round(st[p.id].avg*100)/100:null;if(v!=null&&VR[p.id]!==v){VR[p.id]=v;db.ref(P+'/vres/'+p.id).set(v)}});
   if(cur&&ph==='pitch'){const f=wkF(cur.id);
-   return `<div class="lv-pit"><div><div class="k">A apresentar</div><div class="lv-rt" style="font-size:68px;margin-top:10px">${tmName(cur)}</div><div class="lv-clock" id="lvck">${fmt_(d.pitch||120)}</div><div class="mut" style="font:700 22px 'DM Sans';margin-top:8px">Primeiro a estratégia, depois a história.</div></div><div>${f?briefH(f)+`<div class="lv-wb2">${stratH(f)}</div>`:'<p class="lead mut">Esta equipa não enviou o trabalho. Apresenta de viva voz.</p>'}</div></div>`}
+   return `<div class="lv-pit"><div><div class="k">A apresentar</div><div class="lv-rt" style="font-size:56px;line-height:1.05;margin-top:10px">${tmName(cur)}</div><div class="lv-clock" id="lvck">${fmt_(d.pitch||120)}</div><div class="mut" style="font:700 22px 'DM Sans';margin-top:8px">Primeiro a estratégia, depois a história.</div></div><div>${f?briefH(f)+`<div class="lv-wb2">${stratH(f)}</div>`:'<p class="lead mut">Esta equipa não enviou o trabalho. Apresenta de viva voz.</p>'}</div></div>`}
   if(cur&&ph==='vote'){const others=ps.filter(p=>p.id!==act.cur);const done=others.filter(p=>(((ans[p.id]||{}).r||{})[act.cur]));const all=others.length&&done.length>=others.length;
    return `${cnt('Votos',done.length+' / '+others.length)}<div class="k" style="margin-bottom:10px${all?';color:var(--acc)':''}">${all?'Todas votaram ✓':'A turma está a votar'}</div><div class="lv-rt" style="font-size:84px;margin-bottom:26px">${tmName(cur)}</div><div class="lv-pl">${others.map(p=>{const s=!!(((ans[p.id]||{}).r||{})[act.cur]);return `<span class="lv-chip${s?' done':''}">${dot(p.color)}${H(tnm(p))}${s?' · votou':''}</span>`}).join('')}</div><p class="lead mut" style="margin-top:22px">Cada equipa vota no telemóvel, de 1 a 5: ${CR_.map(c=>H(c[0]).toLowerCase()).join(' · ')}. Ninguém vota na própria equipa.</p>`}
   if(ps.length&&!rLeft().length)return `<div class="lv-ready"><div class="k">Palco</div><div class="lv-rt" style="font-size:104px">Todas apresentaram</div><p class="lead">Agora, a avaliação de cada trabalho com a grelha. As notas e a votação só se juntam no fim.</p></div>`;

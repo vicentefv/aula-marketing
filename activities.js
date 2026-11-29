@@ -84,9 +84,9 @@ window.ACT={
  wsala:{wk:true,type:'lobby',t:'Sala do workshop'},
  entrega:{wk:true,type:'deliver',t:'O trabalho da equipa',steps:[
   {t:'O brief',brief:1,s:'O que vos saiu nos dados. Toquem numa opção ou escrevam a vossa.',f:[
-   {k:'marca',l:'Marca',ph:'Pizzaria',opts:['Pastelaria do bairro','Pizzaria','Loja de ténis','Ginásio','Gelataria','Loja de telemóveis','Barbearia','Hamburgueria','Loja de videojogos','Escola de condução']},
-   {k:'heroi',l:'Herói da história',ph:'Estudante universitário',opts:['Estudante universitário','Mãe com dois filhos','Avô reformado','Fã de videojogos','Rapariga que joga futebol','Trabalhador de escritório','Casal jovem','Turista em Lisboa','Pai que cozinha mal','Estudante que trabalha']},
-   {k:'conflito',l:'Conflito',ph:'Sem tempo',opts:['Sem tempo','Sem dinheiro','Sozinho numa cidade nova','Vergonha de pedir ajuda','Sempre cansado','Não sabe escolher','Exame amanhã','Esqueceu-se de um aniversário','Quer ficar em forma','Mudou de casa']},
+   {k:'marca',l:'Marca',ph:'Pizzaria',opts:['Pastelaria','Pizzaria','Restaurante','Supermercado do bairro','Ginásio','Cabeleireiro','Loja de roupa','Loja de desporto','Loja de telemóveis','Escola de condução']},
+   {k:'heroi',l:'Herói da história',ph:'Estudante universitário',opts:['Estudante universitário','Estudante do secundário','Jovem no primeiro emprego','Trabalhador de escritório','Mãe com filhos pequenos','Pai com filhos pequenos','Casal jovem','Pessoa que vive sozinha','Pessoa reformada','Turista em Lisboa']},
+   {k:'conflito',l:'Conflito',ph:'Falta de tempo',opts:['Falta de tempo','Pouco dinheiro','Cansaço','Stress','Não sabe escolher','Falta de motivação','Sente-se sozinho','Mudou de cidade','Come mal','Dorme mal']},
    {k:'canal',l:'Canal',ph:'Reel no Instagram',opts:['TikTok','Reel no Instagram','Stories no Instagram','Post no Instagram','Anúncio no Instagram','YouTube Shorts','Vídeo no YouTube','Post no Facebook','Email','WhatsApp']}]},
   {t:'A persona',ctx:['heroi','conflito'],s:'A pessoa por trás do herói. Escrevam como se a conhecessem.',f:[
    {k:'pnome',l:'Nome e idade',ph:'Inês, 19 anos'},

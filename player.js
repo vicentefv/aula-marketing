@@ -40,7 +40,7 @@ function joinForm(wk){
 function start(){
  STORE.on(P+'/players',v=>{players=v||{};if(pid&&me&&!players[pid]){pid=null;me=null;try{localStorage.removeItem(PK)}catch(e){}joinForm(!!window.__WK);const er=$('#er');if(er)er.textContent='O teu nome foi removido. Escolhe outro.';return}me=players[pid]||me;top();update()});
  STORE.on(P+'/act',v=>{act=v||{id:'lobby',key:'lobby',phase:'in'};subAns();render()});
- if(window.__WK&&window.__diceSub!==pid){window.__diceSub=pid;STORE.on(P+'/dados/'+pid,v=>{const ch=JSON.stringify(v||null)!==JSON.stringify(window.DICE||null);window.DICE=v||null;if(ch&&(T()==='lobby'||(T()==='deliver'&&local.ent&&local.st===0)))render()})}
+ if(window.__WK&&window.__diceSub!==pid){window.__diceSub=pid;STORE.on(P+'/dados/'+pid,v=>{const ch=JSON.stringify(v||null)!==JSON.stringify(window.DICE||null);window.DICE=v||null;if(!ch)return;if(T()==='lobby')render();else if(T()==='deliver'&&local.ent&&v&&v.marca){['marca','heroi','conflito','canal'].forEach(k=>{local.ent[k]=v[k]});const was=local.dice;local.dice=true;if(!was&&local.view==='form')local.st=0;const a=document.activeElement;if(!(a&&(a.tagName==='INPUT'||a.tagName==='TEXTAREA')))render()}})}
  STORE.on(P+'/pool',v=>{const n=Array.isArray(v)?v:null;const ch=JSON.stringify(n)!==JSON.stringify(window.POOL);window.POOL=n;if(ch&&T()==='form'&&act.phase==='in')render()});
 }
 function subAns(){

@@ -2910,14 +2910,14 @@ window.ACT={
    {k:'heroi',l:'Herói da história',ph:'Estudante universitário',opts:['Estudante universitário','Mãe com dois filhos','Avô reformado','Fã de videojogos','Rapariga que joga futebol','Trabalhador de escritório','Casal jovem','Turista em Lisboa','Pai que cozinha mal','Estudante que trabalha']},
    {k:'conflito',l:'Conflito',ph:'Sem tempo',opts:['Sem tempo','Sem dinheiro','Sozinho numa cidade nova','Vergonha de pedir ajuda','Sempre cansado','Não sabe escolher','Exame amanhã','Esqueceu-se de um aniversário','Quer ficar em forma','Mudou de casa']},
    {k:'canal',l:'Canal',ph:'Reel no Instagram',opts:['TikTok','Reel no Instagram','Stories no Instagram','Post no Instagram','Anúncio no Instagram','YouTube Shorts','Vídeo no YouTube','Post no Facebook','Email','WhatsApp']}]},
-  {t:'A persona',s:'A pessoa por trás do herói. Escrevam como se a conhecessem.',f:[
+  {t:'A persona',ctx:['heroi','conflito'],s:'A pessoa por trás do herói. Escrevam como se a conhecessem.',f:[
    {k:'pnome',l:'Nome e idade',ph:'Inês, 19 anos'},
    {k:'pdor',l:'Que problema tem no dia a dia?',ph:'Mudou-se para Lisboa e ainda não conhece ninguém no curso.',ta:1},
    {k:'ponde',l:'Onde passa tempo online?',ph:'TikTok à noite e o grupo de WhatsApp da turma.'}]},
-  {t:'O objetivo',s:'O que a campanha tem de conseguir. Com um número e uma data.',f:[
+  {t:'O objetivo',ctx:['marca'],s:'O que a campanha tem de conseguir. Com um número e uma data.',f:[
    {k:'obj',l:'O que querem conseguir?',ph:'Levar 80 caloiros à aula experimental gratuita até 30 de outubro.',ta:1,chk:'smart'},
    {k:'kpi',l:'Que número vão acompanhar? (KPI)',ph:'Inscrições feitas pelo link na bio.'}]},
-  {t:'A história',s:'A Story Spine da persona: completem cada frase. A marca ajuda, mas o herói é a persona.',spine:1,f:[
+  {t:'A história',ctx:['heroi','conflito','marca'],s:'A Story Spine da persona: completem cada frase. A marca ajuda, mas o herói é a persona.',spine:1,f:[
    {k:'s1',l:'Era uma vez…',ph:'quem é a persona e onde está'},
    {k:'s2',l:'Todos os dias…',ph:'a rotina dela'},
    {k:'s3',l:'Até que um dia…',ph:'o que muda (o conflito)'},
@@ -2926,7 +2926,7 @@ window.ACT={
    {k:'s6',l:'Por causa disso…',ph:'o momento mais difícil'},
    {k:'s7',l:'Até que finalmente…',ph:'como se resolve (aqui entra a marca)'},
    {k:'s8',l:'E desde então…',ph:'como ficou a vida dela'}]},
-  {t:'Gancho e peça',s:'Como a história aparece no canal.',f:[
+  {t:'Gancho e peça',ctx:['canal'],s:'Como a história aparece no canal.',f:[
    {k:'gancho',l:'Gancho: a primeira frase que se ouve ou lê',ph:'«Cheguei a Lisboa com duas malas e zero amigos.»',chk:'hook'},
    {k:'peca',l:'Como é a peça? (formato, duração, o que se vê)',ph:'Reel de 20 segundos, três cenas, legendas grandes, música calma.',ta:1},
    {k:'cta',l:'O que pedem às pessoas no fim?',ph:'Inscreve-te na aula grátis: link na bio.'}]}]},

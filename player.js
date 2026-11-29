@@ -40,6 +40,7 @@ function joinForm(wk){
 function start(){
  STORE.on(P+'/players',v=>{players=v||{};if(pid&&me&&!players[pid]){pid=null;me=null;try{localStorage.removeItem(PK)}catch(e){}joinForm(!!window.__WK);const er=$('#er');if(er)er.textContent='O teu nome foi removido. Escolhe outro.';return}me=players[pid]||me;top();update()});
  STORE.on(P+'/act',v=>{act=v||{id:'lobby',key:'lobby',phase:'in'};subAns();render()});
+ if(window.__WK&&window.__diceSub!==pid){window.__diceSub=pid;STORE.on(P+'/dados/'+pid,v=>{const ch=JSON.stringify(v||null)!==JSON.stringify(window.DICE||null);window.DICE=v||null;if(ch&&(T()==='lobby'||(T()==='deliver'&&local.ent&&local.st===0)))render()})}
  STORE.on(P+'/pool',v=>{const n=Array.isArray(v)?v:null;const ch=JSON.stringify(n)!==JSON.stringify(window.POOL);window.POOL=n;if(ch&&T()==='form'&&act.phase==='in')render()});
 }
 function subAns(){
@@ -73,14 +74,16 @@ function boardP(f){f=f||{};const has=k=>!!String(f[k]||'').trim(),e=k=>has(k)?es
   '<div class="wb-h"><b>2</b>A história</div><ol class="wb-sp">'+SP.map(x=>{const t=WK.line(x.l,f[x.k]);return '<li><small>'+esc(x.l)+'</small> '+(t?esc(t):'<span class="sub">—</span>')+'</li>'}).join('')+'</ol>'+
   '<div class="wb-c"><small>Gancho</small><q>'+(uq(f.gancho)?esc(uq(f.gancho)):'—')+'</q></div><div class="wb-c"><small>A peça'+(has('canal')?' · '+esc(f.canal):'')+'</small><p>'+e('peca')+'</p>'+(has('cta')?'<small>No fim pedem</small><p>'+esc(f.cta)+'</p>':'')+'</div></div>'}
 
+const DLAB={marca:'Marca',heroi:'Herói',conflito:'Conflito',canal:'Canal'};
+const diceH=d=>'<div class="wdraw">'+['marca','heroi','conflito','canal'].map(k=>'<div><small>'+DLAB[k]+'</small><b>'+esc((d||{})[k]||'—')+'</b></div>').join('')+'</div>';
 /* ---------- vistas por tipo ---------- */
 const VIEWS={
 deliver:{render(){const d=D(),TM=Object.values(players).some(x=>x.team);
   if(TM&&!(me&&me.team)){setMain(head()+'<div class="center rise"><div class="bigdot" style="background:'+(me?me.color:'var(--violet)')+'"></div><h2>O responsável envia</h2><p class="sub">Ajuda a tua equipa a preencher no telemóvel do responsável.</p></div>');return}
   if(!local.dl){local.dl=1;setMain(head()+'<div class="center"><p class="sub">A abrir o vosso trabalho…</p></div>');
-   Promise.all([STORE.get(P+'/entrega/'+pid),STORE.get(P+'/dados/'+pid).catch(()=>null)]).then(([v,dd])=>{local.dice=!!(dd&&dd.marca);local.ent=Object.assign({},dd||{},(v&&(v.d||v.f))||{});local.sent=!!(v&&v.f);local.view=local.sent?'board':'form';local.st=local.st||0;if(T()==='deliver')VIEWS.deliver.render()}).catch(()=>{local.ent={};local.view='form';local.st=0;VIEWS.deliver.render()});return}
+   Promise.all([STORE.get(P+'/entrega/'+pid),window.DICE?Promise.resolve(window.DICE):STORE.get(P+'/dados/'+pid).catch(()=>null)]).then(([v,dd])=>{local.dice=!!(dd&&dd.marca);local.ent=Object.assign({},dd||{},(v&&(v.d||v.f))||{});local.sent=!!(v&&v.f);local.view=local.sent?'board':'form';local.st=local.st||0;if(T()==='deliver')VIEWS.deliver.render()}).catch(()=>{local.ent={};local.view='form';local.st=0;VIEWS.deliver.render()});return}
   if(!local.ent)return;
-  const S_=d.steps.filter(s=>!(s.brief&&local.dice)),i=local.st||0,nm=me&&(me.team||me.name)||'';
+  const S_=(local.dice?[{intro:1,t:'O vosso sorteio',f:[]}]:[]).concat(d.steps.filter(s=>!(s.brief&&local.dice))),i=local.st||0,nm=me&&(me.team||me.name)||'';
   if(local.view==='board'){
    setMain(head()+'<div class="verdict ok pop"><b>Trabalho enviado</b><div class="sub" style="margin-top:6px">É isto que vão apresentar. Podem corrigir até ao palco.</div></div><h2 style="font-size:clamp(22px,6vw,30px)">'+esc(nm)+'</h2>'+boardP(local.ent)+'<button class="btn ghost" id="ed" style="width:100%">Corrigir o trabalho</button>');
    $('#ed').onclick=()=>{local.view='form';local.st=0;VIEWS.deliver.render();scrollTo(0,0)};return}
@@ -92,8 +95,10 @@ deliver:{render(){const d=D(),TM=Object.values(players).some(x=>x.team);
     if(Object.values(o).some(isBad)){$('#ms').textContent='Há palavras não permitidas. Corrijam antes de enviar.';vib(40);return}
     if(k<N&&!local.ok){local.ok=1;$('#ms').textContent='Ainda faltam campos. Toquem outra vez em Enviar para enviar assim.';vib(30);return}
     STORE.set(P+'/entrega/'+pid,{f:o,d:o,at:STORE.TS});local.sent=1;local.view='board';vib(25);VIEWS.deliver.render();scrollTo(0,0)};return}
-  const s=S_[i];
-  setMain(head()+dots+'<p class="sub" style="font-weight:700">Passo '+(i+1)+' de '+S_.length+'</p><h2 style="font-size:clamp(24px,6.4vw,32px)">'+esc(s.t)+'</h2><p class="sub">'+esc(s.s)+'</p><div>'+s.f.map((f,j)=>{const v=esc(local.ent[f.k]||'');
+  const s=S_[i],off=local.dice?1:0;
+  if(s.intro){setMain(head()+dots+'<h2 style="font-size:clamp(24px,6.4vw,32px)">O vosso sorteio</h2><p class="sub">É isto que vos saiu. Vão criar a campanha a partir daqui.</p>'+diceH(local.ent)+'<div class="wnav"><button class="btn" id="nx">Começar</button></div>');$('#nx').onclick=()=>{local.st=1;VIEWS.deliver.render();scrollTo(0,0)};return}
+  const cx=(s.ctx||[]).filter(k=>String(local.ent[k]||'').trim());
+  setMain(head()+dots+'<p class="sub" style="font-weight:700">Passo '+(i+1-off)+' de '+(S_.length-off)+'</p><h2 style="font-size:clamp(24px,6.4vw,32px)">'+esc(s.t)+'</h2>'+(cx.length?'<div class="wctx">'+cx.map(k=>'<div><small>'+DLAB[k]+'</small><b>'+esc(local.ent[k])+'</b></div>').join('')+'</div>':'')+'<p class="sub">'+esc(s.s)+'</p><div>'+s.f.map((f,j)=>{const v=esc(local.ent[f.k]||'');
     return '<label class="wl">'+(s.spine?'<em>'+(j+1)+'</em>':'')+esc(f.l)+'</label>'+(f.opts?'<div class="wopts">'+f.opts.map(o=>'<button class="wop'+(local.ent[f.k]===o?' sel':'')+'" data-o="'+f.k+'">'+esc(o)+'</button>').join('')+'</div>':'')+
      (f.ta||s.spine?'<textarea class="ta" data-k="'+f.k+'" maxlength="'+(s.spine?220:500)+'" placeholder="'+esc(s.spine?f.ph:'Ex.: '+f.ph)+'" style="min-height:'+(s.spine?64:96)+'px">'+v+'</textarea>':'<input class="fi" data-k="'+f.k+'" maxlength="'+(s.spine?220:160)+'" placeholder="'+esc(s.spine?f.ph:'Ex.: '+f.ph)+'" value="'+v+'">')+(f.chk?'<div class="chips" id="ck-'+f.k+'" style="margin-top:8px"></div>':'')}).join('')+'</div><div class="wnav">'+(i?'<button class="btn ghost" id="bk">Anterior</button>':'')+'<button class="btn" id="nx">'+(i<S_.length-1?'Seguinte':'Rever')+'</button></div>');
   const chk=k=>{const el=$('#ck-'+k),f=s.f.find(x=>x.k===k);if(!el||!f)return;const t=local.ent[k]||'';el.innerHTML=t.trim()?chipH(f.chk==='smart'?smartCheck(t):hookCheck(t)):''};
@@ -119,7 +124,7 @@ team:{render(){const t=me&&me.team;
 rank:{render(){const ps=Object.keys(players).map(k=>({id:k,c:players[k].color,t:Object.values(players[k].pts||{}).reduce((a,b)=>a+(+b||0),0)})).sort((a,b)=>b.t-a.t);const i=ps.findIndex(p=>p.id===pid);
   const rv=act.phase==='rev';setMain(head()+'<div class="center rise"><div class="bigdot" style="background:'+(me?me.color:'var(--violet)')+'"></div><h2>'+(rv&&i>=0?(i+1)+'.º lugar':'Olha para o ecrã')+'</h2><p class="sub">'+(i>=0?ps[i].t+' pontos'+(rv?' · de '+ps.length:''):'')+'</p></div>')},
  update(){VIEWS.rank.render()}},
-lobby:{render(){setMain('<div class="center rise"><div class="bigdot" style="background:'+(me?me.color:'var(--violet)')+'"></div><h2>Estás dentro'+(me?', '+esc(me.name):'')+'</h2><p class="sub">Olha para o ecrã. A próxima atividade aparece aqui sozinha.</p></div>')}},
+lobby:{render(){if(window.__WK&&window.DICE&&window.DICE.marca){setMain(head()+'<div class="center rise" style="flex:none;padding-top:6px"><h2>O vosso sorteio</h2><p class="sub">É com isto que vão trabalhar. No próximo passo começam a preencher.</p></div>'+diceH(window.DICE));return}setMain('<div class="center rise"><div class="bigdot" style="background:'+(me?me.color:'var(--violet)')+'"></div><h2>Estás dentro'+(me?', '+esc(me.name):'')+'</h2><p class="sub">Olha para o ecrã. A próxima atividade aparece aqui sozinha.</p></div>')}},
 
 cloud:{render(){setMain(head()+'<h2>'+esc(D().q)+'</h2><div class="join" style="margin-top:0"><input id="w" maxlength="24" placeholder="Escreve aqui"><button class="btn" id="sw">Enviar</button></div><div class="chips" id="mine"></div><p class="sub" id="lim"></p>');
   const send=()=>{const v=$('#w').value.trim();if(!v)return;if(isBad(v)){$('#lim').textContent='Isso não é permitido.';$('#w').value='';vib(40);return}const mine=(ans[pid]&&ans[pid].w)?Object.keys(ans[pid].w).length:0;if(mine>=3)return;STORE.set(P+'/ans/'+curKey+'/'+pid+'/w/'+uid(),v.slice(0,24));$('#w').value='';vib()};

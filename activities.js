@@ -84,10 +84,10 @@ window.ACT={
  wsala:{wk:true,type:'lobby',t:'Sala do workshop'},
  entrega:{wk:true,type:'deliver',t:'O trabalho da equipa',steps:[
   {t:'O brief',brief:1,s:'O que vos saiu nos dados. Toquem numa opção ou escrevam a vossa.',f:[
-   {k:'marca',l:'Marca',ph:'Café perto da faculdade',opts:['Loja de bicicletas','Festival de música','App de entregas de comida','Ténis sustentáveis','Café perto da faculdade','Estúdio de pilates','Livraria independente','Roupa em segunda mão','Ginásio low-cost','Loja online de plantas']},
-   {k:'heroi',l:'Herói da história',ph:'Estudante Erasmus',opts:['Caloiro/a na cidade nova','Estudante Erasmus','Estudante-trabalhador','Criador de conteúdo iniciante','Primeiro emprego','Reformada ativa','Pai ou mãe recente','Gamer de fim de semana','Atleta amador','Freelancer em casa']},
-   {k:'conflito',l:'Conflito',ph:'Solidão',opts:['Falta de tempo','Medo de ficar de fora','Desconfiança','Dinheiro apertado','Solidão','Excesso de opções','Vergonha de pedir ajuda','Rotina aborrecida','Prazo a acabar','Falta de motivação']},
-   {k:'canal',l:'Canal',ph:'Reel no Instagram',opts:['TikTok','Reel no Instagram','Carrossel','Stories','Podcast / YouTube','Newsletter','Post no LinkedIn','Parceria com creator','Live no Instagram','Anúncio no YouTube']}]},
+   {k:'marca',l:'Marca',ph:'Pizzaria',opts:['Pastelaria do bairro','Pizzaria','Loja de ténis','Ginásio','Gelataria','Loja de telemóveis','Barbearia','Hamburgueria','Loja de videojogos','Escola de condução']},
+   {k:'heroi',l:'Herói da história',ph:'Estudante universitário',opts:['Estudante universitário','Mãe com dois filhos','Avô reformado','Fã de videojogos','Rapariga que joga futebol','Trabalhador de escritório','Casal jovem','Turista em Lisboa','Pai que cozinha mal','Estudante que trabalha']},
+   {k:'conflito',l:'Conflito',ph:'Sem tempo',opts:['Sem tempo','Sem dinheiro','Sozinho numa cidade nova','Vergonha de pedir ajuda','Sempre cansado','Não sabe escolher','Exame amanhã','Esqueceu-se de um aniversário','Quer ficar em forma','Mudou de casa']},
+   {k:'canal',l:'Canal',ph:'Reel no Instagram',opts:['TikTok','Reel no Instagram','Stories no Instagram','Post no Instagram','Anúncio no Instagram','YouTube Shorts','Vídeo no YouTube','Post no Facebook','Email','WhatsApp']}]},
   {t:'A persona',s:'A pessoa por trás do herói. Escrevam como se a conhecessem.',f:[
    {k:'pnome',l:'Nome e idade',ph:'Inês, 19 anos'},
    {k:'pdor',l:'Que problema tem no dia a dia?',ph:'Mudou-se para Lisboa e ainda não conhece ninguém no curso.',ta:1},

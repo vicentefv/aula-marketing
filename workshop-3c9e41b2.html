@@ -5181,46 +5181,95 @@ liveS('live-entrega','entrega','Workshop',FW,'Workshop · Entrega','O trabalho d
 liveS('live-votacao','votacao','Workshop',FW,'Palco · Votação','Palco e votação','Uma equipa apresenta, as outras votam no telemóvel. Depois, a seguinte.');
 liveS('live-avaliacao','avaliacao','Workshop',FW,'Workshop · Avaliação','Avaliação do trabalho','A mesma grelha de seis critérios para todos os trabalhos.');
 liveS('live-resultado','resultado','Workshop',FW,'Workshop · Resultado','E o vencedor é…','Avaliação do trabalho + votação da turma.');
-/* ================= O MEU TRABALHO COMO EXEMPLO (o processo, com slides do trabalho como exemplo) ================= */
+/* ================= O MEU TRABALHO COMO EXEMPLO (o processo, cena a cena, com o que defini no trabalho) ================= */
 const FP='O trabalho · O processo';
-/* miniatura de um slide do trabalho: toca para ver em grande, toca outra vez para fechar */
-const csTh=(n,x,y,w,rot)=>`<img class="csth" data-int data-a="pop" data-z="${n}" src="cs2030/${n}.jpg" alt="" style="left:${x}px;top:${y}px;width:${w}px;transform:rotate(${rot}deg)">`;
-const csZoomInit=r=>{const z=q('.cszoom',r);if(!z)return;qq('.csth',r).forEach(t=>t.onclick=e=>{e.stopPropagation();q('img',z).src='cs2030/'+t.dataset.z+'.jpg';z.classList.add('on')});z.onclick=e=>{e.stopPropagation();z.classList.remove('on')}};
-const ZOOM='<div class="cszoom" data-int><img alt=""></div>';
+const big=(t,st='')=>`<div class="title" style="margin:0;${st}">${t}</div>`;
+const stepHead=(n,t)=>`<div data-a="up" style="${abs(128,96,'display:flex;align-items:center;gap:22px')}"><span style="width:84px;height:84px;border-radius:50%;background:var(--acc);color:var(--pc,#06120B);display:flex;align-items:center;justify-content:center;font:800 34px/1 'DM Sans'">${n}</span><span class="k" style="font-size:22px;letter-spacing:.16em">${t}</span></div>`;
+const pcInit=id=>r=>{const s=SL.find(x=>x.id===id);r.style.setProperty('--pc',s&&s.th==='cream'?'#FFFFFF':'#06120B')};
 
+/* 1 · introdução */
 S('cs-intro','violet','O meu trabalho','City School 2030',FP,`
- <div style="${abs(128,250,'width:940px')}">${eb('O meu trabalho de aluno')}<h2 class="hero" data-a="words" style="font-size:96px;margin-top:30px;line-height:1.05">City School<br><span class="acc">2030</span></h2>
- <p class="sub" data-a="up" style="margin-top:36px;font-size:38px;color:var(--fg);opacity:.85">A transformação digital de uma escola de línguas.</p>
- <p class="txt mut" data-a="up" style="margin-top:22px;font-size:28px">Feito em grupo, com o Hugo Adónis e o Tomás Vieira.</p></div>
- ${csTh('01',1060,300,700,3)}
- <div data-a="up" style="${abs(128,860)}display:flex;gap:14px"><span class="pill">Não vou mostrar tudo</span><span class="pill">Vou mostrar como se faz</span></div>${ZOOM}`,
- {init:csZoomInit});
+ <div style="${abs(128,120,'width:1664px')}">${eb('O meu trabalho de aluno')}<h2 class="hero" data-a="words" style="font-size:150px;margin-top:30px;line-height:1.05">City School<br><span class="acc">2030</span></h2></div>
+ <div data-step data-a="up" style="${abs(128,610,'width:1664px')}">${big('Uma escola de línguas com mais de 50 anos.','font-size:58px')}</div>
+ <div data-step data-a="pop" style="${abs(128,740,'width:1664px')}">${big('E agora, como chega a <span class="acc">2030</span>?','font-size:86px')}</div>`);
 
+/* 2 · o mapa: quatro paragens numa linha */
+const MAP=[['01','Quem é'],['02','Como está'],['03','Como deve ser'],['04','Como se faz']];
 S('cs-mapa','cream','O meu trabalho','O processo em quatro passos',FP,`
- ${eb('O processo')}${ti('Quatro passos, quatro perguntas')}
- <div data-a="kids" style="${abs(128,330,'width:1664px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px')}">
- ${[['01','Quem é a empresa','O que é e o que já faz bem?'],['02','Como está hoje','Onde está o problema?'],['03','Como deve ser','O que muda até 2030?'],['04','Como se faz','Como se faz e como se mede?']].map((p,i)=>`<div class="card" style="height:340px;padding:38px 34px;display:flex;flex-direction:column;border-top:8px solid var(--acc)"><div class="num" style="font-size:92px;color:var(--acc)">${p[0]}</div><div class="t3" style="font-size:40px;margin-top:auto;line-height:1.1">${p[1]}</div><div class="txt mut" style="font-size:27px;margin-top:12px">${p[2]}</div></div>`).join('')}
+ ${eb('O processo')}${ti('Quatro paragens até 2030')}
+ ${MAP.map((m,i)=>{const x=260+i*466;return `<div data-step data-a="none" style="position:absolute;inset:0;pointer-events:none">
+  <svg data-a="draw" data-dur=".7" viewBox="0 0 1920 1080" style="position:absolute;inset:0;width:100%;height:100%" fill="none"><path d="M${i?x-466+62:128},${520} L${x-62},520" stroke="var(--acc)" stroke-width="12" stroke-linecap="round"/></svg>
+  <div data-a="pop" data-at=".45" style="position:absolute;left:${x-62}px;top:458px;width:124px;height:124px;border-radius:50%;background:var(--acc);color:var(--pc,#06120B);display:flex;align-items:center;justify-content:center;font:800 46px/1 'DM Sans';box-shadow:0 0 0 14px color-mix(in srgb,var(--acc) 20%,transparent)">${m[0]}</div>
+  <div data-a="up" data-at=".6" class="t3" style="position:absolute;left:${x-200}px;top:620px;width:400px;text-align:center;font-size:44px">${m[1]}</div></div>`}).join('')}
+ <div data-step data-a="up" style="${abs(128,800,'width:1664px;display:flex;justify-content:center;align-items:center;gap:34px')}">${big('<s style="opacity:.45">Aulas</s>','font-size:76px')}<span style="font:800 76px Syne;color:var(--acc)">→</span>${big('<span class="acc">Percursos</span>','font-size:76px')}</div>`,
+ {init:pcInit('cs-mapa')});
+
+/* 3 · passo 1: os trunfos que defini */
+S('cs-p1','ink','O meu trabalho','Quem é a empresa',FP,`
+ ${stepHead('01','Quem é a empresa')}
+ <div style="${abs(128,200,'width:1664px')}">${big('Os trunfos da City School','font-size:72px')}</div>
+ <div style="${abs(128,380,'width:1664px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px')}">
+  <div data-step data-a="pop" class="card" style="height:380px;padding:40px;display:flex;flex-direction:column;justify-content:center;text-align:center"><div class="num" style="font-size:170px;line-height:1;color:var(--acc)">+<span data-a="count" data-count="50" data-dur="1.4">50</span></div><div class="t3" style="font-size:44px;margin-top:10px">anos</div></div>
+  <div data-step data-a="pop" class="card" style="height:380px;padding:40px;display:flex;flex-direction:column;justify-content:center;text-align:center"><div class="num" style="font-size:170px;line-height:1;color:var(--acc)"><span data-a="count" data-count="3" data-dur="1">3</span></div><div class="t3" style="font-size:44px;margin-top:10px">polos</div><div class="txt mut" style="font-size:22px;margin-top:10px">Odivelas · Torres Vedras · Vila Franca de Xira</div></div>
+  <div data-step data-a="pop" class="card" style="height:380px;padding:40px;display:flex;flex-direction:column;justify-content:center;text-align:center"><div class="num" style="font-size:170px;line-height:1;color:var(--acc)"><span data-a="count" data-count="4" data-dur="1">4</span></div><div class="t3" style="font-size:44px;margin-top:10px">exames</div><div class="txt mut" style="font-size:22px;margin-top:10px">Cambridge · IELTS · TOEFL · DELE</div></div>
  </div>
- <div data-a="up" style="${abs(128,740,'width:1664px;display:grid;grid-template-columns:minmax(0,1fr) 120px minmax(0,1fr);align-items:center;gap:20px')}"><div class="card" style="padding:22px 30px;text-align:center"><div class="k">Hoje</div><div class="t3" style="font-size:32px;margin-top:6px">Uma escola que vende cursos</div></div><div style="text-align:center;font:800 64px Syne;color:var(--acc)">→</div><div class="card" style="padding:22px 30px;text-align:center;border:2px solid var(--acc)"><div class="k">2030</div><div class="t3" style="font-size:32px;margin-top:6px">Uma escola que vende percursos</div></div></div>`);
+ <div data-step data-a="up" class="lead" style="${abs(128,820,'width:1664px;text-align:center;font-size:36px')}">Confiança, proximidade e certificação. É isto que a escola já faz bem.</div>`);
 
-const CSP4=[
- ['cs-p1','01','Quem é a empresa','O que é e o que já faz bem?',['A identidade','A oferta','Os trunfos'],[['04',940,300,640,-2.5],['05',1140,560,640,2]]],
- ['cs-p2','02','Como está hoje','Onde está o problema?',['Como funciona hoje','O mercado e os líderes','A SWOT','O que falta (gap)'],[['10',940,300,640,-2.5],['14',1140,560,640,2]]],
- ['cs-p3','03','Como deve ser','O que muda até 2030?',['A visão numa frase','A proposta','A tecnologia certa'],[['16',940,300,640,-2.5],['19',1140,560,640,2]]],
- ['cs-p4','04','Como se faz','Como se faz e como se mede?',['Por fases, ano a ano','Os riscos','Os números (KPIs)'],[['37',940,300,640,-2.5],['36',1140,560,640,2]]]];
-CSP4.forEach(p=>S(p[0],'ink','O meu trabalho',p[2],FP,`
- ${eb('O processo · passo '+p[1].slice(1)+' de 4')}
- <div style="${abs(128,250,'width:760px')}"><div class="num" data-a="pop" style="font-size:150px;line-height:1;color:var(--acc)">${p[1]}</div><h2 class="title" data-a="words" style="font-size:76px;margin:18px 0 0">${p[2]}</h2><div class="lead" data-a="up" style="font-size:36px;margin-top:18px">${p[3]}</div>
- <div data-a="kids" style="display:flex;flex-direction:column;gap:12px;margin-top:40px">${p[4].map(x=>`<div style="display:flex;align-items:center;gap:16px;font:600 30px 'DM Sans'"><span style="width:14px;height:14px;border-radius:50%;background:var(--acc);flex:none"></span>${x}</div>`).join('')}</div></div>
- ${p[5].map(t=>csTh(t[0],t[1],t[2],t[3],t[4])).join('')}
- <div data-a="up" class="txt mut" style="${abs(1140,940,'width:652px;text-align:right;font-size:22px')}">Exemplos do meu trabalho · toca para ver em grande</div>${ZOOM}`,
- {init:csZoomInit}));
+/* 4 · passo 2: a SWOT em quatro quadrados */
+const SW=[['Forças','50 anos de confiança','var(--g1)'],['Fraquezas','Tudo separado: contactos, conteúdos, dados','#E8735A'],['Oportunidades','IA, prática curta e empresas','var(--g3)'],['Ameaças','Apps baratas e rápidas','#E8735A']];
+S('cs-p2','cream','O meu trabalho','Como está hoje',FP,`
+ ${stepHead('02','Como está hoje')}
+ <div style="${abs(128,200,'width:1664px')}">${big('A SWOT da City School','font-size:72px')}</div>
+ <div style="${abs(128,350,'width:1664px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px')}">
+ ${SW.map(s=>`<div data-step data-a="pop" class="card" style="height:250px;padding:34px 40px;border-left:14px solid ${s[2]};display:flex;flex-direction:column;justify-content:center"><div class="k" style="color:${s[2]};font-size:22px">${s[0]}</div><div class="t3" style="font-size:46px;margin-top:12px;line-height:1.1">${s[1]}</div></div>`).join('')}
+ </div>`,{init:pcInit('cs-p2')});
 
-const GAPS=[['O valor não se vê','Relatórios de progresso para alunos e empresas'],['Não há prática entre aulas','App do aluno e tutor de IA'],['Os dados estão espalhados','Uma plataforma que junta tudo']];
-S('cs-fio','cream','O meu trabalho','Cada solução responde a um problema',FP,`
+/* 5 · passo 2: lá fora, as apps contra a escola, e o problema */
+S('cs-p2b','ink','O meu trabalho','O mercado e o problema',FP,`
+ ${stepHead('02','Como está hoje · o mercado')}
+ <div style="${abs(128,230,'width:1664px;display:grid;grid-template-columns:minmax(0,1fr) 300px minmax(0,1fr);align-items:center')}">
+  <div data-step data-a="left" class="card" style="height:330px;padding:44px;display:flex;flex-direction:column;justify-content:center"><div class="k">As apps</div><div class="t3" style="font-size:58px;margin-top:12px;line-height:1.1">Baratas, rápidas, sempre ligadas</div></div>
+  <div data-step data-a="pop" style="text-align:center;font:800 120px/1 Syne;color:var(--acc)">VS</div>
+  <div data-step data-a="right" class="card" style="height:330px;padding:44px;display:flex;flex-direction:column;justify-content:center;border:3px solid var(--acc)"><div class="k">A City School</div><div class="t3" style="font-size:58px;margin-top:12px;line-height:1.1">Pessoas, certificação, proximidade</div></div>
+ </div>
+ <div data-step data-a="up" style="${abs(128,660,'width:1664px;text-align:center')}"><div class="k" style="font-size:22px">O problema</div>${big('O valor existe, mas <span class="acc">não se vê.</span>','font-size:80px;margin-top:14px')}</div>`,{init:pcInit('cs-p2b')});
+
+/* 6 · passo 3: a frase */
+S('cs-p3','cream','O meu trabalho','Como deve ser',FP,`
+ ${stepHead('03','Como deve ser')}
+ <div style="${abs(128,300,'width:1664px;text-align:center')}"><div class="k" style="font-size:24px">A visão para 2030 numa frase</div><h2 class="hero" data-a="words" style="font-size:150px;line-height:1.02;margin-top:30px">De aulas para <span class="acc">percursos.</span></h2></div>
+ <div data-step data-a="kids" style="${abs(128,780,'width:1664px;display:flex;justify-content:center;gap:26px')}">${['Personalizado','Acompanhado','Comprovado'].map(w=>`<span class="pill" style="font-size:30px;padding:16px 30px">${w}</span>`).join('')}</div>`,{init:pcInit('cs-p3')});
+
+/* 7 · passo 3: a solução — primeiro a base, depois a IA */
+const AGS=['Website e Admissão','Diagnóstico e Percurso','Tutor do Aluno','Professor e Conteúdos','Dados e Relatórios'];
+S('cs-p3b','ink','O meu trabalho','A solução',FP,`
+ ${stepHead('03','Como deve ser · a solução')}
+ <div data-step data-a="up" style="${abs(128,800,'width:1664px')}"><div class="card" style="padding:26px 40px;display:flex;align-items:center;gap:30px;border:3px solid var(--acc)"><div class="k" style="white-space:nowrap">1 · A base</div><div class="t3" style="font-size:40px">Plataforma City School</div><div class="txt mut" style="font-size:24px;margin-left:auto">Website + CRM · LMS · App do aluno · Área B2B</div></div></div>
+ <div data-step data-a="none" style="position:absolute;inset:0;pointer-events:none">
+  <svg data-a="draw" data-dur="1" viewBox="0 0 1920 1080" style="position:absolute;inset:0;width:100%;height:100%" fill="none">${AGS.map((_,i)=>{const x=360+i*300;return `<path d="M960,360 L${x},600" stroke="var(--acc)" stroke-width="4" opacity=".6"/>`}).join('')}</svg>
+  <div data-a="pop" style="position:absolute;left:840px;top:240px;width:240px;height:240px;border-radius:50%;background:var(--acc);color:var(--pc,#06120B);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;z-index:4"><div style="font:700 18px 'DM Sans';letter-spacing:.14em;text-transform:uppercase">Agente</div><div style="font:800 40px/1.05 Syne">Gestor</div></div>
+  ${AGS.map((a,i)=>{const x=360+i*300;return `<div data-a="pop" data-at="${.5+i*.12}" class="card" style="position:absolute;left:${x-130}px;top:560px;width:260px;height:150px;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;z-index:4;border:2px solid var(--acc)"><div class="t3" style="font-size:28px;line-height:1.15">${a}</div></div>`}).join('')}
+  <div data-a="up" data-at="1.2" class="k" style="position:absolute;left:128px;top:250px;width:600px;font-size:22px">2 · Depois, a IA<br><span class="t3" style="font-size:44px;letter-spacing:0;text-transform:none;display:block;margin-top:10px;color:var(--fg)">Uma equipa de 6 agentes</span></div></div>
+ <div data-step data-a="pop" style="${abs(1250,230,'width:540px;text-align:right')}">${big('A IA ajuda.<br><span class="acc">As pessoas decidem.</span>','font-size:48px;line-height:1.15')}</div>`,{init:pcInit('cs-p3b')});
+
+/* 8 · passo 4: o roadmap, ano a ano */
+const RM5=[['2026','Fundação digital'],['2027','Produto híbrido'],['2028','IA a funcionar'],['2029','Empresas'],['2030','Escala']];
+S('cs-p4','cream','O meu trabalho','Como se faz',FP,`
+ ${stepHead('04','Como se faz')}
+ <div style="${abs(128,200,'width:1664px')}">${big('Um passo por ano','font-size:72px')}</div>
+ ${RM5.map((r,i)=>{const x=300+i*330;return `<div data-step data-a="none" style="position:absolute;inset:0;pointer-events:none">
+  <svg data-a="draw" data-dur=".6" viewBox="0 0 1920 1080" style="position:absolute;inset:0;width:100%;height:100%" fill="none"><path d="M${i?x-330+40:128},540 L${x-40},540" stroke="var(--acc)" stroke-width="12" stroke-linecap="round"/></svg>
+  <div data-a="pop" data-at=".35" style="position:absolute;left:${x-40}px;top:500px;width:80px;height:80px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 12px color-mix(in srgb,var(--acc) 20%,transparent)"></div>
+  <div data-a="up" data-at=".45" class="num" style="position:absolute;left:${x-150}px;top:390px;width:300px;text-align:center;font-size:66px;color:var(--acc)">${r[0]}</div>
+  <div data-a="up" data-at=".55" class="t3" style="position:absolute;left:${x-150}px;top:620px;width:300px;text-align:center;font-size:36px;line-height:1.15">${r[1]}</div></div>`}).join('')}
+ <div data-step data-a="up" class="lead" style="${abs(128,800,'width:1664px;text-align:center;font-size:36px')}">E mede-se: <b>quantos chegam, quantos se inscrevem, quanto aprendem, quantos ficam.</b></div>`,{init:pcInit('cs-p4')});
+
+/* 9 · o segredo: cada solução responde a um problema */
+const GAPS=[['O valor não se vê','Relatórios de progresso'],['Não há prática entre aulas','App do aluno e tutor de IA'],['Os dados estão espalhados','Uma plataforma que junta tudo']];
+S('cs-fio','ink','O meu trabalho','Cada solução responde a um problema',FP,`
  ${eb('O segredo do trabalho')}${ti('Cada solução responde a um problema','max-width:1700px;font-size:66px')}
  <div style="${abs(128,300,'width:1664px;display:flex;flex-direction:column;gap:18px')}">
- ${GAPS.map(g=>`<div data-step data-a="left" style="display:grid;grid-template-columns:minmax(0,1fr) 130px minmax(0,1fr);align-items:center;gap:18px"><div class="card" style="padding:26px 34px"><div class="k">O problema</div><div class="t3" style="font-size:38px;margin-top:6px">${g[0]}</div></div><div style="text-align:center;font:800 72px Syne;color:var(--acc)">→</div><div class="card" style="padding:26px 34px;border:2px solid var(--acc)"><div class="k">A resposta</div><div class="t3" style="font-size:38px;margin-top:6px">${g[1]}</div></div></div>`).join('')}
+ ${GAPS.map(g=>`<div data-step data-a="left" style="display:grid;grid-template-columns:minmax(0,1fr) 130px minmax(0,1fr);align-items:center;gap:18px"><div class="card" style="padding:26px 34px"><div class="k">O problema</div><div class="t3" style="font-size:40px;margin-top:6px">${g[0]}</div></div><div style="text-align:center;font:800 72px Syne;color:var(--acc)">→</div><div class="card" style="padding:26px 34px;border:2px solid var(--acc)"><div class="k">A resposta</div><div class="t3" style="font-size:40px;margin-top:6px">${g[1]}</div></div></div>`).join('')}
  </div>
  <div data-step data-a="up" class="lead" style="${abs(128,860,'width:1664px;text-align:center;font-size:34px')}">Se não responde a um problema, não entra no trabalho.</div>`);
 
@@ -5228,7 +5277,7 @@ S('cs-fio','cream','O meu trabalho','Cada solução responde a um problema',FP,`
 const CS_T=['City School 2030', 'Da identidade à execução', 'Quem é a empresa', 'Quem é a City School', 'Oferta e modelo atual', 'As-Is, mercado e gap', 'Como a City School funciona hoje', 'Cinco dimensões críticas', 'O valor existe, mas está fragmentado', 'Forças, fragilidades e contexto competitivo', 'Transformar forças em vantagem competitiva', 'O mercado já mudou', 'Líderes de mercado vs City School', 'Qual é a diferença a fechar', 'To-Be e solução', 'De aulas para percursos', 'Como imaginamos a City School em 2030', 'Uma proposta de valor, dois públicos', 'A nossa proposta para a City School', 'Primeiro a base, depois a IA', 'Arquitetura-alvo em cinco camadas', 'Duas tecnologias estruturantes', 'Que informação deve alimentar a decisão', 'Plataforma City School', 'Equipa de 6 agentes de IA', 'Seis agentes, uma equipa coordenada', 'Exemplo interativo', 'A jornada torna-se acompanhamento contínuo', 'Ciclo de vida moderno dos conteúdos', 'Como classificar conteúdos e fluxos', 'Novo portefólio e modelo de negócio', 'Motor de crescimento empresarial', 'Implementação', 'Frentes de trabalho', 'Adoção, confiança e IA responsável', 'O sucesso tem de ser visível', 'Roadmap 2026-2030', 'Conclusão'];
 CS_T.forEach((t,i)=>{const n=String(i+1).padStart(2,'0');S('cs-'+n,'ink','City School 2030',t,'',`<img class="csimg" src="cs2030/${n}.jpg" alt="" decoding="sync">`);SLIDES[SLIDES.length-1].cs=1});
 /* as imagens ficam carregadas e descodificadas logo de início, para cada slide aparecer já pronto */
-window.__csPre=[];setTimeout(()=>['01','04','05','10','14','16','19','36','37'].forEach(n=>{const im=new Image();im.src='cs2030/'+n+'.jpg';if(im.decode)im.decode().catch(()=>{});window.__csPre.push(im)}),1500);
+window.__csPre=[];setTimeout(()=>[].forEach(n=>{const im=new Image();im.src='cs2030/'+n+'.jpg';if(im.decode)im.decode().catch(()=>{});window.__csPre.push(im)}),1500);
 
 /* ================= O RELATÓRIO ================= */
 const FR='Trabalho · O relatório';
@@ -5606,7 +5655,7 @@ const N2={
 Object.assign(N2,N3,N4);
 const ORDER=[
  ['Workshop',['d5','wk-regras','live-equipas','wk-dados','wk-entregaveis','live-entrega','wk-criterios','wk-palco','live-votacao','live-avaliacao','live-resultado']],
- ['O meu trabalho',['cs-intro','rel-faz','cs-mapa','cs-p1','cs-p2','cs-p3','cs-p4','cs-fio']],
+ ['O meu trabalho',['cs-intro','rel-faz','cs-mapa','cs-p1','cs-p2','cs-p2b','cs-p3','cs-p3b','cs-p4','cs-fio']],
  ['Relatório',['rel-o','rel-est']],
  ['Trabalho',['tr-ponte','tr-historia','tr-heroi','live-tsala','tr-guia','live-historia','tr-fim']]
 ];
@@ -5628,13 +5677,15 @@ Object.assign(N2,{
 'rel-est':'A estrutura que usei no relatório: capa e sumário executivo (o trabalho numa página: problema, solução, tecnologias e resultado esperado), depois seis partes, cada uma com uma pergunta: enquadramento (digitalizar ou transformar?), diagnóstico As-Is (situação atual, maturidade, gap, SWOT), estratégia To-Be (ambição, proposta de valor, solução, tecnologias, modelo de negócio), arquitetura e conteúdos, a tecnologia na prática (no nosso caso, a equipa de agentes de IA) e implementação (roadmap, frentes de trabalho, KPIs, riscos e governança). Fecha com a conclusão e uma síntese final.'
 });
 Object.assign(N2,{
-'cs-intro':'Introdução: este foi o trabalho que fiz como aluno, em grupo. Não vou mostrar os 38 slides: vou usá-lo para mostrar o processo, que é o mesmo que vão seguir. Toca na miniatura para a ver em grande.',
-'cs-mapa':'O trabalho tem quatro passos, cada um com uma pergunta. Na City School, a viagem é de uma escola que vende cursos para uma escola que vende percursos: com objetivo, prática entre aulas e prova de evolução.',
-'cs-p1':'Passo 1: conhecer a empresa antes de mudar alguma coisa. Na City School: mais de 50 anos, três polos, preparação para exames (Cambridge, IELTS, TOEFL, DELE), seis línguas e formatos flexíveis. Estes trunfos voltam até ao fim do trabalho.',
-'cs-p2':'Passo 2: o diagnóstico. Como funciona hoje (base sólida, mas tudo separado), o mercado (apps baratas e rápidas), a SWOT e, no fim, o gap: o que falta para fechar a diferença. É aqui que se encontra o problema que o trabalho vai resolver.',
-'cs-p3':'Passo 3: a visão para 2030 numa frase («De aulas para percursos.»), a proposta de valor e a tecnologia escolhida. Na City School: uma plataforma que junta tudo e uma equipa de agentes de IA, com o professor no centro. A tecnologia vem depois do problema, não antes.',
-'cs-p4':'Passo 4: como se faz. Por fases, um passo por ano até 2030, os riscos e como se evitam, e os números que mostram se resultou (captação, conversão, aprendizagem, retenção, empresas, produtividade).',
-'cs-fio':'O que dá força ao trabalho: cada solução responde a um problema encontrado no diagnóstico. Revela linha a linha. Se uma ideia não responde a nenhum problema, sai do trabalho.'
+'cs-intro':'Introdução: o trabalho que fiz como aluno. Uma escola de línguas real, com mais de 50 anos, e uma pergunta: como chega a 2030? Clica para cada frase aparecer.',
+'cs-mapa':'O processo tem quatro paragens. Clica e a linha avança até cada uma. No fim, a viagem da City School numa palavra: de aulas para percursos.',
+'cs-p1':'Passo 1, quem é a empresa: o que definimos como trunfos. Mais de 50 anos, três polos (Odivelas, Torres Vedras, Vila Franca de Xira) e preparação para exames internacionais (Cambridge, IELTS, TOEFL, DELE). Estes trunfos voltam até ao fim do trabalho.',
+'cs-p2':'Passo 2, como está hoje: a nossa SWOT, um quadrado de cada vez. Forças: 50 anos de confiança. Fraquezas: tudo separado (contactos, conteúdos, dados). Oportunidades: IA, prática curta e formação para empresas. Ameaças: apps globais baratas e rápidas.',
+'cs-p2b':'Ainda o passo 2: o mercado. As apps ganham em preço e rapidez; a City School ganha em pessoas, certificação e proximidade. Daí sai o problema que o trabalho resolve: o valor existe, mas não se vê.',
+'cs-p3':'Passo 3, como deve ser: a visão para 2030 numa frase. «De aulas para percursos»: deixar de vender horas de aula e vender um percurso personalizado, acompanhado e comprovado.',
+'cs-p3b':'A solução que propusemos, por ordem: primeiro a base (a Plataforma City School: website com CRM, LMS, app do aluno e área para empresas), depois a IA (uma equipa de seis agentes coordenada por um Agente Gestor). E a regra: a IA ajuda, as pessoas decidem.',
+'cs-p4':'Passo 4, como se faz: o nosso roadmap, um passo por ano. 2026 fundação digital, 2027 produto híbrido, 2028 IA a funcionar, 2029 empresas, 2030 escala. E mede-se com números: captação, conversão, aprendizagem e retenção.',
+'cs-fio':'O que dá força ao trabalho: cada solução responde a um problema do diagnóstico. Revela linha a linha. Se uma ideia não responde a nenhum problema, sai do trabalho.'
 });
 const BYID={};SLIDES.forEach(s=>BYID[s.id]=s);
 const FINAL=[];ORDER.forEach(([g,ids])=>ids.forEach(id=>{const s=BYID[id];if(!s)throw new Error('slide em falta: '+id);s.g=g;if(N2[id])s.n=N2[id];FINAL.push(s)}));

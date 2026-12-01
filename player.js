@@ -58,6 +58,14 @@ const elapsed=()=>(STORE.now()-act.t0)/1000;
 const D=()=>ACT[act.id]||{};
 const myPts=()=>(me&&me.pts&&me.pts[curKey])||0;
 const chipH=ch=>ch.map(x=>'<span class="chip '+(x[1]?'ok':'no')+'">'+(x[1]?'✓ ':'')+x[0]+'</span>').join('');
+/* glossário: «?» ao lado dos termos técnicos; abre um painel quadrado sobre o fundo desfocado */
+const hq=k=>k&&window.GLOSS&&GLOSS[k]?'<button type="button" class="hq" data-h="'+k+'" aria-label="O que é '+esc(GLOSS[k][0])+'?">?</button>':'';
+function openHelp(k){const g=window.GLOSS&&GLOSS[k];if(!g)return;closeHelp();const o=document.createElement('div');o.className='hov';o.id='hov';
+ o.innerHTML='<div class="hpan" role="dialog" aria-modal="true" aria-labelledby="hpt"><button type="button" class="hx" aria-label="Fechar">×</button><h3 id="hpt">'+esc(g[0])+'</h3><p>'+esc(g[1])+'</p></div>';
+ o.onclick=e=>{if(e.target===o||e.target.closest('.hx'))closeHelp()};document.body.appendChild(o);requestAnimationFrame(()=>o.classList.add('on'));vib(10)}
+function closeHelp(){const o=document.getElementById('hov');if(o)o.remove()}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.hq');if(b){e.preventDefault();e.stopPropagation();openHelp(b.dataset.h)}},true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeHelp()});
 const head=()=>'<p class="sub" style="text-transform:uppercase;letter-spacing:.12em;font-weight:700;font-size:.75rem;color:var(--coral)">'+esc(D().t||'')+'</p>';
 
 /* ---------- workshop: rascunho, trabalho organizado ---------- */
@@ -68,16 +76,16 @@ const loadMy=cb=>{if(local.myL)return;local.myL=1;STORE.get(P+'/entrega/'+pid).t
 const myWorkBtn=()=>'<button class="btn ghost" id="mw" style="width:100%">'+(local.showW?'Esconder o nosso trabalho':'Ver o nosso trabalho')+'</button>'+(local.showW?(local.my?boardP(local.my):'<p class="sub">'+(local.my===null?'A vossa equipa não enviou o trabalho.':'A abrir…')+'</p>'):'');
 const wireMyWork=()=>{const b=$('#mw');if(b)b.onclick=()=>{local.showW=!local.showW;loadMy(rerender);rerender()}};
 function boardP(f){f=f||{};const has=k=>!!String(f[k]||'').trim(),e=k=>has(k)?esc(String(f[k]).trim()):'<span class="sub">—</span>',uq=t=>String(t||'').trim().replace(/^[«"“'‘]+|[»"”'’]+$/g,'');
- const br=[['marca','Marca'],['heroi','Herói'],['conflito','Conflito'],['canal','Canal']].filter(x=>has(x[0])),SP=ACT.entrega.steps.find(s=>s.spine).f;
+ const br=[['marca','Marca'],['heroi','Herói'],['conflito','Conflito'],['canal','Canal']].filter(x=>has(x[0])),SPs=ACT.entrega.steps.find(s=>s.spine),SP=SPs&&SPs.f;
  return '<div class="wb">'+(br.length?'<div class="wb-brief">'+br.map(x=>'<span><small>'+x[1]+'</small>'+esc(f[x[0]])+'</span>').join('')+'</div>':'')+
   '<div class="wb-h"><b>1</b>A estratégia</div><div class="wb-c"><small>Persona</small><strong>'+e('pnome')+'</strong><p>'+e('pdor')+'</p>'+(has('ponde')?'<p class="sub" style="margin-top:6px">Online: '+esc(f.ponde)+'</p>':'')+'</div><div class="wb-c"><small>Objetivo</small><p>'+e('obj')+'</p><small>KPI</small><p>'+e('kpi')+'</p></div>'+
-  '<div class="wb-h"><b>2</b>A história</div><ol class="wb-sp">'+SP.map(x=>{const t=WK.line(x.l,f[x.k]);return '<li><small>'+esc(x.l)+'</small> '+(t?esc(t):'<span class="sub">—</span>')+'</li>'}).join('')+'</ol>'+
+  '<div class="wb-h"><b>2</b>A história</div>'+(has('hist')||!SP?'<div class="wb-c"><p style="white-space:pre-line">'+e('hist')+'</p></div>':'<ol class="wb-sp">'+SP.map(x=>{const t=WK.line(x.l,f[x.k]);return '<li><small>'+esc(x.l)+'</small> '+(t?esc(t):'<span class="sub">—</span>')+'</li>'}).join('')+'</ol>')+
   '<div class="wb-c"><small>Gancho</small><q>'+(uq(f.gancho)?esc(uq(f.gancho)):'—')+'</q></div><div class="wb-c"><small>A peça'+(has('canal')?' · '+esc(f.canal):'')+'</small><p>'+e('peca')+'</p>'+(has('cta')?'<small>No fim pedem</small><p>'+esc(f.cta)+'</p>':'')+'</div></div>'}
 
 /* no brief escrito à mão, o herói e o conflito propostos são os que combinam com a marca escolhida */
 const wkOpts=f=>{const B=window.WK_BRIEF&&window.WK_BRIEF[local.ent&&local.ent.marca];return B&&(f.k==='heroi'||f.k==='conflito')?B[f.k==='heroi'?'h':'c']:f.opts};
 const DLAB={marca:'Marca',heroi:'Herói',conflito:'Conflito',canal:'Canal',emp:'Empresa',pnome:'Herói'};
-const diceH=d=>'<div class="wdraw">'+['marca','heroi','conflito','canal'].map(k=>'<div><small>'+DLAB[k]+'</small><b>'+esc((d||{})[k]||'—')+'</b></div>').join('')+'</div>';
+const diceH=d=>'<div class="wdraw">'+['marca','heroi','conflito','canal'].map(k=>'<div><small>'+DLAB[k]+hq(k)+'</small><b>'+esc((d||{})[k]||'—')+'</b></div>').join('')+'</div>';
 /* trabalho do grupo: a história da empresa organizada pelas partes do trabalho */
 function boardHist(f){f=f||{};const has=k=>!!String(f[k]||'').trim(),e=k=>has(k)?esc(String(f[k]).trim()):'<span class="sub">—</span>',uq=t=>String(t||'').trim().replace(/^[«"“'‘]+|[»"”'’]+$/g,'');
  const SP=ACT.historia.steps.find(s=>s.story).f;
@@ -112,11 +120,13 @@ deliver:{render(){const d=D(),TM=Object.values(players).some(x=>x.team),dp=d.pat
   const s=S_[i],off=local.dice?1:0;
   if(s.intro){setMain(head()+dots+'<h2 style="font-size:clamp(24px,6.4vw,32px)">O vosso sorteio</h2><p class="sub">É isto que vos saiu. Vão criar a campanha a partir daqui.</p>'+diceH(local.ent)+'<div class="wnav"><button class="btn" id="nx">Começar</button></div>');$('#nx').onclick=()=>{local.st=1;VIEWS.deliver.render();scrollTo(0,0)};return}
   const cx=(s.ctx||[]).filter(k=>String(local.ent[k]||'').trim());
-  setMain(head()+dots+'<p class="sub" style="font-weight:700">Passo '+(i+1-off)+' de '+(S_.length-off)+'</p><h2 style="font-size:clamp(24px,6.4vw,32px)">'+esc(s.t)+'</h2>'+(cx.length?'<div class="wctx">'+cx.map(k=>'<div><small>'+DLAB[k]+'</small><b>'+esc(local.ent[k])+'</b></div>').join('')+'</div>':'')+'<p class="sub">'+esc(s.s)+'</p><div>'+s.f.map((f,j)=>{const v=esc(local.ent[f.k]||'');
-    return (f.tag?'<div class="wtag">'+esc(f.tag)+'</div>':'')+'<label class="wl"'+(f.tag?' style="margin-top:4px"':'')+'>'+(s.spine||s.story?'<em>'+(j+1)+'</em>':'')+esc(f.l)+'</label>'+(f.opts?'<div class="wopts">'+wkOpts(f).map(o=>'<button class="wop'+(local.ent[f.k]===o?' sel':'')+'" data-o="'+f.k+'">'+esc(o)+'</button>').join('')+'</div>':'')+
+  setMain(head()+dots+'<p class="sub" style="font-weight:700">Passo '+(i+1-off)+' de '+(S_.length-off)+'</p><h2 style="font-size:clamp(24px,6.4vw,32px)">'+esc(s.t)+hq(s.h)+'</h2>'+(cx.length?'<div class="wctx">'+cx.map(k=>'<div><small>'+DLAB[k]+'</small><b>'+esc(local.ent[k])+'</b></div>').join('')+'</div>':'')+'<p class="sub">'+esc(s.s)+'</p>'+(s.guide?'<div class="wguide"><div class="wg-h">As etapas da Story Spine'+hq('spine')+'</div>'+s.guide.map((g,j)=>'<button class="wg" data-g="'+esc(g[0])+'"><em>'+(j+1)+'</em><span><b>'+esc(g[0])+'</b><small>'+esc(g[1])+'</small></span><i>+</i></button>').join('')+'<p class="wg-n">Toquem numa etapa para a juntar ao texto.</p></div>':'')+'<div>'+s.f.map((f,j)=>{const v=esc(local.ent[f.k]||'');if(f.big)return '<label class="wl">'+esc(f.l)+hq(f.h)+'</label><textarea class="ta wbig" data-k="'+f.k+'" maxlength="2000" placeholder="'+esc(f.ph)+'">'+v+'</textarea><p class="sub wcount" id="wc-'+f.k+'"></p>';
+    return (f.tag?'<div class="wtag">'+esc(f.tag)+hq(f.th)+'</div>':'')+'<label class="wl"'+(f.tag?' style="margin-top:4px"':'')+'>'+(s.spine||s.story?'<em>'+(j+1)+'</em>':'')+esc(f.l)+hq(f.h)+'</label>'+(f.opts?'<div class="wopts">'+wkOpts(f).map(o=>'<button class="wop'+(local.ent[f.k]===o?' sel':'')+'" data-o="'+f.k+'">'+esc(o)+'</button>').join('')+'</div>':'')+
      (f.ta||s.spine||s.story?'<textarea class="ta" data-k="'+f.k+'" maxlength="'+(s.spine||s.story?240:500)+'" placeholder="'+esc(s.spine||s.story?f.ph:'Ex.: '+f.ph)+'" style="min-height:'+(s.spine||s.story?64:96)+'px">'+v+'</textarea>':'<input class="fi" data-k="'+f.k+'" maxlength="'+(s.spine?220:160)+'" placeholder="'+esc(s.spine?f.ph:'Ex.: '+f.ph)+'" value="'+v+'">')+(f.chk?'<div class="chips" id="ck-'+f.k+'" style="margin-top:8px"></div>':'')}).join('')+'</div><div class="wnav">'+(i?'<button class="btn ghost" id="bk">Anterior</button>':'')+'<button class="btn" id="nx">'+(i<S_.length-1?'Seguinte':'Rever')+'</button></div>');
   const chk=k=>{const el=$('#ck-'+k),f=s.f.find(x=>x.k===k);if(!el||!f)return;const t=local.ent[k]||'';el.innerHTML=t.trim()?chipH(f.chk==='smart'?smartCheck(t):hookCheck(t)):''};
-  main.querySelectorAll('[data-k]').forEach(el=>{chk(el.dataset.k);el.oninput=()=>{local.ent[el.dataset.k]=el.value;chk(el.dataset.k);wkSave();if(el.dataset.k in {marca:1,heroi:1,conflito:1,canal:1})main.querySelectorAll('[data-o="'+el.dataset.k+'"]').forEach(b=>b.classList.toggle('sel',b.textContent===el.value))}});
+  const wc=k=>{const el=$('#wc-'+k);if(el){const n=WK.words(local.ent[k]);el.textContent=n?n+(n===1?' palavra':' palavras'):''}};
+  main.querySelectorAll('.wg').forEach(b=>b.onclick=()=>{const ta=main.querySelector('.wbig');if(!ta)return;const v=ta.value,p0=ta.selectionStart!=null&&document.activeElement===ta?ta.selectionStart:v.length,pre=v.slice(0,p0),ins=(pre.trim()?(pre.endsWith('\n')?'':'\n'):'')+b.dataset.g.replace(/…$/,'')+' ';ta.value=pre+ins+v.slice(p0);local.ent[ta.dataset.k]=ta.value;wc(ta.dataset.k);wkSave();ta.focus();const c=(pre+ins).length;try{ta.setSelectionRange(c,c)}catch(e){}vib()});
+  main.querySelectorAll('[data-k]').forEach(el=>{chk(el.dataset.k);wc(el.dataset.k);el.oninput=()=>{local.ent[el.dataset.k]=el.value;chk(el.dataset.k);wc(el.dataset.k);wkSave();if(el.dataset.k in {marca:1,heroi:1,conflito:1,canal:1})main.querySelectorAll('[data-o="'+el.dataset.k+'"]').forEach(b=>b.classList.toggle('sel',b.textContent===el.value))}});
   main.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{const k=b.dataset.o;local.ent[k]=b.textContent;if(k==='marca'){wkSave();const y=scrollY;VIEWS.deliver.render();scrollTo(0,y);return}const inp=main.querySelector('[data-k="'+k+'"]');if(inp)inp.value=b.textContent;main.querySelectorAll('[data-o="'+k+'"]').forEach(x=>x.classList.toggle('sel',x===b));vib();wkSave()});
   if($('#bk'))$('#bk').onclick=()=>{local.st=i-1;VIEWS.deliver.render();scrollTo(0,0)};
   $('#nx').onclick=()=>{local.st=i+1;local.ok=0;wkSave(true);VIEWS.deliver.render();scrollTo(0,0)}}},

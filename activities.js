@@ -83,31 +83,25 @@ window.ACT={
  equipas:{type:'team',t:'Equipas do workshop'},
  wsala:{wk:true,type:'lobby',t:'Sala do workshop'},
  entrega:{wk:true,type:'deliver',t:'O trabalho da equipa',steps:[
-  {t:'O brief',brief:1,s:'O que vos saiu nos dados. Toquem numa opção ou escrevam a vossa.',f:[
-   {k:'marca',l:'Marca',ph:'Pizzaria',opts:['Pastelaria', 'Pizzaria', 'Restaurante', 'Supermercado do bairro', 'Ginásio', 'Cabeleireiro', 'Loja de roupa', 'Loja de desporto', 'Loja de telemóveis', 'Escola de condução']},
-   {k:'heroi',l:'Herói da história',ph:'Estudante universitário',opts:['Trabalhador de escritório', 'Estudante universitário', 'Pessoa reformada', 'Mãe com filhos pequenos', 'Casal jovem', 'Pai com filhos pequenos', 'Jovem no primeiro emprego', 'Grupo de amigos', 'Turista em Lisboa', 'Família com filhos', 'Pessoa que vive sozinha', 'Estudante do secundário']},
-   {k:'conflito',l:'Conflito',ph:'Pouco dinheiro',opts:['Não toma o pequeno-almoço', 'Falta de tempo de manhã', 'Pouco dinheiro', 'Quer um lanche rápido', 'Quer um sítio para conversar', 'Chega tarde a casa', 'Sem vontade de cozinhar', 'Não sabe onde jantar', 'Quer jantar com amigos', 'Pouco tempo para almoçar', 'Não sabe onde comer', 'Saudades de comida caseira', 'Quer celebrar uma data', 'Falta de tempo para compras', 'Esquece-se sempre de algo', 'Não gosta de filas', 'Quer comer melhor', 'Falta de motivação', 'Falta de tempo', 'Stress', 'Quer perder peso', 'Vergonha de começar', 'Tem uma entrevista de emprego', 'Vai a um casamento', 'Não gosta do cabelo', 'Não sabe o que vestir', 'Vem aí o inverno', 'Tem uma festa', 'Quer começar a correr', 'Não sabe que ténis escolher', 'Quer ficar em forma', 'Telemóvel partido', 'A bateria não dura', 'Não percebe de tecnologia', 'Não sabe que telemóvel escolher', 'Medo de conduzir', 'Depende dos transportes', 'Chumbou no exame']},
-   {k:'canal',l:'Canal',ph:'Reel no Instagram',opts:['TikTok', 'Reel no Instagram', 'Stories no Instagram', 'Post no Instagram', 'Anúncio no Instagram', 'YouTube Shorts', 'Vídeo no YouTube', 'Post no Facebook', 'Email', 'WhatsApp']}]},
-  {t:'A persona',ctx:['heroi','conflito'],s:'A pessoa por trás do herói. Escrevam como se a conhecessem.',f:[
+  {t:'O brief',h:'brief',brief:1,s:'O que vos saiu nos dados. Toquem numa opção ou escrevam a vossa.',f:[
+   {k:'marca',l:'Marca',h:'marca',ph:'Pizzaria',opts:['Pastelaria', 'Pizzaria', 'Restaurante', 'Supermercado do bairro', 'Ginásio', 'Cabeleireiro', 'Loja de roupa', 'Loja de desporto', 'Loja de telemóveis', 'Escola de condução']},
+   {k:'heroi',l:'Herói da história',h:'heroi',ph:'Estudante universitário',opts:['Trabalhador de escritório', 'Estudante universitário', 'Pessoa reformada', 'Mãe com filhos pequenos', 'Casal jovem', 'Pai com filhos pequenos', 'Jovem no primeiro emprego', 'Grupo de amigos', 'Turista em Lisboa', 'Família com filhos', 'Pessoa que vive sozinha', 'Estudante do secundário']},
+   {k:'conflito',l:'Conflito',h:'conflito',ph:'Pouco dinheiro',opts:['Não toma o pequeno-almoço', 'Falta de tempo de manhã', 'Pouco dinheiro', 'Quer um lanche rápido', 'Quer um sítio para conversar', 'Chega tarde a casa', 'Sem vontade de cozinhar', 'Não sabe onde jantar', 'Quer jantar com amigos', 'Pouco tempo para almoçar', 'Não sabe onde comer', 'Saudades de comida caseira', 'Quer celebrar uma data', 'Falta de tempo para compras', 'Esquece-se sempre de algo', 'Não gosta de filas', 'Quer comer melhor', 'Falta de motivação', 'Falta de tempo', 'Stress', 'Quer perder peso', 'Vergonha de começar', 'Tem uma entrevista de emprego', 'Vai a um casamento', 'Não gosta do cabelo', 'Não sabe o que vestir', 'Vem aí o inverno', 'Tem uma festa', 'Quer começar a correr', 'Não sabe que ténis escolher', 'Quer ficar em forma', 'Telemóvel partido', 'A bateria não dura', 'Não percebe de tecnologia', 'Não sabe que telemóvel escolher', 'Medo de conduzir', 'Depende dos transportes', 'Chumbou no exame']},
+   {k:'canal',l:'Canal',h:'canal',ph:'Reel no Instagram',opts:['TikTok', 'Reel no Instagram', 'Stories no Instagram', 'Post no Instagram', 'Anúncio no Instagram', 'YouTube Shorts', 'Vídeo no YouTube', 'Post no Facebook', 'Email', 'WhatsApp']}]},
+  {t:'A persona',h:'persona',ctx:['heroi','conflito'],s:'A pessoa por trás do herói. Escrevam como se a conhecessem.',f:[
    {k:'pnome',l:'Nome e idade',ph:'Inês, 19 anos'},
    {k:'pdor',l:'Que problema tem no dia a dia?',ph:'Mudou-se para Lisboa e ainda não conhece ninguém no curso.',ta:1},
    {k:'ponde',l:'Onde passa tempo online?',ph:'TikTok à noite e o grupo de WhatsApp da turma.'}]},
   {t:'O objetivo',ctx:['marca'],s:'O que a campanha tem de conseguir. Com um número e uma data.',f:[
-   {k:'obj',l:'O que querem conseguir?',ph:'Levar 80 caloiros à aula experimental gratuita até 30 de outubro.',ta:1,chk:'smart'},
-   {k:'kpi',l:'Que número vão acompanhar? (KPI)',ph:'Inscrições feitas pelo link na bio.'}]},
-  {t:'A história',ctx:['heroi','conflito','marca'],s:'A Story Spine da persona: completem cada frase. A marca ajuda, mas o herói é a persona.',spine:1,f:[
-   {k:'s1',l:'Era uma vez…',ph:'quem é a persona e onde está'},
-   {k:'s2',l:'Todos os dias…',ph:'a rotina dela'},
-   {k:'s3',l:'Até que um dia…',ph:'o que muda (o conflito)'},
-   {k:'s4',l:'Por causa disso…',ph:'o que ela faz'},
-   {k:'s5',l:'Por causa disso…',ph:'o que corre mal ou se complica'},
-   {k:'s6',l:'Por causa disso…',ph:'o momento mais difícil'},
-   {k:'s7',l:'Até que finalmente…',ph:'como se resolve (aqui entra a marca)'},
-   {k:'s8',l:'E desde então…',ph:'como ficou a vida dela'}]},
+   {k:'obj',l:'O que querem conseguir?',h:'objetivo',ph:'Levar 80 caloiros à aula experimental gratuita até 30 de outubro.',ta:1,chk:'smart'},
+   {k:'kpi',l:'Que número vão acompanhar? (KPI)',h:'kpi',ph:'Inscrições feitas pelo link na bio.'}]},
+  {t:'A história',h:'spine',ctx:['heroi','conflito','marca'],s:'Contem a história da persona com as vossas palavras. As etapas ajudam, mas não são obrigatórias: podem juntar, saltar ou mudar a ordem. A marca ajuda, o herói é a persona.',free:1,
+   guide:[['Era uma vez…','quem é a persona e onde está'],['Todos os dias…','a rotina dela'],['Até que um dia…','o que muda: o conflito'],['Por causa disso…','o que faz e o que se complica'],['Até que finalmente…','como se resolve: aqui entra a marca'],['E desde então…','como ficou a vida dela']],f:[
+   {k:'hist',l:'A vossa história',ph:'Escrevam aqui a história, com as vossas palavras…',big:1}]},
   {t:'Gancho e peça',ctx:['canal'],s:'Como a história aparece no canal.',f:[
-   {k:'gancho',l:'Gancho: a primeira frase que se ouve ou lê',ph:'«Cheguei a Lisboa com duas malas e zero amigos.»',chk:'hook'},
-   {k:'peca',l:'Como é a peça? (formato, duração, o que se vê)',ph:'Reel de 20 segundos, três cenas, legendas grandes, música calma.',ta:1},
-   {k:'cta',l:'O que pedem às pessoas no fim?',ph:'Inscreve-te na aula grátis: link na bio.'}]}]},
+   {k:'gancho',l:'Gancho: a primeira frase que se ouve ou lê',h:'gancho',ph:'«Cheguei a Lisboa com duas malas e zero amigos.»',chk:'hook'},
+   {k:'peca',l:'Como é a peça? (formato, duração, o que se vê)',h:'peca',ph:'Reel de 20 segundos, três cenas, legendas grandes, música calma.',ta:1},
+   {k:'cta',l:'O que pedem às pessoas no fim?',h:'cta',ph:'Inscreve-te na aula grátis: link na bio.'}]}]},
  avaliacao:{wk:true,type:'evalw',t:'Avaliação do trabalho',
   crit:[['Persona','Percebe-se quem é e que problema tem.'],['Objetivo e KPI','Tem número, prazo e um KPI que o mede.'],['História','Há conflito e a persona muda no fim.'],['Gancho','Pararia o scroll.'],['Canal e peça','A peça respeita o canal e acaba com um pedido.'],['Originalidade','Foge ao cliché.']],
   rub:[['Só nome ou idade','Tem um problema','Problema concreto e onde está online'],['Vago','Tem número ou prazo','Número, prazo e KPI que mede o objetivo'],['Lista de factos','Tem conflito','Conflito, viragem e mudança no fim'],['Genérico','Desperta curiosidade','Pararia o scroll'],['Peça vaga ou fora do canal','Peça descrita e adequada','Respeita o formato e pede uma ação ligada ao objetivo'],['Cliché','Tem um pormenor próprio','Só esta marca podia contar isto']]},
@@ -118,20 +112,20 @@ window.ACT={
   {t:'A empresa',s:'A empresa que o vosso grupo escolheu para o trabalho.',f:[
    {k:'emp',l:'Nome da empresa',ph:'City School'},
    {k:'faz',l:'O que faz, numa frase',ph:'Escola de línguas com três polos.'},
-   {k:'trunfo',l:'O que já faz bem (o trunfo)',ph:'50 anos de confiança e professores certificados.',ta:1}]},
-  {t:'O herói',s:'O herói não é a empresa: é o cliente. A empresa é quem o ajuda.',f:[
+   {k:'trunfo',l:'O que já faz bem (o trunfo)',h:'trunfo',ph:'50 anos de confiança e professores certificados.',ta:1}]},
+  {t:'O herói',h:'cliente',s:'O herói não é a empresa: é o cliente. A empresa é quem o ajuda.',f:[
    {k:'pnome',l:'Quem é o cliente? Nome e idade',ph:'Rita, 34 anos'},
    {k:'precisa',l:'O que precisa da empresa?',ph:'Inglês para as reuniões no trabalho.',ta:1}]},
-  {t:'A história do trabalho',s:'Uma frase em cada linha. Cada linha é uma parte do vosso trabalho.',story:1,ctx:['emp','pnome'],f:[
-   {k:'h1',l:'Era uma vez…',tag:'Parte 01 · A empresa e o cliente',ph:'o cliente e a empresa onde vai'},
-   {k:'h2',l:'Todos os dias…',tag:'Parte 02 · Como é hoje',ph:'como o cliente usa a empresa hoje'},
-   {k:'h3',l:'Até que um dia…',tag:'Parte 02 · O que mudou no mercado',ph:'a concorrência ou a mudança que apareceu'},
-   {k:'h4',l:'Por causa disso…',tag:'Parte 02 · O problema',ph:'o que falta à empresa hoje'},
-   {k:'h5',l:'Até que finalmente…',tag:'Parte 03 · A vossa solução digital',ph:'o que a empresa passa a fazer'},
-   {k:'h6',l:'E desde então…',tag:'Parte 04 · O resultado',ph:'como fica a vida do cliente'}]},
+  {t:'A história do trabalho',h:'spine',s:'Uma frase em cada linha. Cada linha é uma fase do vosso trabalho.',story:1,ctx:['emp','pnome'],f:[
+   {k:'h1',l:'Era uma vez…',tag:'Fase 01 · As-Is: quem é',th:'asis',ph:'o cliente e a empresa onde vai'},
+   {k:'h2',l:'Todos os dias…',tag:'Fase 01 · As-Is: como é hoje',th:'asis',ph:'como o cliente usa a empresa hoje'},
+   {k:'h3',l:'Até que um dia…',tag:'Fase 01 · As-Is: o mercado',th:'asis',ph:'a concorrência ou a mudança que apareceu'},
+   {k:'h4',l:'Por causa disso…',tag:'Fase 01 · As-Is: o gap',th:'gap',ph:'o que falta à empresa hoje'},
+   {k:'h5',l:'Até que finalmente…',tag:'Fase 02 e 03 · To-Be e arquitetura',th:'tobe',ph:'o que a empresa passa a fazer'},
+   {k:'h6',l:'E desde então…',tag:'Fase 04 · KPIs: o resultado',th:'kpi',ph:'como fica a vida do cliente'}]},
   {t:'A frase e o número',s:'O que fica na cabeça de quem vos ouve e como vão provar que resultou.',f:[
    {k:'frase',l:'A frase que resume o trabalho',ph:'De aulas para percursos.'},
-   {k:'kpi',l:'Que número vai provar que resultou?',ph:'Alunos que renovam o curso, medido todos os trimestres.',ta:1}]}]},
+   {k:'kpi',l:'Que número vai provar que resultou?',h:'kpi',ph:'Alunos que renovam o curso, medido todos os trimestres.',ta:1}]}]},
 
  votacao:{wk:true,type:'rate',t:'Votação dos pitches',pitch:120,
   crit:[['História','Prendeu-nos do início ao fim.'],['Gancho e peça','Parávamos o scroll para ver.'],['Apresentação','Clara e convincente.']]}
@@ -145,15 +139,37 @@ window.WK={
  filled:f=>{f=f||{};return WK.fields().filter(x=>String(f[x.k]||'').trim()).length},
  line:(lab,t)=>{t=String(t||'').trim();const a=lab.replace(/…$/,'').toLowerCase();if(t.toLowerCase().startsWith(a))t=t.slice(a.length).replace(/^[\s.…,:]+/,'');return t},
  words:t=>String(t||'').trim().split(/\s+/).filter(Boolean).length,
+ story:f=>{f=f||{};return String(f.hist||['s1','s2','s3','s4','s5','s6','s7','s8'].map(k=>String(f[k]||'').trim()).filter(Boolean).join(' ')).trim()},
  sugg(f){f=f||{};const has=k=>!!String(f[k]||'').trim(),n=a=>a.filter(Boolean).length;
-  const sm=n((smartCheck(f.obj||'')||[]).map(x=>x[1])),hk=has('gancho')?n((hookCheck(f.gancho||'')||[]).map(x=>x[1])):0,sp=n(['s1','s2','s3','s4','s5','s6','s7','s8'].map(has));
+  const sm=n((smartCheck(f.obj||'')||[]).map(x=>x[1])),hk=has('gancho')?n((hookCheck(f.gancho||'')||[]).map(x=>x[1])):0,ht=WK.story(f),hw=WK.words(ht),hs=ht.split(/[.!?…\n]+/).filter(x=>x.trim().length>3).length;
   return [
    !has('pnome')&&!has('pdor')?1:has('pdor')&&has('ponde')&&WK.words(f.pdor)>=5?5:has('pdor')?3:1,
    sm>=4&&has('kpi')?5:sm>=2?3:1,
-   sp>=7&&has('s3')&&has('s8')?5:sp>=4&&has('s3')?3:1,
+   hw>=60&&hs>=5?5:hw>=25&&hs>=3?3:hw?2:1,
    hk>=3?5:hk===2?4:hk===1?2:1,
    has('peca')&&WK.words(f.peca)>=6&&has('cta')?5:has('peca')?3:1,
    0]}
+};
+/* glossário: o «?» ao lado de cada termo técnico, nos telemóveis */
+window.GLOSS={
+ brief:['O brief','O ponto de partida da campanha: a marca, o herói, o problema dele e o canal onde a história vai aparecer.'],
+ marca:['A marca','A empresa ou o negócio que faz a campanha. Na história, a marca ajuda o herói, mas não é o herói.'],
+ heroi:['O herói','A pessoa no centro da história. É o cliente, não a marca: quem vê tem de se rever nele.'],
+ conflito:['O conflito','O problema que o herói tem. Sem conflito não há história: é o que faz as pessoas quererem saber como acaba.'],
+ canal:['O canal','Onde a campanha aparece: TikTok, Instagram, YouTube, email… Cada canal tem o seu formato e a sua duração.'],
+ persona:['A persona','Uma pessoa inventada, mas realista, que representa o vosso público: nome, idade, rotina e o problema que tem.'],
+ objetivo:['Objetivo SMART','O que a campanha tem de conseguir, dito de forma concreta: com um número, um prazo e algo que se possa medir. Ex.: 80 inscrições até 30 de outubro.'],
+ kpi:['KPI','Indicador-chave de desempenho: o número que acompanham para saber se está a resultar. Ex.: inscrições feitas pelo link.'],
+ spine:['Story Spine','Um esqueleto para contar histórias: Era uma vez… Todos os dias… Até que um dia… Por causa disso… Até que finalmente… E desde então… Serve de guia, não de formulário.'],
+ gancho:['O gancho','A primeira frase ou imagem. Tem de fazer a pessoa parar o scroll logo no primeiro segundo.'],
+ peca:['A peça','O conteúdo em si: o vídeo, o post ou o email. Digam o formato, a duração e o que se vê.'],
+ cta:['O pedido final (CTA)','Call to action: o que pedem às pessoas no fim. Ex.: «Inscreve-te na aula grátis: link na bio.»'],
+ trunfo:['O trunfo','O que a empresa já faz bem e a distingue das outras. Na City School: 50 anos de confiança.'],
+ cliente:['O herói é o cliente','No trabalho, o herói não é a empresa: é o cliente. A empresa é quem o ajuda a resolver o problema.'],
+ asis:['Auditoria As-Is','O retrato da empresa hoje: quem é, como funciona, o mercado e o que falta. «As-Is» quer dizer «como está».'],
+ gap:['O gap digital','A diferença entre o que a empresa faz hoje e o que devia fazer. É o problema que o vosso trabalho resolve.'],
+ tobe:['Estratégia To-Be','Para onde a empresa deve ir. «To-Be» quer dizer «como deve ficar»: a visão e a solução digital. A arquitetura mostra como essa solução se organiza.'],
+ roadmap:['Roadmap','O plano por etapas: o que se faz primeiro e o que vem depois.']
 };
 window.ACTS=Object.keys(ACT).map(id=>({id,t:ACT[id].t}));
 

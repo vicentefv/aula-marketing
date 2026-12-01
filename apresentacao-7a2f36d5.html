@@ -401,6 +401,7 @@ mark.s::after{content:attr(data-n);display:inline-block;vertical-align:top;font:
 .lv-wbc p{font:500 23px/1.35 'DM Sans'}
 .lv-wbc q{display:block;font:800 28px/1.2 Syne;quotes:'«' '»'}
 .lv-wbh{font:700 16px 'DM Sans';letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin:18px 0 8px}
+.lv-wbt{white-space:pre-line;font-size:22px;line-height:1.45;background:var(--card);border:1px solid var(--cardb);border-radius:16px;padding:16px 20px}
 .lv-wbs{list-style:none;display:flex;flex-direction:column;gap:6px;margin:0;padding:0}
 .lv-wbs li{padding:8px 16px;border-radius:12px;background:var(--card);border:1px solid var(--cardb);font:500 20px/1.3 'DM Sans'}
 .lv-wbs li small{font:700 19px 'DM Sans';color:var(--acc)}
@@ -4873,7 +4874,7 @@ const tx_=t=>{t=String(t||'').trim();return t?H(t):'<span class="mut">—</span>
 const unq=t=>String(t||'').trim().replace(/^[«"“'‘]+|[»"”'’]+$/g,'');
 const briefH=f=>{const b=[['marca','Marca'],['heroi','Herói'],['conflito','Conflito'],['canal','Canal']].filter(x=>String(f[x[0]]||'').trim());return b.length?`<div class="lv-wbb">${b.map(x=>`<span><small>${x[1]}</small>${H(f[x[0]])}</span>`).join('')}</div>`:''};
 const stratH=f=>`<div class="lv-wbc"><small>Persona</small><b>${tx_(f.pnome)}</b><p>${tx_(f.pdor)}</p>${String(f.ponde||'').trim()?`<p class="mut">Online: ${H(f.ponde)}</p>`:''}</div><div class="lv-wbc"><small>Objetivo</small><p>${tx_(f.obj)}</p><small>KPI</small><p>${tx_(f.kpi)}</p></div>`;
-const storyH=f=>`<ol class="lv-wbs">${ACT.entrega.steps.find(s=>s.spine).f.map(x=>`<li><small>${H(x.l)}</small> ${WK.line(x.l,f[x.k])?H(WK.line(x.l,f[x.k])):'<span class="mut">—</span>'}</li>`).join('')}</ol>`;
+const storyH=f=>{const t=String((f||{}).hist||'').trim();if(t)return `<div class="lv-wbt">${H(t)}</div>`;const st=ACT.entrega.steps.find(s=>s.spine);return st?`<ol class="lv-wbs">${st.f.map(x=>`<li><small>${H(x.l)}</small> ${WK.line(x.l,f[x.k])?H(WK.line(x.l,f[x.k])):'<span class="mut">—</span>'}</li>`).join('')}</ol>`:'<p class="mut">—</p>'};
 const pieceH=f=>`<div class="lv-wbc"><small>Gancho</small><q>${unq(f.gancho)?H(unq(f.gancho)):'—'}</q></div><div class="lv-wbc"><small>A peça${String(f.canal||'').trim()?' · '+H(f.canal):''}</small><p>${tx_(f.peca)}</p>${String(f.cta||'').trim()?`<small>No fim pedem</small><p>${H(f.cta)}</p>`:''}</div>`;
 const boardH=f=>`${briefH(f)}<div class="lv-wbh">1 · A estratégia</div><div class="lv-wb2">${stratH(f)}</div><div class="lv-wbh">2 · A história</div>${storyH(f)}<div class="lv-wb2" style="margin-top:12px">${pieceH(f)}</div>`;
 V.deliver={

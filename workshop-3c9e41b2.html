@@ -418,6 +418,7 @@ mark.s::after{content:attr(data-n);display:inline-block;vertical-align:top;font:
 .lv-hsr li small{font:700 22px 'DM Sans';color:var(--acc)}
 .lv-hst{font:700 14px/1.25 'DM Sans';letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
 .csimg{position:absolute;left:0;top:0;width:1920px;height:1080px;z-index:60;display:block}
+.csfade{z-index:200;pointer-events:none}
 .trq{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--pb,#F3F8F4) 82%,transparent);backdrop-filter:blur(10px);z-index:20}
 .trq-c{text-align:center;max-width:1500px}
 .trq-d{margin-top:70px;font:800 112px/1 Syne;color:var(--fg);white-space:nowrap}
@@ -3289,6 +3290,9 @@ function go(n,dir){
  dir=dir||(n>cur?1:-1);const full=dir<0;
  if(cur<0||RM){if(cur>=0)hide(cur);show(n,{full:RM||full});if(!RM)tl.play();return}
  if(isCont(cur,n))return goCont(n,dir,full);
+ /* entre slides do PowerPoint: troca direta com um fundido curto, sem cortina nem mudança de fundo */
+ if(SL[n].cs&&SL[cur]&&SL[cur].cs){const old=SL[cur].el.querySelector('.csimg'),cl=old?old.cloneNode():null;if(cl){cl.classList.add('csfade');slidesEl.appendChild(cl)}
+  hide(cur);show(n,{full:true,dir});if(cl)gsap.to(cl,{opacity:0,duration:.35,ease:'power1.out',onComplete:()=>cl.remove()});return}
  if(dir>0&&SL[n].morphFrom&&SL[cur]&&SL[cur].id===SL[n].morphFrom)return goMorph(n,1);
  if(dir<0&&SL[cur]&&SL[cur].morphFrom&&SL[cur].morphFrom===SL[n].id)return goMorph(n,-1);
  const T=TH[SL[n].th],w=$('#wipe'),kind=TRL[n%TRL.length];
@@ -5176,7 +5180,9 @@ liveS('live-avaliacao','avaliacao','Workshop',FW,'Workshop · Avaliação','Aval
 liveS('live-resultado','resultado','Workshop',FW,'Workshop · Resultado','E o vencedor é…','Avaliação do trabalho + votação da turma.');
 /* ================= CITY SCHOOL 2030 (o PowerPoint tal como está, slide a slide) ================= */
 const CS_T=['City School 2030', 'Da identidade à execução', 'Quem é a empresa', 'Quem é a City School', 'Oferta e modelo atual', 'As-Is, mercado e gap', 'Como a City School funciona hoje', 'Cinco dimensões críticas', 'O valor existe, mas está fragmentado', 'Forças, fragilidades e contexto competitivo', 'Transformar forças em vantagem competitiva', 'O mercado já mudou', 'Líderes de mercado vs City School', 'Qual é a diferença a fechar', 'To-Be e solução', 'De aulas para percursos', 'Como imaginamos a City School em 2030', 'Uma proposta de valor, dois públicos', 'A nossa proposta para a City School', 'Primeiro a base, depois a IA', 'Arquitetura-alvo em cinco camadas', 'Duas tecnologias estruturantes', 'Que informação deve alimentar a decisão', 'Plataforma City School', 'Equipa de 6 agentes de IA', 'Seis agentes, uma equipa coordenada', 'Exemplo interativo', 'A jornada torna-se acompanhamento contínuo', 'Ciclo de vida moderno dos conteúdos', 'Como classificar conteúdos e fluxos', 'Novo portefólio e modelo de negócio', 'Motor de crescimento empresarial', 'Implementação', 'Frentes de trabalho', 'Adoção, confiança e IA responsável', 'O sucesso tem de ser visível', 'Roadmap 2026-2030', 'Conclusão'];
-CS_T.forEach((t,i)=>{const n=String(i+1).padStart(2,'0');S('cs-'+n,'ink','City School 2030',t,'',`<img class="csimg" src="cs2030/${n}.jpg" alt="" decoding="async">`)});
+CS_T.forEach((t,i)=>{const n=String(i+1).padStart(2,'0');S('cs-'+n,'ink','City School 2030',t,'',`<img class="csimg" src="cs2030/${n}.jpg" alt="" decoding="sync">`);SLIDES[SLIDES.length-1].cs=1});
+/* as imagens ficam carregadas e descodificadas logo de início, para cada slide aparecer já pronto */
+window.__csPre=[];setTimeout(()=>CS_T.forEach((_,i)=>{const im=new Image();im.src='cs2030/'+String(i+1).padStart(2,'0')+'.jpg';if(im.decode)im.decode().catch(()=>{});window.__csPre.push(im)}),1500);
 
 /* ================= O RELATÓRIO ================= */
 const FR='Trabalho · O relatório';

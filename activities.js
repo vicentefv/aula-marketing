@@ -154,7 +154,7 @@ window.ACT={
    {k:'hist',l:'A vossa história',ph:'Escrevam aqui a história, com as vossas palavras…',big:1}]},
   {part:'Parte 2 · Vender a ideia',t:'O pitch',s:'O que vão dizer para vender a ideia.',gh:'Perguntas para pensar',guide:[['Como começam?','o gancho','A primeira frase da apresentação. Tem de fazer a sala prestar atenção.'],['O que querem que fique?','a frase','A ideia toda numa frase curta, para se lembrarem dela depois.'],['O que prometem?','a prova','O resultado que a solução traz, com um número.']],f:[
    {k:'gancho',l:'Gancho (a primeira frase da apresentação)',h:'gancho',ph:'A Rita pagou um ano de aulas e não sabia se tinha aprendido.',ta:1},
-   {k:'frase',l:'A frase que fica',ph:'De aulas para percursos.'},
+   {k:'frase',l:'A frase que fica',ph:'Uma frase curta que fique na cabeça.'},
    {k:'prova',l:'O que prometem, com um número',ph:'Mais alunos a renovar o curso no primeiro ano.',ta:1}]}]},
  votacao:{wk:true,type:'rate',t:'Votação dos pitches',pitch:120,
   crit:[['História','Prendeu-nos do início ao fim.'],['Gancho e peça','Parávamos o scroll para ver.'],['Apresentação','Clara e convincente.']]}
@@ -201,6 +201,21 @@ window.GLOSS={
  arq:['Arquitetura de Informação','Como a solução se organiza: o que o cliente vê (site, app, canais), os conteúdos e os dados por trás, e como tudo se liga.'],
  disrupt:['Tecnologias disruptivas','Tecnologias que mudam a forma de trabalhar: IA, Big Data, IoT, realidade virtual ou metaverso, Web3 ou blockchain. O trabalho pede pelo menos duas.'],
  roadmap:['Roadmap','O plano por etapas: o que se faz primeiro e o que vem depois.']
+};
+/* projeto: o ficheiro .txt (editável) e a leitura de volta, para continuarem no telemóvel ou no computador */
+window.PJ={
+ head:'Podem editar este ficheiro. Escrevam por baixo de cada linha que acaba em dois pontos e não apaguem essas linhas: assim podem voltar a abri-lo no telemóvel ou no computador.',
+ txt(d,f,nm){f=f||{};const L=[],dt=new Date();let pt='';
+  L.push((d.t||'O vosso projeto').toUpperCase()+(nm?' · '+nm:''));L.push('Transferido a '+dt.toLocaleDateString('pt-PT')+', '+dt.toLocaleTimeString('pt-PT',{hour:'2-digit',minute:'2-digit'}));L.push(PJ.head);
+  d.steps.forEach((s,i)=>{if(s.part&&s.part!==pt){pt=s.part;L.push('','','== '+s.part.toUpperCase()+' ==')}L.push('','# '+(i+1)+'. '+s.t.toUpperCase());s.f.forEach(x=>{L.push('',x.l+':',String(f[x.k]||'').trim())})});
+  return L.join('\r\n')+'\r\n'},
+ parse(d,text){const n=s=>String(s||'').normalize('NFC').trim().replace(/\s*:$/,'').toLowerCase(),F={};d.steps.forEach(s=>s.f.forEach(x=>{F[n(x.l)]=x.k}));
+  const out={};let cur=null,buf=[];const flush=()=>{if(cur){out[cur]=buf.join('\n').replace(/^\s+|\s+$/g,'')}buf=[]};
+  String(text||'').replace(/^﻿/,'').split(/\r?\n/).forEach(line=>{const t=line.trim();
+   if(/:\s*$/.test(t)&&F[n(t)]){flush();cur=F[n(t)];return}
+   if(/^#\s*\d+\.\s/.test(t)||/^==.*==$/.test(t)){flush();cur=null;return}
+   if(cur)buf.push(line.replace(/\s+$/,''))});
+  flush();return out}
 };
 window.ACTS=Object.keys(ACT).map(id=>({id,t:ACT[id].t}));
 

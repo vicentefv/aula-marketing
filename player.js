@@ -69,8 +69,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeHelp()});
 const head=()=>'<p class="sub" style="text-transform:uppercase;letter-spacing:.12em;font-weight:700;font-size:.75rem;color:var(--coral)">'+esc(D().t||'')+'</p>';
 
 /* ---------- workshop: rascunho, trabalho organizado ---------- */
-const wkClean=(e,fl)=>{const o={};(fl||WK.fields()).forEach(f=>{const v=String((e||{})[f.k]||'').trim();if(v)o[f.k]=v.slice(0,500)});return o};
-const wkSave=now=>{clearTimeout(local.svT);const L=local,dp=L.dp||'entrega',fl=L.fl,go=()=>{try{STORE.set(P+'/'+dp+'/'+pid+'/d',wkClean(L.ent,fl))}catch(e){}};if(now)go();else local.svT=setTimeout(go,700)};
+const wkClean=(e,fl)=>{const o={};(fl||WK.fields()).forEach(f=>{const v=String((e||{})[f.k]||'').trim();if(v)o[f.k]=v.slice(0,4000)});return o};
+const wkSave=now=>{clearTimeout(local.svT);const L=local,dp=L.dp||'entrega',fl=L.fl,go=()=>{try{if(dp==='proj'){const o={};Object.keys(L.dirty||{}).forEach(k=>{const v=String(L.ent[k]||'').trim();o[k]=v?v.slice(0,4000):null});L.dirty={};if(Object.keys(o).length)STORE.update(P+'/'+dp+'/'+pid+'/d',o)}else STORE.set(P+'/'+dp+'/'+pid+'/d',wkClean(L.ent,fl))}catch(e){}};if(now)go();else local.svT=setTimeout(go,700)};
 const rerender=()=>{const f=VIEWS[T()];if(f)f.render()};
 const loadMy=cb=>{if(local.myL)return;local.myL=1;STORE.get(P+'/entrega/'+pid).then(v=>{local.my=(v&&v.f)||null;if(cb)cb()}).catch(()=>{local.my=null})};
 const myWorkBtn=()=>'<button class="btn ghost" id="mw" style="width:100%">'+(local.showW?'Esconder o nosso trabalho':'Ver o nosso trabalho')+'</button>'+(local.showW?(local.my?boardP(local.my):'<p class="sub">'+(local.my===null?'A vossa equipa não enviou o trabalho.':'A abrir…')+'</p>'):'');
@@ -95,20 +95,27 @@ function boardHist(f){f=f||{};const has=k=>!!String(f[k]||'').trim(),e=k=>has(k)
   '<div class="wb-c"><small>A frase do trabalho</small><q>'+(uq(f.frase)?esc(uq(f.frase)):'—')+'</q></div><div class="wb-c"><small>O número que prova</small><p>'+e('kpi')+'</p></div></div>'}
 const histText=(f,nm)=>{f=f||{};const SP=ACT.historia.steps.find(s=>s.story).f,g=k=>String(f[k]||'').trim()||'—';
  return ['A história do nosso trabalho'+(nm?' ('+nm+')':''),'','Empresa: '+g('emp')+' — '+g('faz'),'Trunfo: '+g('trunfo'),'Herói (o cliente): '+g('pnome')+' — '+g('precisa'),'',...SP.map(x=>x.l+' '+(WK.line(x.l,f[x.k])||'—')+'   ['+x.tag+']'),'','Frase: '+g('frase'),'Número que prova: '+g('kpi')].join('\n')};
+const copyT=t=>{try{const p=navigator.clipboard&&navigator.clipboard.writeText(t);if(p&&p.catch)p.catch(()=>fallbackCopy(t));else if(!p)fallbackCopy(t)}catch(e){fallbackCopy(t)}};
 function fallbackCopy(t){const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove()}
 
 /* projeto: quadro organizado com tudo o que preencheram, e transferência em .txt a qualquer momento */
 function boardGen(f,d){f=f||{};const e=k=>String(f[k]||'').trim()?esc(String(f[k]).trim()):'<span class="sub">—</span>';let pt='';
  return '<div class="wb">'+d.steps.map((s,i)=>{const hd=s.part&&s.part!==pt?(pt=s.part,'<div class="wb-h"><b>'+(s.part.match(/\d/)||['·'])[0]+'</b>'+esc(s.part.replace(/^Parte \d · /,''))+'</div>'):'';
   return hd+'<div class="wb-c"><small>'+esc(s.t)+'</small>'+s.f.map(x=>s.f.length>1?'<p style="margin-top:6px"><b style="font-size:.82rem;color:var(--mut)">'+esc(x.l)+'</b><br>'+e(x.k)+'</p>':'<p style="white-space:pre-line">'+e(x.k)+'</p>').join('')+'</div>'}).join('')+'</div>'}
-function projTxt(d,f,nm){f=f||{};const L=[],g=k=>String(f[k]||'').trim()||'—',dt=new Date();let pt='';
- L.push((d.t||'O vosso projeto').toUpperCase()+(nm?' · '+nm:''));L.push('Transferido a '+dt.toLocaleDateString('pt-PT')+', '+dt.toLocaleTimeString('pt-PT',{hour:'2-digit',minute:'2-digit'}));
- d.steps.forEach((s,i)=>{if(s.part&&s.part!==pt){pt=s.part;L.push('','','== '+s.part.toUpperCase()+' ==')}L.push('',(i+1)+'. '+s.t.toUpperCase());s.f.forEach(x=>{const v=g(x.k);if(x.big)L.push(v);else L.push(/[…?]$/.test(x.l)?x.l+' '+v:x.l+': '+v)})});
- return L.join('\r\n')+'\r\n'}
-const dlBtn=()=>'<button class="btn ghost wdl" id="dl" style="width:100%;margin-top:14px">⬇ Transferir tudo (.txt)</button><p class="sub" id="dlm" style="text-align:center;font-size:.8rem"></p>';
-function wireDl(d,nm){const b=$('#dl');if(!b)return;b.onclick=()=>{const t=projTxt(d,local.ent,nm),fn=('Projeto - '+(nm||'grupo')).replace(/[\\/:*?"<>|]+/g,'')+'.txt';
- try{const u=URL.createObjectURL(new Blob(['﻿'+t],{type:'text/plain;charset=utf-8'})),a=document.createElement('a');a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);$('#dlm').textContent='Ficheiro transferido: '+fn;vib(20)}
- catch(e){try{navigator.clipboard.writeText(t)}catch(_){fallbackCopy(t)}$('#dlm').textContent='Não deu para transferir aqui: o texto foi copiado. Colem-no nas notas.'}}}
+const projTxt=(d,f,nm)=>PJ.txt(d,f,nm);
+const cadernoURL=()=>location.href.replace(/jogar\.html.*$/,'')+'caderno.html?c='+C+'&g='+pid;
+const dlBtn=()=>'<div class="wtools"><button class="btn ghost wdl" id="dl">⬇ Transferir tudo (.txt)</button><label class="btn ghost wdl" for="ul">⬆ Abrir um .txt<input type="file" id="ul" accept=".txt,text/plain" hidden></label><button class="btn ghost wdl" id="pc">💻 Continuar no computador</button><p class="sub" id="dlm" style="text-align:center;font-size:.8rem"></p></div>';
+function wireDl(d,nm){const b=$('#dl');if(!b)return;const msg=t=>{const m=$('#dlm');if(m)m.textContent=t};
+ b.onclick=()=>{const t=projTxt(d,local.ent,nm),fn=('Projeto - '+(nm||'grupo')).replace(/[\\/:*?"<>|]+/g,'')+'.txt';
+  try{const u=URL.createObjectURL(new Blob(['﻿'+t],{type:'text/plain;charset=utf-8'})),a=document.createElement('a');a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);msg('Ficheiro transferido: '+fn+'. Se continuarem a escrever, transfiram outra vez para ter a versão nova.');vib(20)}
+  catch(e){copyT(t);msg('Não deu para transferir aqui: o texto foi copiado. Colem-no nas notas.')}};
+ const ul=$('#ul');if(ul)ul.onchange=()=>{const fl=ul.files&&ul.files[0];if(!fl)return;const r=new FileReader();r.onload=()=>{const v=PJ.parse(d,r.result),ks=Object.keys(v);
+  if(!ks.length){msg('Este ficheiro não é o do projeto (ou as linhas com dois pontos foram apagadas).');vib(40);return}
+  ks.forEach(k=>{local.ent[k]=v[k];(local.dirty=local.dirty||{})[k]=1});wkSave(true);const y=scrollY;rerender();scrollTo(0,y);msg('Ficheiro aberto: '+ks.length+' campos carregados.');vib(20)};r.readAsText(fl,'utf-8')};
+ const pc=$('#pc');if(pc)pc.onclick=()=>{const u=cadernoURL();
+  if(navigator.share){navigator.share({title:'O nosso projeto',text:'Abram no computador para continuar o projeto:',url:u}).catch(()=>{})}
+  else copyT(u);
+  msg('Link para o computador: '+u+' (enviem-no a vocês próprios).')}}
 
 /* ---------- vistas por tipo ---------- */
 const VIEWS={
@@ -117,6 +124,8 @@ deliver:{render(){const d=D(),TM=Object.values(players).some(x=>x.team),dp=d.pat
   if(!local.dl){local.dl=1;setMain(head()+'<div class="center"><p class="sub">A abrir o vosso trabalho…</p></div>');
    Promise.all([STORE.get(P+'/'+dp+'/'+pid),!isW?Promise.resolve(null):window.DICE?Promise.resolve(window.DICE):STORE.get(P+'/dados/'+pid).catch(()=>null)]).then(([v,dd])=>{local.dice=!!(dd&&dd.marca);local.ent=Object.assign({},dd||{},(v&&(v.d||v.f))||{});local.sent=!!(v&&v.f);local.view=local.sent?'board':'form';local.st=local.st||0;if(T()==='deliver'||T()==='story'||T()==='proj')VIEWS.deliver.render()}).catch(()=>{local.ent={};local.view='form';local.st=0;VIEWS.deliver.render()});return}
   if(!local.ent)return;
+  if(dp==='proj'&&!local.psub){local.psub=STORE.on(P+'/proj/'+pid+'/d',v=>{if(!v||!local.ent)return;let ch=0;FL.forEach(x=>{const k=x.k,a=document.activeElement;if((a&&a.dataset&&a.dataset.k===k)||(local.dirty&&local.dirty[k]))return;const nv=v[k]||'';if((local.ent[k]||'')!==nv){local.ent[k]=nv;ch=1}});
+   if(!ch)return;main.querySelectorAll('[data-k]').forEach(el=>{if(el!==document.activeElement&&el.value!==(local.ent[el.dataset.k]||''))el.value=local.ent[el.dataset.k]||''});if(local.view==='board'){const y=scrollY;VIEWS.deliver.render();scrollTo(0,y)}})}
   const S_=(local.dice?[{intro:1,t:'O vosso sorteio',f:[]}]:[]).concat(d.steps.filter(s=>!(s.brief&&local.dice))),i=local.st||0,nm=me&&(me.team||me.name)||'';
   if(local.view==='board'){
    setMain(head()+'<div class="verdict ok pop"><b>'+esc(d.sentT||'Trabalho enviado')+'</b><div class="sub" style="margin-top:6px">'+esc(d.sentS||'É isto que vão apresentar. Podem corrigir até ao palco.')+'</div></div><h2 style="font-size:clamp(22px,6vw,30px)">'+esc(nm)+'</h2>'+BRD(local.ent)+(d.dl?dlBtn():isW?'':'<button class="btn" id="cp" style="width:100%">Copiar o texto</button><p class="sub" id="cpm" style="text-align:center"></p>')+'<button class="btn ghost" id="ed" style="width:100%">Corrigir</button>');wireDl(d,nm);
@@ -139,7 +148,7 @@ deliver:{render(){const d=D(),TM=Object.values(players).some(x=>x.team),dp=d.pat
   const chk=k=>{const el=$('#ck-'+k),f=s.f.find(x=>x.k===k);if(!el||!f)return;const t=local.ent[k]||'';el.innerHTML=t.trim()?chipH(f.chk==='smart'?smartCheck(t):hookCheck(t)):''};
   const wc=k=>{const el=$('#wc-'+k);if(el){const n=WK.words(local.ent[k]);el.textContent=n?n+(n===1?' palavra':' palavras'):''}};
   main.querySelectorAll('.wg').forEach(b=>b.onclick=()=>{const it=b.parentElement,o=!it.classList.contains('open');it.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.querySelector('i').textContent=o?'−':'+';vib()});
-  main.querySelectorAll('[data-k]').forEach(el=>{chk(el.dataset.k);wc(el.dataset.k);el.oninput=()=>{local.ent[el.dataset.k]=el.value;chk(el.dataset.k);wc(el.dataset.k);wkSave();if(el.dataset.k in {marca:1,heroi:1,conflito:1,canal:1})main.querySelectorAll('[data-o="'+el.dataset.k+'"]').forEach(b=>b.classList.toggle('sel',b.textContent===el.value))}});
+  main.querySelectorAll('[data-k]').forEach(el=>{chk(el.dataset.k);wc(el.dataset.k);el.oninput=()=>{local.ent[el.dataset.k]=el.value;(local.dirty=local.dirty||{})[el.dataset.k]=1;chk(el.dataset.k);wc(el.dataset.k);wkSave();if(el.dataset.k in {marca:1,heroi:1,conflito:1,canal:1})main.querySelectorAll('[data-o="'+el.dataset.k+'"]').forEach(b=>b.classList.toggle('sel',b.textContent===el.value))}});
   main.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{const k=b.dataset.o;local.ent[k]=b.textContent;if(k==='marca'){wkSave();const y=scrollY;VIEWS.deliver.render();scrollTo(0,y);return}const inp=main.querySelector('[data-k="'+k+'"]');if(inp)inp.value=b.textContent;main.querySelectorAll('[data-o="'+k+'"]').forEach(x=>x.classList.toggle('sel',x===b));vib();wkSave()});
   if($('#bk'))$('#bk').onclick=()=>{local.st=i-1;VIEWS.deliver.render();scrollTo(0,0)};
   $('#nx').onclick=()=>{local.st=i+1;local.ok=0;wkSave(true);VIEWS.deliver.render();scrollTo(0,0)}}},

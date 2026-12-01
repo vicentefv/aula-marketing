@@ -3017,7 +3017,7 @@ window.ACT={
    {k:'hist',l:'A vossa história',ph:'Escrevam aqui a história, com as vossas palavras…',big:1}]},
   {part:'Parte 2 · Vender a ideia',t:'O pitch',s:'O que vão dizer para vender a ideia.',gh:'Perguntas para pensar',guide:[['Como começam?','o gancho','A primeira frase da apresentação. Tem de fazer a sala prestar atenção.'],['O que querem que fique?','a frase','A ideia toda numa frase curta, para se lembrarem dela depois.'],['O que prometem?','a prova','O resultado que a solução traz, com um número.']],f:[
    {k:'gancho',l:'Gancho (a primeira frase da apresentação)',h:'gancho',ph:'A Rita pagou um ano de aulas e não sabia se tinha aprendido.',ta:1},
-   {k:'frase',l:'A frase que fica',ph:'De aulas para percursos.'},
+   {k:'frase',l:'A frase que fica',ph:'Uma frase curta que fique na cabeça.'},
    {k:'prova',l:'O que prometem, com um número',ph:'Mais alunos a renovar o curso no primeiro ano.',ta:1}]}]},
  votacao:{wk:true,type:'rate',t:'Votação dos pitches',pitch:120,
   crit:[['História','Prendeu-nos do início ao fim.'],['Gancho e peça','Parávamos o scroll para ver.'],['Apresentação','Clara e convincente.']]}
@@ -3064,6 +3064,21 @@ window.GLOSS={
  arq:['Arquitetura de Informação','Como a solução se organiza: o que o cliente vê (site, app, canais), os conteúdos e os dados por trás, e como tudo se liga.'],
  disrupt:['Tecnologias disruptivas','Tecnologias que mudam a forma de trabalhar: IA, Big Data, IoT, realidade virtual ou metaverso, Web3 ou blockchain. O trabalho pede pelo menos duas.'],
  roadmap:['Roadmap','O plano por etapas: o que se faz primeiro e o que vem depois.']
+};
+/* projeto: o ficheiro .txt (editável) e a leitura de volta, para continuarem no telemóvel ou no computador */
+window.PJ={
+ head:'Podem editar este ficheiro. Escrevam por baixo de cada linha que acaba em dois pontos e não apaguem essas linhas: assim podem voltar a abri-lo no telemóvel ou no computador.',
+ txt(d,f,nm){f=f||{};const L=[],dt=new Date();let pt='';
+  L.push((d.t||'O vosso projeto').toUpperCase()+(nm?' · '+nm:''));L.push('Transferido a '+dt.toLocaleDateString('pt-PT')+', '+dt.toLocaleTimeString('pt-PT',{hour:'2-digit',minute:'2-digit'}));L.push(PJ.head);
+  d.steps.forEach((s,i)=>{if(s.part&&s.part!==pt){pt=s.part;L.push('','','== '+s.part.toUpperCase()+' ==')}L.push('','# '+(i+1)+'. '+s.t.toUpperCase());s.f.forEach(x=>{L.push('',x.l+':',String(f[x.k]||'').trim())})});
+  return L.join('\r\n')+'\r\n'},
+ parse(d,text){const n=s=>String(s||'').normalize('NFC').trim().replace(/\s*:$/,'').toLowerCase(),F={};d.steps.forEach(s=>s.f.forEach(x=>{F[n(x.l)]=x.k}));
+  const out={};let cur=null,buf=[];const flush=()=>{if(cur){out[cur]=buf.join('\n').replace(/^\s+|\s+$/g,'')}buf=[]};
+  String(text||'').replace(/^﻿/,'').split(/\r?\n/).forEach(line=>{const t=line.trim();
+   if(/:\s*$/.test(t)&&F[n(t)]){flush();cur=F[n(t)];return}
+   if(/^#\s*\d+\.\s/.test(t)||/^==.*==$/.test(t)){flush();cur=null;return}
+   if(cur)buf.push(line.replace(/\s+$/,''))});
+  flush();return out}
 };
 window.ACTS=Object.keys(ACT).map(id=>({id,t:ACT[id].t}));
 
@@ -3368,6 +3383,7 @@ function go(n,dir){
   hide(cur);show(n,{full:true,dir});tl.play();if(cl)gsap.to(cl,{opacity:0,duration:.35,ease:'power1.out',onComplete:()=>cl.remove()});return}
  if(dir>0&&SL[n].morphFrom&&SL[cur]&&SL[cur].id===SL[n].morphFrom)return goMorph(n,1);
  if(dir<0&&SL[cur]&&SL[cur].morphFrom&&SL[cur].morphFrom===SL[n].id)return goMorph(n,-1);
+ {const o=SL[cur]&&SL[cur].el;if(o)gsap.to([...o.children].filter(x=>x.offsetParent!==null||x.tagName==='svg'),{autoAlpha:0,y:dir>0?-28:28,duration:.3,ease:'power2.in',stagger:.012,overwrite:'auto'})}
  const T=TH[SL[n].th],w=$('#wipe'),kind=TRL[n%TRL.length];
  w.style.visibility='visible';
  mtl=gsap.timeline({onComplete:()=>{w.style.visibility='hidden';$$('#wipe>div').forEach(d=>d.style.display='none');gsap.set($$('#wipe i,#wp,#wc'),{clearProps:'all'});gsap.set(slidesEl,{clearProps:'all'})}});
@@ -5048,13 +5064,10 @@ const pjH=f=>{const g=k=>String(f[k]||'').trim(),t=k=>g(k)?H(g(k)):'<span class=
  return `<div class="lv-pj"><div class="lv-pjl"><div class="lv-wbc"><small>A empresa</small><b>${t('emp')}</b><p>${t('faz')}</p><small>O gap</small><p>${t('gap')}</p></div><div class="lv-wbc"><small>A solução</small><p>${t('solucao')}</p><small>As tecnologias</small><p>${t('tecs')}</p></div><div class="lv-wbc"><small>O roadmap</small><p>1 · ${t('r1')}<br>2 · ${t('r2')}<br>3 · ${t('r3')}</p></div></div>
  <div class="lv-pjr"><div class="lv-wbc lv-pjq"><small>O gancho</small><q>${t('gancho')}</q></div><div class="lv-wbc"><small>O herói: ${t('pnome')}</small><div class="lv-wbt" style="margin-top:6px;max-height:190px;overflow:auto">${g('hist')?H(g('hist')):'—'}</div></div><div class="lv-pj2"><div class="lv-wbc"><small>A frase que fica</small><q>${t('frase')}</q></div><div class="lv-wbc"><small>O que prometem</small><p>${t('prova')}</p></div></div></div></div>`};
 V.proj={
- body(){if(!online())return offMsg();const t=teams(),N=pjD().steps.flatMap(s=>s.f).length,sel=act.sel&&players[act.sel]?Object.assign({id:act.sel},players[act.sel]):null;
-  if(sel){const f=pjF(sel.id)||(pjN(pjDr(sel.id))?pjDr(sel.id):null);return `<div style="display:flex;align-items:center;gap:22px;margin-bottom:14px"><div class="lv-rt" style="font-size:48px;line-height:1.05">${tmName(sel)}</div><div class="lv-pl" style="margin-left:auto">${['«Gostei de…»','«Mudava…»','«E se…?»'].map(x=>`<span class="lv-chip">${x}</span>`).join('')}</div></div>${f?pjH(f):'<p class="lead mut">Este grupo ainda não preencheu nada.</p>'}`}
-  return `<p class="lead" style="margin-bottom:22px">Cada grupo estrutura a ideia e prepara a venda no telemóvel do responsável. Toca num grupo para mostrar a ideia no ecrã.</p><div class="lv-tiles">${t.map(p=>{const s=!!pjF(p.id),k=pjN(pjDr(p.id));return `<div class="card lv-tile${s?' win':''}${k?' lv-click':''}"${k?` data-t="${p.id}"`:''}><div class="lv-nm">${dot(p.color)}${H(tnm(p))}<span style="margin-left:auto;font-size:22px" class="${s?'':'mut'}">${s?'Guardado ✓':k?'A preencher':'Por começar'}</span></div>${bar(Math.round(k/N*100),s)}<div class="mut" style="font-size:20px">${k} de ${N} campos</div></div>`}).join('')||'<p class="lead mut">Ainda nenhum grupo entrou na sala.</p>'}</div>`},
- wire(b){if(!online())return;b.querySelectorAll('[data-t]').forEach(el=>el.onclick=()=>patch({sel:el.dataset.t}))},
- ctl(){if(!online())return mode==='offline'?offCtl():[];const S=teams().filter(p=>pjN(pjDr(p.id)));
-  if(act.sel){const i=S.findIndex(p=>p.id===act.sel);return [...(S[i+1]?[{t:'Grupo seguinte',p:1,f:()=>patch({sel:S[i+1].id})}]:[]),{t:'Voltar aos grupos',p:S[i+1]?0:1,f:()=>patch({sel:null})}]}
-  return S.length?[{t:'Mostrar o primeiro grupo',p:1,f:()=>patch({sel:S[0].id})}]:[]}
+ body(){if(!online())return offMsg();const t=teams(),N=pjD().steps.flatMap(s=>s.f).length;
+  return `<p class="lead" style="margin-bottom:22px">O progresso de cada grupo, campo a campo. O que escrevem fica no telemóvel do responsável.</p><div class="lv-tiles">${t.map(p=>{const s=!!pjF(p.id),k=pjN(pjDr(p.id));return `<div class="card lv-tile${s?' win':''}"><div class="lv-nm">${dot(p.color)}${H(tnm(p))}<span style="margin-left:auto;font-size:22px" class="${s?'':'mut'}">${s?'Guardado ✓':k?'A preencher':'Por começar'}</span></div>${bar(Math.round(k/N*100),s)}<div class="mut" style="font-size:20px">${k} de ${N} campos</div></div>`}).join('')||'<p class="lead mut">Ainda nenhum grupo entrou na sala.</p>'}</div>`},
+ wire(){},
+ ctl(){return online()?[]:mode==='offline'?offCtl():[]}
 };
 V.story={
  body(){if(!online())return offMsg();const t=teams(),N=hsFields().length,sel=act.sel&&players[act.sel]?Object.assign({id:act.sel},players[act.sel]):null;
@@ -5270,7 +5283,7 @@ liveS('live-resultado','resultado','Workshop',FW,'Workshop · Resultados','Os re
 /* ================= O MEU TRABALHO COMO EXEMPLO (o processo, cena a cena, com o que defini no trabalho) ================= */
 const FP='O trabalho · O processo';
 const RED='#E8735A';
-const big=(t,st='')=>`<div class="title" style="margin:0;${st}">${t}</div>`;
+const big=(t,st='')=>`<div class="title" data-a="words" style="margin:0;${st}">${t}</div>`;
 const stepHead=(n,t)=>`<div data-a="up" style="${abs(128,96,'display:flex;align-items:center;gap:22px')}"><span style="width:84px;height:84px;border-radius:50%;background:var(--acc);color:var(--pc,#06120B);display:flex;align-items:center;justify-content:center;font:800 34px/1 'DM Sans'">${n}</span><span class="k" style="font-size:22px;letter-spacing:.16em">${t}</span></div>`;
 const pcInit=id=>r=>{const s=SL.find(x=>x.id===id);r.style.setProperty('--pc',s&&s.th==='cream'?'#FFFFFF':'#06120B')};
 const svgI=(p,s,c='var(--acc)',w=5,at='.2',dur='1')=>`<svg data-a="draw" data-at="${at}" data-dur="${dur}" viewBox="0 0 120 120" width="${s}" height="${s}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" style="display:block">${p}</svg>`;
@@ -5328,8 +5341,7 @@ S('cs-mapa','cream','O meu trabalho','O processo em quatro fases',FP,`
   <svg data-a="draw" data-dur=".7" viewBox="0 0 1920 1080" style="position:absolute;inset:0;width:100%;height:100%" fill="none"><path d="M${i?x-446+62:128},520 L${x-62},520" stroke="var(--acc)" stroke-width="12" stroke-linecap="round"/></svg>
   <div data-a="up" data-at=".3" class="txt mut" style="position:absolute;left:${x-210}px;top:396px;width:420px;text-align:center;font-size:30px">${m[2]}</div>
   <div data-a="pop" data-at=".45" style="position:absolute;left:${x-62}px;top:458px;width:124px;height:124px;border-radius:50%;background:var(--acc);color:var(--pc,#06120B);display:flex;align-items:center;justify-content:center;font:800 46px/1 'DM Sans';box-shadow:0 0 0 14px color-mix(in srgb,var(--acc) 20%,transparent)">${m[0]}</div>
-  <div data-a="up" data-at=".6" class="t3" style="position:absolute;left:${x-210}px;top:614px;width:420px;text-align:center;font-size:42px;line-height:1.1">${m[1]}</div></div>`}).join('')}
- <div data-step data-a="up" style="${abs(128,830,'width:1664px;display:flex;justify-content:center;align-items:center;gap:34px')}">${big('<s style="opacity:.45">Aulas</s>','font-size:76px')}<span style="font:800 76px Syne;color:var(--acc)">→</span>${big('<span class="acc">Percursos</span>','font-size:76px')}</div>`);
+  <div data-a="up" data-at=".6" class="t3" style="position:absolute;left:${x-210}px;top:614px;width:420px;text-align:center;font-size:42px;line-height:1.1">${m[1]}</div></div>`}).join('')}`);
 
 /* 5 · fase 1: os trunfos */
 S('cs-p1','ink','O meu trabalho','Quem é a empresa',FP,`
@@ -5488,6 +5500,61 @@ S('cs-fio','ink','O meu trabalho','Cada solução fecha um gap',FP,`
  {onStep:(r,el,i,t)=>{if(i>2)return;t.fromTo(el,{y:-260,autoAlpha:0},{y:0,autoAlpha:1,duration:.9,ease:'bounce.out'},0).to(q('.gh'+i,r),{autoAlpha:0,duration:.3},.5).call(()=>qq('.gp'+i,r).forEach(e=>e.classList.add('on')),null,.7)},
   onUnstep:(r,el,i)=>{if(i>2)return;G.to(q('.gh'+i,r),{autoAlpha:1,duration:.3});qq('.gp'+i,r).forEach(e=>e.classList.remove('on'))}});
 
+
+/* ===== o que faltava do relatório: maturidade, proposta de valor, fluxo com os agentes, riscos ===== */
+/* fase 1 · maturidade digital em cinco dimensões: o que já existe e o que falta */
+IC.chat='<path d="M14 18h92v62H54L30 102V80H14z"/><path d="M34 42h52M34 58h34"/>';
+const MAT=[['doc','Conteúdos','Materiais e fichas','Organizar por nível e versão'],['person','Experiência','Relação forte na aula','Continuidade entre aulas'],['chat','Comercial','Contactos pelo site','Seguimento rápido'],['team','Pedagogia','O professor no centro','Tempo para acompanhar'],['net','Dados','Os dados existem','Ligados e úteis para decidir']];
+S('cs-mat','ink','O meu trabalho','Maturidade digital',FP,`
+ ${stepHead('01','Auditoria As-Is · maturidade digital')}
+ <div style="${abs(128,200,'width:1664px')}">${big('Cinco dimensões','font-size:72px')}</div>
+ ${MAT.map((m,i)=>{const x=128+i*336;return `<div data-a="pop" data-at="${(.2+i*.12).toFixed(2)}" style="${abs(x,320,'width:316px;height:560px;border-radius:30px;background:var(--card);border:2px solid var(--cardb);padding:28px 24px;display:flex;flex-direction:column;gap:14px')}">
+  <div style="width:84px;height:84px;border-radius:50%;background:color-mix(in srgb,var(--acc) 16%,transparent);display:flex;align-items:center;justify-content:center">${svgI(IC[m[0]],52,'var(--acc)',6,(.4+i*.12).toFixed(2),'.8')}</div>
+  <div class="t3" style="font-size:36px">${m[1]}</div>
+  <div style="border-radius:16px;padding:14px 16px;background:color-mix(in srgb,var(--acc) 14%,transparent)"><div class="k" style="font-size:15px">Já existe</div><div class="txt" style="font-size:24px;line-height:1.25;margin-top:4px">${m[2]}</div></div>
+  <div class="mt-f" style="border-radius:16px;padding:14px 16px;border:3px dashed ${RED};margin-top:auto"><div class="k" style="font-size:15px;color:${RED}">Falta</div><div class="txt" style="font-size:24px;line-height:1.25;margin-top:4px">${m[3]}</div></div></div>`}).join('')}
+ <div data-step data-a="none" style="position:absolute;inset:0;pointer-events:none"></div>
+ <div data-step data-a="up" style="${abs(128,920,'width:1664px;text-align:center')}"><div class="lead" style="font-size:32px">Maturidade digital não é ter muitas ferramentas. <b>É pô-las a trabalhar juntas.</b></div></div>`,
+ {init:r=>{G.set(qq('.mt-f',r),{autoAlpha:0,y:20})},onStep:(r,el,i,t)=>{if(i===0)t.to(qq('.mt-f',r),{autoAlpha:1,y:0,duration:.6,stagger:.12,ease:'back.out(1.6)'},0)},onUnstep:(r,el,i)=>{if(i===0)G.to(qq('.mt-f',r),{autoAlpha:0,y:20,duration:.3})}});
+
+/* fase 2 · uma proposta de valor, dois públicos, e o novo portefólio */
+const VAL=[['Alunos',['Diagnóstico','Aulas e prática','Feedback','Certificado']],['Empresas',['Programa por setor','Assiduidade','Relatório para RH','Renovação']]];
+S('cs-valor','cream','O meu trabalho','Proposta de valor',FP,`
+ ${stepHead('02','Estratégia To-Be · proposta de valor')}
+ <div style="${abs(128,200,'width:1664px')}">${big('Uma proposta, <span class="acc">dois públicos</span>','font-size:72px')}</div>
+ ${VAL.map((v,r)=>{const y=r?650:440;return `<div data-step data-a="none" style="position:absolute;inset:0;pointer-events:none">
+  <div data-a="left" class="t3" style="${abs(128,y-30,'width:250px;font-size:44px')}">${v[0]}</div>
+  <svg data-a="draw" data-at=".2" data-dur="1.1" viewBox="0 0 1920 1080" style="position:absolute;inset:0;width:100%;height:100%" fill="none"><path d="M430,${y} L1700,${y}" stroke="var(--acc)" stroke-width="10" stroke-linecap="round" opacity=".55"/></svg>
+  ${v[1].map((s,i)=>{const x=480+i*400;return `<div data-a="pop" data-at="${(.4+i*.18).toFixed(2)}" style="position:absolute;left:${x-26}px;top:${y-26}px;width:52px;height:52px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 10px color-mix(in srgb,var(--acc) 20%,transparent)"></div><div data-a="up" data-at="${(.5+i*.18).toFixed(2)}" class="t3" style="position:absolute;left:${x-170}px;top:${y+44}px;width:340px;text-align:center;font-size:30px;line-height:1.15">${s}</div>`}).join('')}</div>`}).join('')}
+ <div data-step data-a="kids" style="${abs(128,880,'width:1664px;display:flex;justify-content:center;flex-wrap:wrap;gap:14px')}"><span class="k" style="align-self:center;margin-right:8px;font-size:18px">Novas linhas</span>${['Certificações','Microaprendizagem','Formação por setor','Academias para empresas'].map(x=>`<span class="pill" style="font-size:18px">${x}</span>`).join('')}</div>`);
+
+/* fase 3 · a informação acompanha o aluno, de agente em agente */
+const FLX=[['Website','Website e Admissão','Diagnóstico marcado'],['Diagnóstico','Diagnóstico e Percurso','Plano à medida'],['Aprendizagem','Tutor do Aluno','Prática entre aulas'],['Professor','Professor e Conteúdos','Aula ajustada'],['Relatórios','Dados e Relatórios','Progresso e renovação']],FX5=[300,630,960,1290,1620];
+S('cs-fluxo','ink','O meu trabalho','O fluxo de informação',FP,`
+ ${stepHead('03','Arquitetura de Informação · fluxo')}
+ <div style="${abs(128,200,'width:1664px')}">${big('A informação <span class="acc">acompanha</span> o aluno','font-size:68px')}</div>
+ <div class="fx-tk" style="${abs(FX5[0]-170,330,'width:340px;text-align:center;z-index:5;opacity:0')}"><span style="display:inline-block;padding:12px 22px;border-radius:999px;background:var(--acc);color:var(--pc,#06120B);font:700 24px 'DM Sans';box-shadow:0 12px 30px rgba(0,0,0,.3)">«Inglês para reuniões»</span></div>
+ ${FLX.map((f,i)=>{const x=FX5[i];return `<div data-step data-a="none" style="position:absolute;inset:0;pointer-events:none">
+  ${i?`<svg data-a="draw" data-dur=".5" viewBox="0 0 1920 1080" style="position:absolute;inset:0;width:100%;height:100%" fill="none"><path d="M${FX5[i-1]+95},500 L${x-95},500" stroke="var(--acc)" stroke-width="8" stroke-linecap="round" stroke-dasharray="2 18"/></svg>`:''}
+  <div data-a="pop" data-at=".25" style="position:absolute;left:${x-90}px;top:410px;width:180px;height:180px;border-radius:50%;background:var(--card);border:4px solid var(--acc);display:flex;align-items:center;justify-content:center;text-align:center;z-index:3"><span class="t3" style="font-size:19px;line-height:1.1">${f[0]}</span></div>
+  <div data-a="up" data-at=".45" style="position:absolute;left:${x-155}px;top:612px;width:310px;text-align:center"><div class="k" style="font-size:15px">Agente</div><div class="t3" style="font-size:26px;margin-top:4px;line-height:1.15">${f[1]}</div><div class="txt mut" style="font-size:22px;margin-top:10px">${f[2]}</div></div></div>`}).join('')}
+ <div data-step data-a="up" style="${abs(128,870,'width:1664px;text-align:center')}"><div class="lead" style="font-size:32px">O aluno diz o objetivo uma vez. <b>Cada etapa já o conhece.</b></div></div>`,
+ {onStep:(r,el,i,t)=>{if(i>4)return;const tk=q('.fx-tk',r);if(i===0)t.to(tk,{opacity:1,y:0,duration:.5},0.3);else t.to(tk,{left:FX5[i]-170,duration:.8,ease:'power3.inOut'},0)},
+  onUnstep:(r,el,i)=>{if(i>4)return;const tk=q('.fx-tk',r);if(i===0)G.to(tk,{opacity:0,duration:.3});else G.to(tk,{left:FX5[i-1]-170,duration:.5})}});
+
+/* fase 4 · riscos e como se evitam: cada cartão vira do risco para a resposta */
+const RSK=[['Baixa adoção','A equipa vê a IA como ameaça.','Pilotos pequenos, formação e mostrar o tempo poupado.'],['Tecnologia sem uso','Compram ferramentas que ninguém usa.','Primeiro os processos e os KPIs, depois as ferramentas.'],['Qualidade da IA','Conteúdos com erros ou fora do nível.','Validação humana e revisão de cada conteúdo.'],['Dados e RGPD','Dados a mais ou pouco claros.','Consentimento, dados mínimos e acesso limitado.']];
+S('cs-riscos','cream','O meu trabalho','Riscos',FP,`
+ ${stepHead('04','Roadmap e KPIs · riscos')}
+ <div style="${abs(128,200,'width:1664px')}">${big('Riscos e como se <span class="acc">evitam</span>','font-size:72px')}</div>
+ ${RSK.map((k,i)=>{const x=128+i*424;return `<div data-a="pop" data-at="${(.2+i*.12).toFixed(2)}" style="${abs(x,340,'width:396px;height:440px')}">
+  <div class="rk-f" style="position:absolute;inset:0;border-radius:30px;background:var(--card);border:3px solid ${RED};padding:34px 30px;display:flex;flex-direction:column"><div class="k" style="color:${RED};font-size:18px">Risco</div><div class="t3" style="font-size:40px;margin-top:10px;line-height:1.1">${k[0]}</div><div class="txt" style="font-size:26px;line-height:1.3;margin-top:auto">${k[1]}</div></div>
+  <div class="rk-b" style="position:absolute;inset:0;border-radius:30px;background:var(--acc);padding:34px 30px;display:flex;flex-direction:column;opacity:0"><div class="k" style="color:var(--pc,#06120B);opacity:.75;font-size:18px">Como se evita</div><div class="t3" style="font-size:40px;margin-top:10px;line-height:1.1;color:var(--pc,#06120B)">${k[0]}</div><div class="txt" style="font-size:26px;line-height:1.3;margin-top:auto;color:var(--pc,#06120B)">${k[2]}</div></div></div>`}).join('')}
+ ${RSK.map(()=>`<div data-step data-a="none" style="position:absolute;inset:0;pointer-events:none"></div>`).join('')}
+ <div data-step data-a="up" style="${abs(128,860,'width:1664px;text-align:center')}"><div class="lead" style="font-size:32px">Automatizar o repetitivo. <b>As decisões sensíveis ficam nas pessoas.</b></div></div>`,
+ {onStep:(r,el,i,t)=>{if(i>3)return;const F=qq('.rk-f',r)[i],B=qq('.rk-b',r)[i];t.to(F,{rotationY:90,duration:.35,ease:'power2.in'},0).set(F,{opacity:0}).fromTo(B,{rotationY:-90,opacity:1},{rotationY:0,duration:.45,ease:'back.out(1.4)'})},
+  onUnstep:(r,el,i)=>{if(i>3)return;G.set(qq('.rk-b',r)[i],{opacity:0});G.set(qq('.rk-f',r)[i],{opacity:1,rotationY:0})}});
+
 /* ================= CITY SCHOOL 2030 (o PowerPoint tal como está, slide a slide) ================= */
 const CS_T=['City School 2030', 'Da identidade à execução', 'Quem é a empresa', 'Quem é a City School', 'Oferta e modelo atual', 'As-Is, mercado e gap', 'Como a City School funciona hoje', 'Cinco dimensões críticas', 'O valor existe, mas está fragmentado', 'Forças, fragilidades e contexto competitivo', 'Transformar forças em vantagem competitiva', 'O mercado já mudou', 'Líderes de mercado vs City School', 'Qual é a diferença a fechar', 'To-Be e solução', 'De aulas para percursos', 'Como imaginamos a City School em 2030', 'Uma proposta de valor, dois públicos', 'A nossa proposta para a City School', 'Primeiro a base, depois a IA', 'Arquitetura-alvo em cinco camadas', 'Duas tecnologias estruturantes', 'Que informação deve alimentar a decisão', 'Plataforma City School', 'Equipa de 6 agentes de IA', 'Seis agentes, uma equipa coordenada', 'Exemplo interativo', 'A jornada torna-se acompanhamento contínuo', 'Ciclo de vida moderno dos conteúdos', 'Como classificar conteúdos e fluxos', 'Novo portefólio e modelo de negócio', 'Motor de crescimento empresarial', 'Implementação', 'Frentes de trabalho', 'Adoção, confiança e IA responsável', 'O sucesso tem de ser visível', 'Roadmap 2026-2030', 'Conclusão'];
 CS_T.forEach((t,i)=>{const n=String(i+1).padStart(2,'0');S('cs-'+n,'ink','City School 2030',t,'',`<img class="csimg" src="cs2030/${n}.jpg" alt="" decoding="sync">`);SLIDES[SLIDES.length-1].cs=1});
@@ -5508,8 +5575,7 @@ S('rel-o','ink','Entregas','O que vão entregar',FR,`
  <div data-step data-a="none" style="position:absolute;inset:0;pointer-events:none">
   <div data-a="pop" style="${abs(1310,300,'width:400px;height:250px;border-radius:20px;border:9px solid color-mix(in srgb,var(--fg) 85%,transparent);background:var(--card);padding:28px 30px')}"><div class="wf" style="width:55%;height:22px;background:var(--acc)"></div><div style="display:flex;gap:16px;margin-top:22px;align-items:flex-end">${[60,90,120].map(h=>`<div class="wf" style="width:60px;height:${h}px"></div>`).join('')}</div></div>
   <div data-a="none" style="${abs(1490,550,'width:40px;height:60px;background:color-mix(in srgb,var(--fg) 85%,transparent)')}"></div>
-  <div data-a="pop" data-at=".3" style="${abs(1690,220,'width:130px;height:130px;border-radius:50%;background:var(--card);display:flex;align-items:center;justify-content:center;position:absolute')}"><svg data-a="draw" data-at=".5" data-dur="1.4" viewBox="0 0 130 130" width="130" height="130" style="position:absolute;inset:0" fill="none"><circle cx="65" cy="65" r="56" stroke="var(--acc)" stroke-width="10" stroke-linecap="round" transform="rotate(-90 65 65)"/></svg><span class="num" style="font-size:46px;color:var(--acc)">20</span></div>
-  <div data-a="up" data-at=".5" style="${abs(1248,680,'width:544px;text-align:center')}"><div class="t3" style="font-size:48px">A apresentação</div><div class="txt mut" style="font-size:30px;margin-top:8px">20 minutos para vender a solução</div></div></div>
+  <div data-a="up" data-at=".5" style="${abs(1248,680,'width:544px;text-align:center')}"><div class="t3" style="font-size:48px">A apresentação</div><div class="txt mut" style="font-size:30px;margin-top:8px">para vender a solução</div></div></div>
  <div data-step data-a="up" style="${abs(128,880,'width:1664px;text-align:center')}">${big('O relatório <span class="acc">explica.</span> A apresentação <span class="acc">vende.</span>','font-size:54px')}</div>`,
  {init:r=>{G.fromTo(q('.rl-tap',r),{opacity:1},{opacity:.35,duration:.7,repeat:-1,yoyo:true,ease:'sine.inOut'})}});
 
@@ -5545,8 +5611,7 @@ S('tr-historia','cream','Trabalho','A City School é uma história',FT,`
   <svg data-a="draw" data-dur=".9" viewBox="0 0 1920 1080" style="position:absolute;inset:0;width:100%;height:100%" fill="none"><path d="${csSeg(i+1)}" stroke="var(--acc)" stroke-width="10" stroke-linecap="round"/><path d="M${x},${c.top?c.T+190:y+34} L${x},${c.top?y-34:c.T-8}" stroke="var(--acc)" stroke-width="3" stroke-dasharray="6 8" opacity=".7"/></svg>
   <div data-a="pop" data-at=".55" style="position:absolute;z-index:6;left:${x-34}px;top:${y-34}px;width:68px;height:68px;border-radius:50%;background:var(--acc);color:var(--pc,#06120B);display:flex;align-items:center;justify-content:center;font:700 32px/1 'DM Sans';box-shadow:0 0 0 8px color-mix(in srgb,var(--acc) 22%,transparent)">${i+1}</div>
   <div data-a="up" data-at=".75" class="card" style="position:absolute;z-index:5;left:${c.L}px;top:${c.T}px;width:390px;padding:18px 24px"><div class="k" style="font-size:15px;letter-spacing:.1em">Fase ${r[2]} · ${r[3]}</div><div class="t3" style="font-size:30px;color:var(--acc);margin-top:8px;white-space:nowrap">${r[0]}</div><div class="txt" style="font-size:24px;line-height:1.25;margin-top:4px">${r[1]}</div></div></div>`}).join('')}
- <div data-step data-a="fade" class="trq"><div class="trq-c"><div class="k">A frase do trabalho</div><div class="title" style="font-size:96px;margin:18px 0 0;line-height:1.05">«De aulas para percursos.»</div>
-  <div data-step data-a="pop" class="trq-d">Alguma dúvida<span class="acc">?</span></div></div></div>`,
+ <div data-step data-a="fade" class="trq"><div class="trq-c"><div data-a="pop" class="trq-d" style="margin-top:0">Alguma dúvida<span class="acc">?</span></div></div></div>`,
  {init:(r)=>{const s=SL.find(x=>x.id==='tr-historia');r.style.setProperty('--pb',((s&&TH[s.th])||TH.cream).base);r.style.setProperty('--pc',s&&s.th==='cream'?'#FFFFFF':'#06120B')}});
 
 S('tr-heroi','ink','Trabalho','O herói é o cliente',FT,`
@@ -5594,7 +5659,6 @@ const FA2='Atividade · O vosso projeto';
 const AP1=[['bld','A empresa'],['bulb','Para onde vai'],['net','Como se organiza'],['arrow','Como se faz']],AP2=[['person','O herói'],['story','A história'],['quote','O pitch']];
 S('at-guia','ink','Atividade','O que vão preencher',FA2,`
  ${eb('Atividade · No telemóvel do responsável')}${ti('Estruturar e vender')}
- <div class="timer" data-min="30" data-a="pop" style="right:128px;top:84px;--sz:210px"></div>
  <div data-a="up" data-at=".2" class="k" style="${abs(128,318,'font-size:22px')}">Parte 1 · Estruturar a ideia</div>
  ${AP1.map((e,i)=>{const x=230+i*250;return `<div data-a="pop" data-at="${(.3+i*.15).toFixed(2)}" style="position:absolute;left:${x-85}px;top:370px;width:170px;height:170px;border-radius:50%;background:var(--card);border:4px solid var(--acc);display:flex;align-items:center;justify-content:center">${svgI(IC[e[0]],86,'var(--acc)',5,(.5+i*.15).toFixed(2),'.8')}</div><div data-a="up" data-at="${(.6+i*.15).toFixed(2)}" class="t3" style="position:absolute;left:${x-120}px;top:560px;width:240px;text-align:center;font-size:32px;line-height:1.1">${e[1]}</div>`}).join('')}
  <svg data-a="draw" data-at="1.3" data-dur=".8" viewBox="0 0 1920 1080" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none" fill="none"><path d="M1095,455 L1180,455 M1150,425 L1180,455 L1150,485" stroke="var(--acc)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -5602,7 +5666,7 @@ S('at-guia','ink','Atividade','O que vão preencher',FA2,`
  ${AP2.map((e,i)=>{const x=1300+i*200;return `<div data-a="pop" data-at="${(1.6+i*.15).toFixed(2)}" style="position:absolute;left:${x-80}px;top:375px;width:160px;height:160px;border-radius:50%;background:var(--acc);display:flex;align-items:center;justify-content:center">${svgI(IC[e[0]],80,'var(--pc,#06120B)',5,(1.8+i*.15).toFixed(2),'.8')}</div><div data-a="up" data-at="${(1.9+i*.15).toFixed(2)}" class="t3" style="position:absolute;left:${x-110}px;top:560px;width:220px;text-align:center;font-size:32px;line-height:1.1">${e[1]}</div>`}).join('')}
  <div data-a="up" data-at="2.3" style="${abs(128,760,'width:1664px;text-align:center')}">${big('Como na minha atividade: o herói é o <span class="acc">cliente.</span>','font-size:50px')}<div class="lead mut" style="font-size:30px;margin-top:16px">Cada termo técnico tem um «?» no telemóvel. A qualquer momento, transferem tudo em .txt.</div></div>`,
  {init:()=>{try{LV.cue('projeto')}catch(e){}}});
-liveS('live-proj','projeto','Atividade',FA2,'Atividade · Partilha','A ideia de cada grupo','Cada grupo vende a sua ideia. A turma responde com uma frase.');
+liveS('live-proj','projeto','Atividade',FA2,'Atividade · Progresso','O progresso dos grupos','Quanto cada grupo já preencheu.');
 S('at-fim','cream','Atividade','Guardem o que fizeram',FA2,`
  ${eb('Antes de saírem')}${ti('Guardem o que fizeram')}
  <div data-a="pop" data-at=".2" style="${abs(1420,250,'width:340px;height:680px;border-radius:50px;border:14px solid color-mix(in srgb,var(--fg) 85%,transparent);background:var(--card);overflow:hidden;padding:60px 30px 30px;display:flex;flex-direction:column;gap:16px')}"><div class="wf" style="width:60%;height:20px"></div>${[0,1,2,3].map(()=>`<div class="wf" style="width:100%;height:64px;border-radius:16px"></div>`).join('')}<div class="at-dl" style="margin-top:auto;height:70px;border-radius:35px;border:3px dashed var(--acc);display:flex;align-items:center;justify-content:center;font:700 22px 'DM Sans';color:var(--acc)">⬇ Transferir tudo (.txt)</div></div>
@@ -5905,7 +5969,7 @@ const N2={
 Object.assign(N2,N3,N4);
 const ORDER=[
  ['O projeto',['pj-capa']],
- ['O meu trabalho',['cs-capa','cs-intro','cs-dvt','cs-mapa','cs-p1','cs-p2','cs-p2b','cs-ilhas','cs-p3','cs-tec','cs-p3b','cs-arq','cs-ciclo','cs-proto','cs-p4','cs-kpi','cs-fio']],
+ ['O meu trabalho',['cs-capa','cs-intro','cs-dvt','cs-mapa','cs-p1','cs-mat','cs-p2','cs-p2b','cs-ilhas','cs-p3','cs-valor','cs-tec','cs-p3b','cs-arq','cs-ciclo','cs-fluxo','cs-proto','cs-p4','cs-kpi','cs-riscos','cs-fio']],
  ['Entregas',['rel-o','rel-est']],
  ['Atividade',['at-capa','tr-historia','tr-heroi','live-tsala','at-guia','live-proj','at-fim']]
 ];
@@ -5928,7 +5992,7 @@ Object.assign(N2,{
 });
 Object.assign(N2,{
 'cs-intro':'Introdução: o trabalho que fiz como aluno. Uma escola de línguas real, com mais de 50 anos, e uma pergunta: como chega a 2030? Clica para cada frase aparecer.',
-'cs-mapa':'O processo tem quatro paragens. Clica e a linha avança até cada uma. No fim, a viagem da City School numa palavra: de aulas para percursos.',
+'cs-mapa':'O processo tem quatro paragens. Clica e a linha avança até cada uma. ',
 'cs-p1':'Passo 1, quem é a empresa: o que definimos como trunfos. Mais de 50 anos, três polos (Odivelas, Torres Vedras, Vila Franca de Xira) e preparação para exames internacionais (Cambridge, IELTS, TOEFL, DELE). Estes trunfos voltam até ao fim do trabalho.',
 'cs-p2':'Passo 2, como está hoje: a nossa SWOT, um quadrado de cada vez. Forças: 50 anos de confiança. Fraquezas: tudo separado (contactos, conteúdos, dados). Oportunidades: IA, prática curta e formação para empresas. Ameaças: apps globais baratas e rápidas.',
 'cs-p2b':'Ainda o passo 2: o mercado. As apps ganham em preço e rapidez; a City School ganha em pessoas, certificação e proximidade. Daí sai o problema que o trabalho resolve: o valor existe, mas não se vê.',
@@ -5941,7 +6005,7 @@ Object.assign(N2,{
 'cs-intro':'Introdução: o trabalho que fiz como aluno. Uma escola de línguas real, com mais de 50 anos, e uma pergunta: como chega a 2030? Clica para cada frase aparecer.',
 'rel-faz':'O desafio, numa imagem. Clica três vezes: a equipa (vocês, 3 a 4, no papel de consultores), uma empresa real com um gap digital (a racha no prédio) e uma solução integrada, com tecnologia. Último clique: a ideia do trabalho todo, encontrar o gap e fechá-lo.',
 'cs-dvt':'A diferença que o trabalho pede. Digitalizar é mudar o formato: a ficha em papel passa a PDF, mas a experiência é a mesma. Transformar é mudar a experiência: a ficha passa a exercício na app, com feedback e progresso. No meu relatório, isto era o capítulo 1, o enquadramento.',
-'cs-mapa':'As quatro fases do trabalho, uma por clique: Auditoria As-Is (como está), Estratégia To-Be (para onde vai), Arquitetura de Informação (como se organiza) e Roadmap e KPIs (como se faz e como se mede). No fim, a viagem da City School numa palavra: de aulas para percursos.',
+'cs-mapa':'As quatro fases do trabalho, uma por clique: Auditoria As-Is (como está), Estratégia To-Be (para onde vai), Arquitetura de Informação (como se organiza) e Roadmap e KPIs (como se faz e como se mede). ',
 'cs-p1':'Fase 1, a auditoria, começa por quem é a empresa e o que já faz bem. Na City School: mais de 50 anos, três polos (Odivelas, Torres Vedras, Vila Franca de Xira) e preparação para exames internacionais (Cambridge, IELTS, TOEFL, DELE). Estes trunfos voltam até ao fim do trabalho.',
 'cs-p2':'Ainda a auditoria: a SWOT, um quadrado de cada vez. Forças: 50 anos de confiança. Fraquezas: tudo separado (contactos, conteúdos, dados). Oportunidades: IA, prática curta e formação para empresas. Ameaças: apps globais baratas e rápidas.',
 'cs-p2b':'A auditoria olha também para fora: o mercado. As apps ganham em preço e rapidez; a City School ganha em pessoas, certificação e proximidade. Daí sai o problema: o valor existe, mas não se vê.',
@@ -5955,7 +6019,7 @@ Object.assign(N2,{
 'cs-p4':'Fase 4, Roadmap e KPIs. O nosso roadmap, um passo por ano: 2026 fundação digital, 2027 produto híbrido, 2028 IA a funcionar, 2029 empresas, 2030 escala. Último clique: primeiro a base, depois a IA.',
 'cs-kpi':'Os KPIs como funil, uma camada por clique: captação (semanal), conversão (semanal), aprendizagem (mensal) e retenção (mensal). No trabalho havia ainda empresas (trimestral) e produtividade (mensal). Cada número tem o seu ritmo de medição.',
 'cs-fio':'O que dá força ao trabalho. Cada linha é um problema da auditoria com um buraco. Cada clique faz cair a resposta no buraco e a linha fica verde: o valor não se vê → relatórios de progresso; não há prática entre aulas → app do aluno e tutor de IA; os dados estão espalhados → uma plataforma que junta tudo. Último clique: se não fecha um gap, não entra no trabalho.',
-'rel-o':'As três entregas, uma por clique. O relatório (até 15 páginas) explica as quatro fases. O protótipo mostra o percurso do cliente, ecrã a ecrã. A apresentação (20 minutos de defesa) vende a solução e o valor para a empresa. Último clique: o relatório explica, a apresentação vende.',
+'rel-o':'As três entregas, uma por clique. O relatório (até 15 páginas) explica as quatro fases. O protótipo mostra o percurso do cliente, ecrã a ecrã. A apresentação vende a solução e o valor para a empresa. Último clique: o relatório explica, a apresentação vende.',
 'rel-est':'A estrutura que usei no relatório, capítulo a capítulo: sumário executivo, enquadramento, diagnóstico As-Is, estratégia To-Be, arquitetura e conteúdos, a tecnologia na prática (os agentes) e roadmap de implementação (frentes, KPIs, riscos e governança), e a conclusão. Cada clique coloca uma fase por cima dos capítulos a que corresponde. Último clique: as quatro fases são os capítulos.',
 'tr-historia':'Vai revelando paragem a paragem. O trabalho da City School cabe numa Story Spine, e cada frase cai numa fase: as quatro primeiras na auditoria As-Is (quem é, como é hoje, o mercado, o gap), «Até que finalmente» na estratégia e arquitetura, «E desde então» nos KPIs. A Rita é um exemplo de cliente para tornar a história concreta. No fim, a frase que resume tudo: «De aulas para percursos.»',
 'tr-guia':'Ao chegar a este slide, o formulário abre no telemóvel dos responsáveis: a empresa, o herói (o cliente), a história em seis frases (cada uma marcada com a fase do trabalho) e, por fim, a frase e o número. Liga o cronómetro e passa pelos grupos. Ajuda com perguntas: quem é o cliente? o que mudou no mercado? qual é o gap?',
@@ -5965,12 +6029,18 @@ Object.assign(N2,{
 'pj-capa':'Capa da parte da Filomena: ela volta a falar do projeto que os grupos vão desenvolver (empresa real, gap digital, solução com pelo menos duas tecnologias). Quando ela acabar, avanças para o teu exemplo.',
 'cs-capa':'Capa do teu exemplo. Diz em duas frases o que vem: como fizeste o teu trabalho de aluno, fase a fase, e no fim o que resultou. É para lhes dar o caminho, não para apresentar o trabalho todo.',
 'at-capa':'Capa da atividade. Primeiro estruturam a ideia do projeto deles (as quatro fases, com perguntas para pensar). Depois vendem-na com o método da atividade de storytelling: o herói é o cliente, a história, o gancho e a frase que fica. Sem votações nem avaliações.',
-'tr-historia':'Antes de passarem ao telemóvel: o exemplo de como vender uma ideia com uma história. O teu trabalho cabe numa Story Spine e cada frase cai numa fase. A Rita é um cliente inventado para tornar a história concreta. Termina com a frase que fica e «Alguma dúvida?».',
+'tr-historia':'Antes de passarem ao telemóvel: o exemplo de como vender uma ideia com uma história. O teu trabalho cabe numa Story Spine e cada frase cai numa fase. A Rita é um cliente inventado para tornar a história concreta. Termina com «Alguma dúvida?».',
 'tr-heroi':'O princípio que vão usar na Parte 2: o herói não é a empresa, é o cliente; a empresa é o mentor que o ajuda.',
 'live-tsala':'O responsável de cada grupo do trabalho lê o QR e entra com o nome do grupo. Só um telemóvel por grupo.',
-'at-guia':'Ao chegar a este slide, o formulário abre no telemóvel dos responsáveis. Parte 1, estruturar a ideia: a empresa (o trunfo e o gap), para onde vai (a visão, a solução e as tecnologias), como se organiza (o que o cliente vê e os dados por trás) e como se faz (o roadmap em três passos e o KPI). Cada ecrã tem perguntas para pensar com dicas no +. Parte 2, vender a ideia: o herói (o cliente), a história e o pitch (gancho, frase que fica e o que prometem). Os termos técnicos têm um «?». Há sempre um botão para transferir tudo em .txt. Liga o cronómetro e passa pelos grupos.',
-'live-proj':'Vês o estado de cada grupo. Toca num grupo para mostrar a ideia no ecrã: à esquerda a estrutura (empresa, gap, solução, tecnologias, roadmap), à direita a venda (gancho, história, frase e promessa). O grupo vende a ideia em voz alta; a turma responde com uma frase. Não há votos nem notas.',
+'at-guia':'Ao chegar a este slide, o formulário abre no telemóvel dos responsáveis. Parte 1, estruturar a ideia: a empresa (o trunfo e o gap), para onde vai (a visão, a solução e as tecnologias), como se organiza (o que o cliente vê e os dados por trás) e como se faz (o roadmap em três passos e o KPI). Cada ecrã tem perguntas para pensar com dicas no +. Parte 2, vender a ideia: o herói (o cliente), a história e o pitch (gancho, frase que fica e o que prometem). Os termos técnicos têm um «?». Há sempre um botão para transferir tudo em .txt. Passa pelos grupos.',
+'live-proj':'O progresso de cada grupo: por começar, a preencher (com a barra) ou guardado. Não mostra o conteúdo do trabalho de nenhum grupo.',
 'at-fim':'Fecho: lembra-os de transferir o ficheiro .txt (o botão está em todos os ecrãs do telemóvel do responsável) e de continuar no computador ou em papel. O ficheiro tem tudo organizado pela ordem do trabalho.'
+});
+Object.assign(N2,{
+'cs-mat':'Auditoria: a maturidade digital por dimensão (capítulo 2.2 do relatório). Cinco cartões com o que já existe; ao clicar aparece o que falta em cada um. Conteúdos: há materiais, falta organizá-los por nível, objetivo e versão. Experiência: a relação na aula é forte, falta continuidade entre aulas. Comercial: há contactos pelo site, falta seguimento rápido (website, CRM e diagnóstico). Pedagogia: o professor é o centro, falta tempo para acompanhar (materiais e correções consomem tempo). Dados: existem, mas estão dispersos e não servem para decidir. Fecha com a ideia do capítulo 1.1: maturidade digital é tecnologia, dados e pessoas a trabalhar juntos.',
+'cs-valor':'Estratégia: a proposta de valor (capítulo 3.2) e o novo portefólio (3.5). Primeiro clique, os alunos: diagnóstico, aulas com prática entre sessões, feedback e certificado. Segundo, as empresas: programa por setor, assiduidade, relatório para RH e renovação. O mesmo motor: percurso acompanhado e prova de valor. Último clique, as novas linhas de oferta: certificações, microaprendizagem, formação por setor (turismo, vendas, saúde…) e academias para empresas, com receita recorrente.',
+'cs-fluxo':'Arquitetura: os fluxos de informação (4.4) com a equipa de agentes em ação (5.4). O exemplo do relatório: um aluno diz no website que quer inglês para reuniões. A cada clique, esse objetivo passa à etapa seguinte: Website (Agente de Website e Admissão, diagnóstico marcado), Diagnóstico (Agente de Diagnóstico e Percurso, plano à medida, validado pela equipa), Aprendizagem (Tutor do Aluno, prática entre aulas), Professor (Agente de Professor e Conteúdos, aula ajustada às dificuldades) e Relatórios (Agente de Dados, alertas de abandono, progresso e renovação; nas empresas, relatórios para RH). O Agente Gestor coordena e alerta a equipa humana.',
+'cs-riscos':'Roadmap: riscos e mitigação (6.3) e governança (6.4). Cada clique vira um cartão do risco para a resposta. Baixa adoção: pilotos pequenos, formação e mostrar o tempo poupado. Tecnologia sem uso: definir processos e KPIs antes de comprar ferramentas. Qualidade da IA: validação humana e revisão. Dados e RGPD: consentimento, dados mínimos e acesso limitado. Fecha com a regra de governança: automatizar o repetitivo, as decisões sensíveis ficam nas pessoas. No relatório havia ainda as frentes de trabalho (dados e CRM, produto digital, agentes, empresas, governança), cada uma com responsáveis.'
 });
 const BYID={};SLIDES.forEach(s=>BYID[s.id]=s);
 const FINAL=[];ORDER.forEach(([g,ids])=>ids.forEach(id=>{const s=BYID[id];if(!s)throw new Error('slide em falta: '+id);s.g=g;if(N2[id])s.n=N2[id];FINAL.push(s)}));

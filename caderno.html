@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="pt-PT"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>O nosso projeto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css?v=20261201h">
+<style>
+body{overflow-y:auto}
+.cw{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:32px 24px 80px}
+.cw header{display:flex;flex-wrap:wrap;align-items:flex-end;gap:16px 24px;margin-bottom:8px}
+.cw h1{font-size:clamp(30px,5vw,52px)}
+.cw .tag{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--coral)}
+.cw .bar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px 0;background:var(--bg);border-bottom:1px solid var(--line)}
+.cw .bar .btn{padding:.7em 1.2em;font-size:.92rem}
+.cw .st{margin-left:auto;font-size:.85rem;color:var(--mut)}
+.cw .part{margin:34px 0 12px;font-family:'Syne';font-weight:800;font-size:1.5rem;display:flex;align-items:center;gap:12px}
+.cw .part b{width:34px;height:34px;border-radius:50%;background:var(--coral);color:#06120B;display:inline-flex;align-items:center;justify-content:center;font-size:1rem}
+.cw .stp{background:var(--bg2);border:1px solid var(--line);border-radius:22px;padding:22px 24px;margin-bottom:14px}
+.cw .stp h2{font-size:1.35rem;display:flex;align-items:center}
+.cw .stp>p{color:var(--mut);margin:6px 0 4px;font-size:.95rem}
+.cw details{margin:8px 0 4px;font-size:.9rem;color:var(--mut)}
+.cw details summary{cursor:pointer;color:var(--coral);font-weight:700}
+.cw details li{margin:6px 0 0 18px}
+.cw label{display:flex;align-items:center;margin:16px 0 6px;font-weight:700}
+.cw textarea{width:100%;min-height:52px;background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:12px 14px;font-size:1rem;line-height:1.5;resize:vertical;outline:none;color:var(--ink)}
+.cw textarea:focus{border-color:var(--coral)}
+.cw textarea.big{min-height:280px}
+.cw .two{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+@media(max-width:760px){.cw .two{grid-template-columns:1fr}}
+.cw .msg{min-height:1.2em;font-size:.85rem;color:var(--mut)}
+</style>
+</head><body>
+<div class="glow"></div>
+<div class="cw" id="cw"><p class="sub">A abrir o projeto…</p></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script src="config.js?v=20261201h"></script>
+<script src="store.js?v=20261201h"></script>
+<script src="activities.js?v=20261201h"></script>
+<script>
+/* Caderno do grupo no computador: o mesmo projeto do telemóvel do responsável, sempre atualizado, para continuar a escrever e transferir em .txt */
+(()=>{
+const q=new URLSearchParams(location.search),C=(q.get('c')||'').toUpperCase().replace(/[^A-Z0-9]/g,''),G=(q.get('g')||'').replace(/[^a-z0-9]/gi,'');
+const W=document.getElementById('cw'),$=s=>document.querySelector(s);
+if(!C||!G){W.innerHTML='<h1>Link incompleto</h1><p class="sub">Abram o link que aparece no telemóvel do responsável, em «Continuar no computador».</p>';return}
+const P='rooms/'+C,PATH=P+'/proj/'+G,d=ACT.projeto,FL=d.steps.flatMap(s=>s.f);
+let ent={},hasF=false,dirty={},tmr=null,nm='';
+const hq=k=>k&&window.GLOSS&&GLOSS[k]?' <span class="hq" title="'+esc(GLOSS[k][0]+': '+GLOSS[k][1])+'">?</span>':'';
+const msg=t=>{const m=$('#st');if(m)m.textContent=t};
+const save=()=>{clearTimeout(tmr);tmr=setTimeout(()=>{const o={};Object.keys(dirty).forEach(k=>{const v=String(ent[k]||'').trim();o[k]=v?v.slice(0,4000):null});dirty={};if(!Object.keys(o).length)return;
+ const ps=[STORE.update(PATH+'/d',o)];if(hasF)ps.push(STORE.update(PATH+'/f',o));
+ Promise.all(ps).then(()=>msg('Guardado às '+new Date().toLocaleTimeString('pt-PT',{hour:'2-digit',minute:'2-digit'})+'. Aparece também no telemóvel.')).catch(()=>msg('Não foi possível guardar. Verifiquem a internet.'))},600)};
+function render(){let pt='',pn=0;
+ W.innerHTML='<header><div><div class="tag">'+esc(d.t)+'</div><h1>'+esc(nm||'O nosso projeto')+'</h1></div></header>'+
+  '<div class="bar"><button class="btn" id="dl">⬇ Transferir (.txt)</button><label class="btn ghost" for="ul">⬆ Abrir um .txt<input type="file" id="ul" accept=".txt,text/plain" hidden></label><span class="st" id="st">Tudo o que escrevem aqui fica guardado e aparece no telemóvel do responsável.</span></div>'+
+  d.steps.map((s,i)=>{const hd=s.part&&s.part!==pt?(pt=s.part,pn++,'<div class="part"><b>'+pn+'</b>'+esc(s.part.replace(/^Parte \d · /,''))+'</div>'):'';
+   const two=s.f.length>=4&&!s.f.some(x=>x.big);
+   return hd+'<section class="stp"><h2>'+(i+1)+'. '+esc(s.t)+hq(s.h)+'</h2><p>'+esc(s.s||'')+'</p>'+(s.guide?'<details><summary>'+esc(s.gh||'As etapas da Story Spine')+'</summary><ul>'+s.guide.map(g=>'<li><b>'+esc(g[0])+'</b> '+esc(g[2]||g[1])+'</li>').join('')+'</ul></details>':'')+
+    '<div class="'+(two?'two':'')+'">'+s.f.map(x=>'<div><label>'+esc(x.l)+hq(x.h)+'</label><textarea data-k="'+x.k+'" class="'+(x.big?'big':'')+'" placeholder="'+esc(x.big?x.ph:'Ex.: '+x.ph)+'">'+esc(ent[x.k]||'')+'</textarea></div>').join('')+'</div></section>'}).join('')+
+  '<p class="msg" id="msg"></p>';
+ W.querySelectorAll('textarea').forEach(t=>{fit(t);t.oninput=()=>{ent[t.dataset.k]=t.value;dirty[t.dataset.k]=1;fit(t);msg('A guardar…');save()}});
+ $('#dl').onclick=()=>{const fn=('Projeto - '+(nm||'grupo')).replace(/[\\/:*?"<>|]+/g,'')+'.txt',u=URL.createObjectURL(new Blob(['﻿'+PJ.txt(d,ent,nm)],{type:'text/plain;charset=utf-8'})),a=document.createElement('a');a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);msg('Ficheiro transferido: '+fn)};
+ $('#ul').onchange=e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const v=PJ.parse(d,r.result),ks=Object.keys(v);if(!ks.length){msg('Este ficheiro não é o do projeto (ou as linhas com dois pontos foram apagadas).');return}
+  ks.forEach(k=>{ent[k]=v[k];dirty[k]=1});render();save();msg('Ficheiro aberto: '+ks.length+' campos carregados.')};r.readAsText(f,'utf-8')}}
+const fit=t=>{t.style.height='auto';t.style.height=Math.max(t.classList.contains('big')?280:52,t.scrollHeight+4)+'px'};
+/* o que o telemóvel escreve aparece aqui (sem mexer no campo onde estão a escrever) */
+const apply=v=>{v=v||{};const a=document.activeElement;FL.forEach(x=>{if(dirty[x.k])return;const nv=v[x.k]||'';if((ent[x.k]||'')===nv)return;ent[x.k]=nv;const t=W.querySelector('textarea[data-k="'+x.k+'"]');if(t&&t!==a){t.value=nv;fit(t)}})};
+Promise.all([STORE.get(P+'/players/'+G),STORE.get(PATH)]).then(([pl,v])=>{nm=pl&&(pl.team||pl.name)||'';hasF=!!(v&&v.f);ent=Object.assign({},(v&&v.f)||{},(v&&v.d)||{});document.title=(nm?nm+' · ':'')+'O nosso projeto';render();
+ STORE.on(PATH+'/d',apply);STORE.on(PATH+'/f',f=>{hasF=!!f})}).catch(()=>{W.innerHTML='<h1>Sem ligação</h1><p class="sub">Não foi possível abrir o projeto. Verifiquem a internet e voltem a abrir o link.</p>'});
+})();
+</script>
+</body></html>

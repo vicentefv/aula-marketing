@@ -5649,18 +5649,17 @@ const CSP=[[150,610],[300,600],[580,622],[860,664],[1140,704],[1420,600],[1700,5
 const csSeg=(i)=>{const P=CSP,p=k=>P[Math.max(0,Math.min(P.length-1,k))],a=p(i-2),b=p(i-1),c=p(i),d=p(i+1),t=1/6;
  return `M${b[0]},${b[1]} C${b[0]+(c[0]-a[0])*t},${b[1]+(c[1]-a[1])*t} ${c[0]-(d[0]-b[0])*t},${c[1]-(d[1]-b[1])*t} ${c[0]},${c[1]}`};
 const csCard=(i)=>{const x=CSP[i+1][0],top=i%2===0,L=Math.max(128,Math.min(1792-390,x-195));return {L,T:top?286:744,top}};
-S('tr-historia','cream','Trabalho','A City School é uma história',FT,`
+S('tr-historia','cream','Trabalho','A City School é uma história',FP,`
  ${eb('Do exercício ao trabalho')}${ti('A City School é uma história')}
  <svg viewBox="0 0 1920 1080" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none" fill="none"><path d="${CSX.map((_,i)=>csSeg(i+1)).join(' ')}" stroke="var(--cardb)" stroke-width="10" stroke-linecap="round" stroke-dasharray="2 22"/></svg>
  <div style="${abs(118,590)}width:26px;height:26px;border-radius:50%;border:4px solid var(--acc)"></div>
  ${CSX.map((r,i)=>{const c=csCard(i),x=CSP[i+1][0],y=CSP[i+1][1];return `<div data-step data-a="none" style="position:absolute;inset:0;pointer-events:none">
   <svg data-a="draw" data-dur=".9" viewBox="0 0 1920 1080" style="position:absolute;inset:0;width:100%;height:100%" fill="none"><path d="${csSeg(i+1)}" stroke="var(--acc)" stroke-width="10" stroke-linecap="round"/><path d="M${x},${c.top?c.T+190:y+34} L${x},${c.top?y-34:c.T-8}" stroke="var(--acc)" stroke-width="3" stroke-dasharray="6 8" opacity=".7"/></svg>
   <div data-a="pop" data-at=".55" style="position:absolute;z-index:6;left:${x-34}px;top:${y-34}px;width:68px;height:68px;border-radius:50%;background:var(--acc);color:var(--pc,#06120B);display:flex;align-items:center;justify-content:center;font:700 32px/1 'DM Sans';box-shadow:0 0 0 8px color-mix(in srgb,var(--acc) 22%,transparent)">${i+1}</div>
-  <div data-a="up" data-at=".75" class="card" style="position:absolute;z-index:5;left:${c.L}px;top:${c.T}px;width:390px;padding:18px 24px"><div class="k" style="font-size:15px;letter-spacing:.1em">Fase ${r[2]} · ${r[3]}</div><div class="t3" style="font-size:30px;color:var(--acc);margin-top:8px;white-space:nowrap">${r[0]}</div><div class="txt" style="font-size:24px;line-height:1.25;margin-top:4px">${r[1]}</div></div></div>`}).join('')}
- <div data-step data-a="fade" class="trq"><div class="trq-c"><div data-a="pop" class="trq-d" style="margin-top:0">Alguma dúvida<span class="acc">?</span></div></div></div>`,
+  <div data-a="up" data-at=".75" class="card" style="position:absolute;z-index:5;left:${c.L}px;top:${c.T}px;width:390px;padding:18px 24px"><div class="k" style="font-size:15px;letter-spacing:.1em">Fase ${r[2]} · ${r[3]}</div><div class="t3" style="font-size:30px;color:var(--acc);margin-top:8px;white-space:nowrap">${r[0]}</div><div class="txt" style="font-size:24px;line-height:1.25;margin-top:4px">${r[1]}</div></div></div>`}).join('')}`,
  {init:(r)=>{const s=SL.find(x=>x.id==='tr-historia');r.style.setProperty('--pb',((s&&TH[s.th])||TH.cream).base);r.style.setProperty('--pc',s&&s.th==='cream'?'#FFFFFF':'#06120B')}});
 
-S('tr-heroi','ink','Trabalho','O herói é o cliente',FT,`
+S('tr-heroi','ink','Trabalho','O herói é o cliente',FP,`
  ${eb('Do exercício ao trabalho')}${ti('O herói é o cliente')}
  <div data-a="kids" style="${abs(128,330,'width:1664px;display:grid;grid-template-columns:minmax(0,1fr) 150px minmax(0,1fr);align-items:center;gap:24px')}">
   <div class="card" style="height:360px;padding:44px 48px;border-top:8px solid var(--g1);display:flex;flex-direction:column"><div class="k">O herói</div><div class="t3" style="font-size:64px;margin-top:14px">O cliente</div><div class="txt mut" style="font-size:30px;margin-top:auto">Na City School: a Rita, que quer falar inglês no trabalho.</div></div>
@@ -5669,6 +5668,9 @@ S('tr-heroi','ink','Trabalho','O herói é o cliente',FT,`
  </div>
  <div data-a="up" class="lead mut" style="${abs(128,770,'width:1664px;text-align:center;font-size:32px')}">Como no exercício: a marca ajuda, mas quem muda é a persona.</div>`);
 
+
+S('cs-duv','violet','A história','Alguma dúvida?','',`<div class="duv-bg" style="position:absolute;right:40px;bottom:-160px;font:800 760px/1 Syne;color:var(--acc);opacity:.07;pointer-events:none">?</div><div style="${abs(128,0,'width:1664px;height:1080px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center')}">${eb('Antes de passarmos ao vosso trabalho')}<h2 class="hero" data-a="words" style="font-size:118px;line-height:1.1;margin-top:40px;white-space:nowrap">Alguma dúvida<span class="acc">?</span></h2></div>`,
+ {init:r=>{G.to(q('.duv-bg',r),{rotation:10,duration:3,ease:'sine.inOut',yoyo:true,repeat:-1})}});
 liveS('live-tsala','tsala','Trabalho',FT,'Trabalho · Grupos','Grupos, entrem','O responsável de cada grupo do trabalho entra com o nome do grupo.');
 
 const ENH=[['bld','A empresa','qual é e o que já faz bem'],['person','O herói','o cliente e o que precisa'],['story','A história','seis frases, uma por fase'],['quote','A frase e o número','o que fica e o que prova']];
@@ -6017,7 +6019,8 @@ const ORDER=[
  ['O projeto',['pj-capa']],
  ['O meu trabalho',['cs-capa','cs-intro','cs-dvt','cs-mapa','cs-p1','cs-mat','cs-p2','cs-p2b','cs-ilhas','cs-p3','cs-valor','cs-tec','cs-p3b','cs-arq','cs-ciclo','cs-fluxo','cs-proto','cs-p4','cs-kpi','cs-riscos','cs-fio']],
  ['Entregas',['rel-o','rel-est']],
- ['Atividade',['at-capa','tr-historia','tr-heroi','live-tsala','at-guia','live-proj','at-fim']]
+ ['A história',['tr-historia','tr-heroi','cs-duv']],
+ ['Atividade',['at-capa','live-tsala','at-guia','live-proj','at-fim']]
 ];
 
 Object.assign(N2,{
@@ -6075,7 +6078,7 @@ Object.assign(N2,{
 'pj-capa':'Capa da parte da Filomena: ela volta a falar do projeto que os grupos vão desenvolver (empresa real, gap digital, solução com pelo menos duas tecnologias). Quando ela acabar, avanças para o teu exemplo.',
 'cs-capa':'Capa do teu exemplo. Diz em duas frases o que vem: como fizeste o teu trabalho de aluno, fase a fase, e no fim o que resultou. É para lhes dar o caminho, não para apresentar o trabalho todo.',
 'at-capa':'Capa da atividade. Primeiro estruturam a ideia do projeto deles (as quatro fases, com perguntas para pensar). Depois vendem-na com o método da atividade de storytelling: o herói é o cliente, a história, o gancho e a frase que fica. Sem votações nem avaliações.',
-'tr-historia':'Antes de passarem ao telemóvel: o exemplo de como vender uma ideia com uma história. O teu trabalho cabe numa Story Spine e cada frase cai numa fase. A Rita é um cliente inventado para tornar a história concreta. Termina com «Alguma dúvida?».',
+'tr-historia':'O teu trabalho contado como história: o exemplo de como vender uma ideia. Cada frase da Story Spine cai numa fase do trabalho. A Rita é um cliente inventado para tornar a história concreta.',
 'tr-heroi':'O princípio que vão usar na Parte 2: o herói não é a empresa, é o cliente; a empresa é o mentor que o ajuda.',
 'live-tsala':'O responsável de cada grupo do trabalho lê o QR e entra com o nome do grupo. Só um telemóvel por grupo.',
 'at-guia':'Ao chegar a este slide, o formulário abre no telemóvel dos responsáveis. Parte 1, estruturar a ideia: a empresa (o trunfo e o gap), para onde vai (a visão, a solução e as tecnologias), como se organiza (o que o cliente vê e os dados por trás) e como se faz (o roadmap em três passos e o KPI). Cada ecrã tem perguntas para pensar com dicas no +. Parte 2, vender a ideia: o herói (o cliente), a história e o pitch (gancho, frase que fica e o que prometem). Os termos técnicos têm um «?». Há sempre um botão para transferir tudo em Word, organizado por passos. Passa pelos grupos.',
@@ -6088,10 +6091,11 @@ Object.assign(N2,{
 'cs-fluxo':'Arquitetura: os fluxos de informação (4.4) com a equipa de agentes em ação (5.4). O exemplo do relatório: um aluno diz no website que quer inglês para reuniões. A cada clique, esse objetivo passa à etapa seguinte: Website (Agente de Website e Admissão, diagnóstico marcado), Diagnóstico (Agente de Diagnóstico e Percurso, plano à medida, validado pela equipa), Aprendizagem (Tutor do Aluno, prática entre aulas), Professor (Agente de Professor e Conteúdos, aula ajustada às dificuldades) e Relatórios (Agente de Dados, alertas de abandono, progresso e renovação; nas empresas, relatórios para RH). O Agente Gestor coordena e alerta a equipa humana.',
 'cs-riscos':'Roadmap: riscos e mitigação (6.3) e governança (6.4). Cada clique vira um cartão do risco para a resposta. Baixa adoção: pilotos pequenos, formação e mostrar o tempo poupado. Tecnologia sem uso: definir processos e KPIs antes de comprar ferramentas. Qualidade da IA: validação humana e revisão. Dados e RGPD: consentimento, dados mínimos e acesso limitado. Fecha com a regra de governança: automatizar o repetitivo, as decisões sensíveis ficam nas pessoas. No relatório havia ainda as frentes de trabalho (dados e CRM, produto digital, agentes, empresas, governança), cada uma com responsáveis.'
 });
+Object.assign(N2,{'cs-duv':'Fim da tua apresentação. Abre espaço para perguntas antes de passarem à atividade com o projeto deles.'});
 const BYID={};SLIDES.forEach(s=>BYID[s.id]=s);
 const FINAL=[];ORDER.forEach(([g,ids])=>ids.forEach(id=>{const s=BYID[id];if(!s)throw new Error('slide em falta: '+id);s.g=g;if(N2[id])s.n=N2[id];FINAL.push(s)}));
 /* alternância claro/escuro */
-(()=>{const FD={'pj-capa':'violet','cs-capa':'violet','at-capa':'violet','ct-serie':'cream',cover:'ink',d1:'violet',d2:'violet',d3:'violet',d4:'violet',d5:'violet','d-ia':'violet',pausa:'violet',fecho:'ink'};
+(()=>{const FD={'cs-duv':'violet','pj-capa':'violet','cs-capa':'violet','at-capa':'violet','ct-serie':'cream',cover:'ink',d1:'violet',d2:'violet',d3:'violet',d4:'violet',d5:'violet','d-ia':'violet',pausa:'violet',fecho:'ink'};
  let prevDark=false;
  FINAL.forEach(s=>{
   if(FD[s.id]){s.th=FD[s.id];prevDark=s.th!=='cream';return}

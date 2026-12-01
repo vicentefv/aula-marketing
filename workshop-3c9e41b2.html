@@ -3292,7 +3292,7 @@ function go(n,dir){
  if(isCont(cur,n))return goCont(n,dir,full);
  /* entre slides do PowerPoint: troca direta com um fundido curto, sem cortina nem mudança de fundo */
  if(SL[n].cs&&SL[cur]&&SL[cur].cs){const old=SL[cur].el.querySelector('.csimg'),cl=old?old.cloneNode():null;if(cl){cl.classList.add('csfade');slidesEl.appendChild(cl)}
-  hide(cur);show(n,{full:true,dir});if(cl)gsap.to(cl,{opacity:0,duration:.35,ease:'power1.out',onComplete:()=>cl.remove()});return}
+  hide(cur);show(n,{full:true,dir});tl.play();if(cl)gsap.to(cl,{opacity:0,duration:.35,ease:'power1.out',onComplete:()=>cl.remove()});return}
  if(dir>0&&SL[n].morphFrom&&SL[cur]&&SL[cur].id===SL[n].morphFrom)return goMorph(n,1);
  if(dir<0&&SL[cur]&&SL[cur].morphFrom&&SL[cur].morphFrom===SL[n].id)return goMorph(n,-1);
  const T=TH[SL[n].th],w=$('#wipe'),kind=TRL[n%TRL.length];

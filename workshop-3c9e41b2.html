@@ -4967,7 +4967,7 @@ V.lobby={
   if(mode==='connecting'||mode==='idle')return `<div class="lv-msg"><div class="lv-spin"></div><div class="t3">A ligar à sala dos telemóveis…</div></div>`;
   return offMsg()},
  wire(b){if(!online())return;b.querySelectorAll('[data-rm]').forEach(el=>el.onclick=e=>{e.stopPropagation();db.ref(P+'/players/'+el.dataset.rm).set(null)})},
- ctl(){return online()?[{t:isWk(M.id)?'Nova sala do workshop':'Nova sala',f:async()=>{if(isWk(M.id)){LSS('deck-room-wk',null);await wantRoom(M.id);follow(M.id)}else{LSS('deck-room',null);const c=await newRoom();use(c)}refresh()}}]:mode==='offline'?offCtl():[]}
+ ctl(){return online()?[{t:isWk(M.id)?'Nova sala':'Nova sala',f:async()=>{if(isWk(M.id)){LSS('deck-room-wk',null);await wantRoom(M.id);follow(M.id)}else{LSS('deck-room',null);const c=await newRoom();use(c)}refresh()}}]:mode==='offline'?offCtl():[]}
 };
 /* ranking antes do workshop: pódio com os três primeiros e lista com os restantes */
 V.rank={
@@ -5362,21 +5362,21 @@ S('cs-p2b','ink','O meu trabalho','O mercado e o problema',FP,`
  <div data-step data-a="up" style="${abs(128,660,'width:1664px;text-align:center')}"><div class="k" style="font-size:22px">O problema</div>${big('O valor existe, mas <span class="acc">não se vê.</span>','font-size:80px;margin-top:14px')}</div>`);
 
 /* 8 · fase 1: o gap — tudo existe, nada se liga; depois tudo encaixa num percurso */
-const ILH=[['Contactos',380,450],['Conteúdos',860,350],['Diagnóstico',1420,440],['Prática',660,740],['Resultados',1200,760]];
+const ILH=[['Contactos',380,470],['Conteúdos',880,420],['Diagnóstico',1420,480],['Prática',660,750],['Resultados',1200,760]];
 const ILF=ILH.map((_,i)=>300+i*330);
 const ILE=[[0,1],[1,2],[0,3],[3,4],[2,4],[1,4]];
 S('cs-ilhas','ink','O meu trabalho','O gap',FP,`
  ${stepHead('01','Auditoria As-Is · o gap')}
  <div class="il-t" style="${abs(128,200,'width:1664px')}">${big('Tudo existe. <span style="color:'+RED+'">Nada se liga.</span>','font-size:72px')}</div>
  <svg class="il-br" data-a="fade" data-at=".7" viewBox="0 0 1920 1080" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none" fill="none">${ILE.map(([a,b])=>{const A=ILH[a],B=ILH[b],mx=(A[1]+B[1])/2,my=(A[2]+B[2])/2;return `<path d="M${A[1]},${A[2]} L${B[1]},${B[2]}" stroke="var(--cardb)" stroke-width="4" stroke-dasharray="10 14"/><path d="M${mx-13},${my-13}l26,26M${mx+13},${my-13}l-26,26" stroke="${RED}" stroke-width="7" stroke-linecap="round"/>`}).join('')}</svg>
- ${ILH.map((n,i)=>`<div class="il-n" data-a="pop" data-at="${(.15+i*.1).toFixed(2)}" style="position:absolute;left:${n[1]-115}px;top:${n[2]-115}px;width:230px;height:230px;z-index:3"><div class="il-f" style="animation-delay:-${(i*.8).toFixed(1)}s"><span class="t3" style="font-size:31px">${n[0]}</span></div></div>`).join('')}
+ ${ILH.map((n,i)=>`<div class="il-n" data-a="pop" data-at="${(.15+i*.1).toFixed(2)}" style="position:absolute;left:${n[1]-100}px;top:${n[2]-100}px;width:200px;height:200px;z-index:3"><div class="il-f" style="animation-delay:-${(i*.8).toFixed(1)}s"><span class="t3" style="font-size:24px">${n[0]}</span></div></div>`).join('')}
  <div class="il-c" data-step data-a="up" style="${abs(128,920,'width:1664px;text-align:center')}"><div class="lead" style="font-size:36px">A base é sólida. Falta ligar tudo. <b style="color:${RED}">É este o gap.</b></div></div>
  <div data-step data-a="none" style="position:absolute;inset:0;pointer-events:none">
-  <svg data-a="draw" data-at=".9" data-dur=".9" viewBox="0 0 1920 1080" style="position:absolute;inset:0;width:100%;height:100%" fill="none">${[0,1,2,3].map(k=>`<path d="M${ILF[k]+122},600 L${ILF[k+1]-122},600" stroke="var(--acc)" stroke-width="12" stroke-linecap="round"/>`).join('')}</svg>
+  <svg data-a="draw" data-at=".9" data-dur=".9" viewBox="0 0 1920 1080" style="position:absolute;inset:0;width:100%;height:100%" fill="none">${[0,1,2,3].map(k=>`<path d="M${ILF[k]+107},600 L${ILF[k+1]-107},600" stroke="var(--acc)" stroke-width="12" stroke-linecap="round"/>`).join('')}</svg>
   <div data-a="up" data-at=".2" style="${abs(128,200,'width:1664px')}">${big('Missão: <span class="acc">um só percurso.</span>','font-size:72px')}</div>
   <div data-a="up" data-at="1.3" class="lead" style="${abs(128,860,'width:1664px;text-align:center;font-size:36px')}">É aqui que acaba a auditoria e começa a estratégia.</div></div>`,
- {onStep:(r,el,i,t)=>{if(i!==1)return;t.to(qq('.il-n',r),{left:k=>ILF[k]-115,top:485,duration:1,ease:'power3.inOut',stagger:.06},0).to([q('.il-br',r),q('.il-t',r),q('.il-c',r)],{autoAlpha:0,duration:.4},0).call(()=>qq('.il-f',r).forEach(e=>e.classList.add('on')),null,.9)},
-  onUnstep:(r,el,i)=>{if(i!==1)return;G.to(qq('.il-n',r),{left:k=>ILH[k][1]-115,top:k=>ILH[k][2]-115,duration:.6,ease:'power3.inOut'});G.to([q('.il-br',r),q('.il-t',r),q('.il-c',r)],{autoAlpha:1,duration:.4});qq('.il-f',r).forEach(e=>e.classList.remove('on'))}});
+ {onStep:(r,el,i,t)=>{if(i!==1)return;t.to(qq('.il-n',r),{left:k=>ILF[k]-100,top:500,duration:1,ease:'power3.inOut',stagger:.06},0).to([q('.il-br',r),q('.il-t',r),q('.il-c',r)],{autoAlpha:0,duration:.4},0).call(()=>qq('.il-f',r).forEach(e=>e.classList.add('on')),null,.9)},
+  onUnstep:(r,el,i)=>{if(i!==1)return;G.to(qq('.il-n',r),{left:k=>ILH[k][1]-100,top:k=>ILH[k][2]-100,duration:.6,ease:'power3.inOut'});G.to([q('.il-br',r),q('.il-t',r),q('.il-c',r)],{autoAlpha:1,duration:.4});qq('.il-f',r).forEach(e=>e.classList.remove('on'))}});
 
 /* 9 · fase 2: a frase */
 S('cs-p3','cream','O meu trabalho','A visão',FP,`
@@ -5528,7 +5528,7 @@ S('rel-est','cream','Entregas','A estrutura do relatório',FR,`
   onUnstep:(r,el)=>{const p=el.dataset.ph;if(!p)return;const [a,b]=p.split(',').map(Number);for(let j=a;j<=b;j++)q('.pg'+j,r).classList.remove('on')}});
 
 /* ================= DO EXERCÍCIO AO TRABALHO ================= */
-const FT='Trabalho · A história do vosso projeto';
+const FT='Atividade · O vosso projeto';
 S('tr-ponte','violet','Trabalho','Agora, o vosso trabalho',FT,`<div style="${abs(128,230,'width:1500px')}">${eb('Do exercício ao trabalho')}<h2 class="hero" data-a="words" style="font-size:136px;margin-top:34px;line-height:1.02">Agora, o <span class="acc">vosso</span> trabalho</h2><p class="sub" data-a="up" style="margin-top:40px;max-width:1150px;font-size:40px;color:var(--fg);opacity:.85">O mesmo método do exercício, numa empresa a sério.</p></div><div style="${abs(128,860)}display:flex;gap:14px" data-a="kids">${['Escolher a empresa','Encontrar o herói','Contar a história'].map(x=>`<span class="pill">${x}</span>`).join('')}</div>`);
 
 /* a City School como um caminho: a linha da história desenha-se paragem a paragem, cada paragem é uma parte do trabalho */

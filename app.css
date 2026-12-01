@@ -237,3 +237,5 @@ textarea.wbig{min-height:320px;line-height:1.5}
 .wgi.open{border-color:rgba(46,224,138,.5)}
 .wg-x{display:none;padding:0 12px 12px 42px;font-size:.88rem;line-height:1.45;color:var(--ink)}
 .wgi.open .wg-x{display:block}
+.wpart{display:inline-block;margin:6px 0 2px;padding:4px 12px;border-radius:999px;background:rgba(46,224,138,.14);border:1px solid rgba(46,224,138,.45);color:var(--coral);font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.wdl{border-style:dashed}

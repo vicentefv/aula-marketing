@@ -127,6 +127,35 @@ window.ACT={
    {k:'frase',l:'A frase que resume o trabalho',ph:'De aulas para percursos.'},
    {k:'kpi',l:'Que número vai provar que resultou?',h:'kpi',ph:'Alunos que renovam o curso, medido todos os trimestres.',ta:1}]}]},
 
+ /* aula do projeto: estruturar a ideia do trabalho (as quatro fases) e depois vendê-la com uma história */
+ projeto:{wk:true,type:'proj',path:'proj',t:'O vosso projeto',dl:1,sentT:'Projeto guardado',sentS:'Podem continuar a corrigir. Transfiram o ficheiro para o terem no computador.',steps:[
+  {part:'Parte 1 · Estruturar a ideia',t:'A empresa',h:'asis',s:'A empresa real que escolheram, o que já faz bem e o que lhe falta.',gh:'Perguntas para pensar',guide:[['Quem é a empresa?','o que faz e para quem','Pensem no que vende, a quem e onde. Uma frase chega.'],['O que já faz bem?','o trunfo','O que a distingue das outras: anos de experiência, qualidade, proximidade, preço…'],['O que lhe falta no digital?','o gap','Onde perde clientes ou tempo? O que ainda é feito à mão, em papel ou em sítios separados?']],f:[
+   {k:'emp',l:'Nome da empresa',ph:'City School'},
+   {k:'faz',l:'O que faz, numa frase',ph:'Escola de línguas com três polos.'},
+   {k:'trunfo',l:'O que já faz bem (o trunfo)',h:'trunfo',ph:'Mais de 50 anos de confiança.',ta:1},
+   {k:'gap',l:'O que lhe falta no digital (o gap)',h:'gap',ph:'Contactos, conteúdos e dados estão em sítios separados.',ta:1}]},
+  {part:'Parte 1 · Estruturar a ideia',t:'Para onde vai',h:'tobe',s:'A ideia de transformação e a solução que fecha o gap.',gh:'Perguntas para pensar',guide:[['Como seria a empresa daqui a uns anos?','a visão','Imaginem a empresa a funcionar bem no digital. O que mudou para o cliente?'],['Que solução fecha o gap?','a solução','Uma plataforma, uma app, um serviço… Tem de responder ao gap que escreveram.'],['Que tecnologias e porquê?','pelo menos duas','IA, Big Data, IoT, realidade virtual ou metaverso, Web3 ou blockchain. Escolham as que resolvem o problema, não as que estão na moda.']],f:[
+   {k:'visao',l:'A ideia numa frase (de… para…)',ph:'De aulas para percursos.'},
+   {k:'solucao',l:'A solução digital',ph:'Uma plataforma que junta o website, a app do aluno e os relatórios.',ta:1},
+   {k:'tecs',l:'As tecnologias e porquê',h:'disrupt',ph:'IA para apoiar os professores e Big Data para mostrar o progresso.',ta:1}]},
+  {part:'Parte 1 · Estruturar a ideia',t:'Como se organiza',h:'arq',s:'O que o cliente vê e o que está por trás.',gh:'Perguntas para pensar',guide:[['Por onde entra o cliente?','os ecrãs e canais','Site, app, área de cliente, redes sociais… Onde é que o cliente encontra a solução?'],['Que conteúdos e dados?','o que circula','Que conteúdos a empresa cria e que dados recolhe para decidir melhor?'],['Como se liga tudo?','o percurso','Do primeiro contacto até o cliente voltar: que passos e onde acontecem?']],f:[
+   {k:'ve',l:'O que o cliente vê (ecrãs e canais)',ph:'O website, a app do aluno e uma área para empresas.',ta:1},
+   {k:'dados',l:'Os conteúdos e os dados por trás',ph:'Exercícios organizados por nível e os dados de progresso de cada aluno.',ta:1}]},
+  {part:'Parte 1 · Estruturar a ideia',t:'Como se faz',h:'roadmap',s:'Os passos, por ordem, e como vão saber que resultou.',gh:'Perguntas para pensar',guide:[['Vale a pena um roadmap?','sim, mesmo curto','Mostra que a ideia é possível. Ainda não precisam de datas exatas: só o que vem primeiro e o que vem depois.'],['O que tem de existir primeiro?','a base','Normalmente os dados e a plataforma. A tecnologia mais avançada costuma vir depois.'],['Como sabem que resultou?','o KPI','Um número que se conta: clientes, inscrições, renovações, tempo poupado…']],f:[
+   {k:'r1',l:'Primeiro…',ph:'Organizar os contactos e os dados.'},
+   {k:'r2',l:'Depois…',ph:'Lançar a app do aluno.'},
+   {k:'r3',l:'No fim…',ph:'Pôr a IA a ajudar os professores.'},
+   {k:'kpi',l:'O número que prova que resultou (KPI)',h:'kpi',ph:'Alunos que renovam o curso, todos os trimestres.'}]},
+  {part:'Parte 2 · Vender a ideia',t:'O herói',h:'cliente',s:'Como na atividade: o herói não é a empresa, é o cliente que vai sentir a mudança.',f:[
+   {k:'pnome',l:'Quem é (nome e idade)',ph:'Rita, 34 anos'},
+   {k:'pdor',l:'Que problema tem hoje com a empresa?',ph:'Vai às aulas, mas entre aulas não pratica nem vê progresso.',ta:1}]},
+  {part:'Parte 2 · Vender a ideia',t:'A história',h:'spine',s:'A história do cliente antes e depois da vossa solução. As etapas ajudam, mas não são obrigatórias.',free:1,
+   guide:[['Era uma vez…','quem é o cliente','Apresentem o cliente e a relação dele com a empresa.'],['Todos os dias…','como usa a empresa hoje','Mostrem como as coisas funcionam hoje, antes da vossa solução.'],['Até que um dia…','o gap aparece','O momento em que o problema se nota: algo corre mal ou falta.'],['Por causa disso…','o que se perde','O que o cliente perde e o que a empresa perde com isso.'],['Até que finalmente…','a vossa solução','É aqui que entra a solução digital, a ajudar o cliente.'],['E desde então…','o resultado','Como fica a vida do cliente depois. Se puderem, com o número que prova.']],f:[
+   {k:'hist',l:'A vossa história',ph:'Escrevam aqui a história, com as vossas palavras…',big:1}]},
+  {part:'Parte 2 · Vender a ideia',t:'O pitch',s:'O que vão dizer para vender a ideia.',gh:'Perguntas para pensar',guide:[['Como começam?','o gancho','A primeira frase da apresentação. Tem de fazer a sala prestar atenção.'],['O que querem que fique?','a frase','A ideia toda numa frase curta, para se lembrarem dela depois.'],['O que prometem?','a prova','O resultado que a solução traz, com um número.']],f:[
+   {k:'gancho',l:'Gancho (a primeira frase da apresentação)',h:'gancho',ph:'A Rita pagou um ano de aulas e não sabia se tinha aprendido.',ta:1},
+   {k:'frase',l:'A frase que fica',ph:'De aulas para percursos.'},
+   {k:'prova',l:'O que prometem, com um número',ph:'Mais alunos a renovar o curso no primeiro ano.',ta:1}]}]},
  votacao:{wk:true,type:'rate',t:'Votação dos pitches',pitch:120,
   crit:[['História','Prendeu-nos do início ao fim.'],['Gancho e peça','Parávamos o scroll para ver.'],['Apresentação','Clara e convincente.']]}
 };
@@ -169,6 +198,8 @@ window.GLOSS={
  asis:['Auditoria As-Is','O retrato da empresa hoje: quem é, como funciona, o mercado e o que falta. «As-Is» quer dizer «como está».'],
  gap:['O gap digital','A diferença entre o que a empresa faz hoje e o que devia fazer. É o problema que o vosso trabalho resolve.'],
  tobe:['Estratégia To-Be','Para onde a empresa deve ir. «To-Be» quer dizer «como deve ficar»: a visão e a solução digital. A arquitetura mostra como essa solução se organiza.'],
+ arq:['Arquitetura de Informação','Como a solução se organiza: o que o cliente vê (site, app, canais), os conteúdos e os dados por trás, e como tudo se liga.'],
+ disrupt:['Tecnologias disruptivas','Tecnologias que mudam a forma de trabalhar: IA, Big Data, IoT, realidade virtual ou metaverso, Web3 ou blockchain. O trabalho pede pelo menos duas.'],
  roadmap:['Roadmap','O plano por etapas: o que se faz primeiro e o que vem depois.']
 };
 window.ACTS=Object.keys(ACT).map(id=>({id,t:ACT[id].t}));

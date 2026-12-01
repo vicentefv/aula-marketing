@@ -418,6 +418,12 @@ mark.s::after{content:attr(data-n);display:inline-block;vertical-align:top;font:
 .lv-wbc p{font:500 23px/1.35 'DM Sans'}
 .lv-wbc q{display:block;font:800 28px/1.2 Syne;quotes:'«' '»'}
 .lv-wbh{font:700 16px 'DM Sans';letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin:18px 0 8px}
+.lv-pj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:18px;align-items:start}
+.lv-pjl,.lv-pjr{display:flex;flex-direction:column;gap:12px}
+.lv-pj2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.lv-pj .lv-wbc{padding:11px 16px}.lv-pj .lv-wbc p{font-size:17px;line-height:1.3}.lv-pj .lv-wbc small{font-size:12px}.lv-pj .lv-wbc b{font-size:24px}
+.lv-pj q{font:700 22px/1.2 Syne}.lv-pjq q{font-size:26px}.lv-pj .lv-wbt{font-size:17px;padding:10px 14px}
+.lv-pjl,.lv-pjr{gap:9px!important}
 .lv-wbt{white-space:pre-line;font-size:22px;line-height:1.45;background:var(--card);border:1px solid var(--cardb);border-radius:16px;padding:16px 20px}
 .lv-wbs{list-style:none;display:flex;flex-direction:column;gap:6px;margin:0;padding:0}
 .lv-wbs li{padding:8px 16px;border-radius:12px;background:var(--card);border:1px solid var(--cardb);font:500 20px/1.3 'DM Sans'}
@@ -2984,6 +2990,35 @@ window.ACT={
    {k:'frase',l:'A frase que resume o trabalho',ph:'De aulas para percursos.'},
    {k:'kpi',l:'Que número vai provar que resultou?',h:'kpi',ph:'Alunos que renovam o curso, medido todos os trimestres.',ta:1}]}]},
 
+ /* aula do projeto: estruturar a ideia do trabalho (as quatro fases) e depois vendê-la com uma história */
+ projeto:{wk:true,type:'proj',path:'proj',t:'O vosso projeto',dl:1,sentT:'Projeto guardado',sentS:'Podem continuar a corrigir. Transfiram o ficheiro para o terem no computador.',steps:[
+  {part:'Parte 1 · Estruturar a ideia',t:'A empresa',h:'asis',s:'A empresa real que escolheram, o que já faz bem e o que lhe falta.',gh:'Perguntas para pensar',guide:[['Quem é a empresa?','o que faz e para quem','Pensem no que vende, a quem e onde. Uma frase chega.'],['O que já faz bem?','o trunfo','O que a distingue das outras: anos de experiência, qualidade, proximidade, preço…'],['O que lhe falta no digital?','o gap','Onde perde clientes ou tempo? O que ainda é feito à mão, em papel ou em sítios separados?']],f:[
+   {k:'emp',l:'Nome da empresa',ph:'City School'},
+   {k:'faz',l:'O que faz, numa frase',ph:'Escola de línguas com três polos.'},
+   {k:'trunfo',l:'O que já faz bem (o trunfo)',h:'trunfo',ph:'Mais de 50 anos de confiança.',ta:1},
+   {k:'gap',l:'O que lhe falta no digital (o gap)',h:'gap',ph:'Contactos, conteúdos e dados estão em sítios separados.',ta:1}]},
+  {part:'Parte 1 · Estruturar a ideia',t:'Para onde vai',h:'tobe',s:'A ideia de transformação e a solução que fecha o gap.',gh:'Perguntas para pensar',guide:[['Como seria a empresa daqui a uns anos?','a visão','Imaginem a empresa a funcionar bem no digital. O que mudou para o cliente?'],['Que solução fecha o gap?','a solução','Uma plataforma, uma app, um serviço… Tem de responder ao gap que escreveram.'],['Que tecnologias e porquê?','pelo menos duas','IA, Big Data, IoT, realidade virtual ou metaverso, Web3 ou blockchain. Escolham as que resolvem o problema, não as que estão na moda.']],f:[
+   {k:'visao',l:'A ideia numa frase (de… para…)',ph:'De aulas para percursos.'},
+   {k:'solucao',l:'A solução digital',ph:'Uma plataforma que junta o website, a app do aluno e os relatórios.',ta:1},
+   {k:'tecs',l:'As tecnologias e porquê',h:'disrupt',ph:'IA para apoiar os professores e Big Data para mostrar o progresso.',ta:1}]},
+  {part:'Parte 1 · Estruturar a ideia',t:'Como se organiza',h:'arq',s:'O que o cliente vê e o que está por trás.',gh:'Perguntas para pensar',guide:[['Por onde entra o cliente?','os ecrãs e canais','Site, app, área de cliente, redes sociais… Onde é que o cliente encontra a solução?'],['Que conteúdos e dados?','o que circula','Que conteúdos a empresa cria e que dados recolhe para decidir melhor?'],['Como se liga tudo?','o percurso','Do primeiro contacto até o cliente voltar: que passos e onde acontecem?']],f:[
+   {k:'ve',l:'O que o cliente vê (ecrãs e canais)',ph:'O website, a app do aluno e uma área para empresas.',ta:1},
+   {k:'dados',l:'Os conteúdos e os dados por trás',ph:'Exercícios organizados por nível e os dados de progresso de cada aluno.',ta:1}]},
+  {part:'Parte 1 · Estruturar a ideia',t:'Como se faz',h:'roadmap',s:'Os passos, por ordem, e como vão saber que resultou.',gh:'Perguntas para pensar',guide:[['Vale a pena um roadmap?','sim, mesmo curto','Mostra que a ideia é possível. Ainda não precisam de datas exatas: só o que vem primeiro e o que vem depois.'],['O que tem de existir primeiro?','a base','Normalmente os dados e a plataforma. A tecnologia mais avançada costuma vir depois.'],['Como sabem que resultou?','o KPI','Um número que se conta: clientes, inscrições, renovações, tempo poupado…']],f:[
+   {k:'r1',l:'Primeiro…',ph:'Organizar os contactos e os dados.'},
+   {k:'r2',l:'Depois…',ph:'Lançar a app do aluno.'},
+   {k:'r3',l:'No fim…',ph:'Pôr a IA a ajudar os professores.'},
+   {k:'kpi',l:'O número que prova que resultou (KPI)',h:'kpi',ph:'Alunos que renovam o curso, todos os trimestres.'}]},
+  {part:'Parte 2 · Vender a ideia',t:'O herói',h:'cliente',s:'Como na atividade: o herói não é a empresa, é o cliente que vai sentir a mudança.',f:[
+   {k:'pnome',l:'Quem é (nome e idade)',ph:'Rita, 34 anos'},
+   {k:'pdor',l:'Que problema tem hoje com a empresa?',ph:'Vai às aulas, mas entre aulas não pratica nem vê progresso.',ta:1}]},
+  {part:'Parte 2 · Vender a ideia',t:'A história',h:'spine',s:'A história do cliente antes e depois da vossa solução. As etapas ajudam, mas não são obrigatórias.',free:1,
+   guide:[['Era uma vez…','quem é o cliente','Apresentem o cliente e a relação dele com a empresa.'],['Todos os dias…','como usa a empresa hoje','Mostrem como as coisas funcionam hoje, antes da vossa solução.'],['Até que um dia…','o gap aparece','O momento em que o problema se nota: algo corre mal ou falta.'],['Por causa disso…','o que se perde','O que o cliente perde e o que a empresa perde com isso.'],['Até que finalmente…','a vossa solução','É aqui que entra a solução digital, a ajudar o cliente.'],['E desde então…','o resultado','Como fica a vida do cliente depois. Se puderem, com o número que prova.']],f:[
+   {k:'hist',l:'A vossa história',ph:'Escrevam aqui a história, com as vossas palavras…',big:1}]},
+  {part:'Parte 2 · Vender a ideia',t:'O pitch',s:'O que vão dizer para vender a ideia.',gh:'Perguntas para pensar',guide:[['Como começam?','o gancho','A primeira frase da apresentação. Tem de fazer a sala prestar atenção.'],['O que querem que fique?','a frase','A ideia toda numa frase curta, para se lembrarem dela depois.'],['O que prometem?','a prova','O resultado que a solução traz, com um número.']],f:[
+   {k:'gancho',l:'Gancho (a primeira frase da apresentação)',h:'gancho',ph:'A Rita pagou um ano de aulas e não sabia se tinha aprendido.',ta:1},
+   {k:'frase',l:'A frase que fica',ph:'De aulas para percursos.'},
+   {k:'prova',l:'O que prometem, com um número',ph:'Mais alunos a renovar o curso no primeiro ano.',ta:1}]}]},
  votacao:{wk:true,type:'rate',t:'Votação dos pitches',pitch:120,
   crit:[['História','Prendeu-nos do início ao fim.'],['Gancho e peça','Parávamos o scroll para ver.'],['Apresentação','Clara e convincente.']]}
 };
@@ -3026,6 +3061,8 @@ window.GLOSS={
  asis:['Auditoria As-Is','O retrato da empresa hoje: quem é, como funciona, o mercado e o que falta. «As-Is» quer dizer «como está».'],
  gap:['O gap digital','A diferença entre o que a empresa faz hoje e o que devia fazer. É o problema que o vosso trabalho resolve.'],
  tobe:['Estratégia To-Be','Para onde a empresa deve ir. «To-Be» quer dizer «como deve ficar»: a visão e a solução digital. A arquitetura mostra como essa solução se organiza.'],
+ arq:['Arquitetura de Informação','Como a solução se organiza: o que o cliente vê (site, app, canais), os conteúdos e os dados por trás, e como tudo se liga.'],
+ disrupt:['Tecnologias disruptivas','Tecnologias que mudam a forma de trabalhar: IA, Big Data, IoT, realidade virtual ou metaverso, Web3 ou blockchain. O trabalho pede pelo menos duas.'],
  roadmap:['Roadmap','O plano por etapas: o que se faz primeiro e o que vem depois.']
 };
 window.ACTS=Object.keys(ACT).map(id=>({id,t:ACT[id].t}));
@@ -4840,7 +4877,7 @@ const LSG=k=>{try{return localStorage.getItem(k)}catch(e){return null}},LSS=(k,v
 const ALPHA='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const H=s=>esc(s);
-let ENT={},EV={},VR={},HIST={};let db=null,mode='idle',off=0,C=null,P=null,players={},act={id:'lobby',key:'lobby',phase:'in'},ans={},vt={},curKey=null,unA=null,unV=null,cto=null,listening=false;
+let ENT={},EV={},VR={},HIST={},PROJ={};let db=null,mode='idle',off=0,C=null,P=null,players={},act={id:'lobby',key:'lobby',phase:'in'},ans={},vt={},curKey=null,unA=null,unV=null,cto=null,listening=false;
 let M=null;const OFF={};
 const now=()=>Date.now()+off;
 const online=()=>mode==='online';
@@ -4874,11 +4911,11 @@ async function ensureRoom(){
 async function newRoom(wk){let c,t=0,ex;do{c=Array.from({length:4},()=>ALPHA[Math.floor(Math.random()*ALPHA.length)]).join('');ex=(await db.ref('rooms/'+c+'/created').get()).val();t++}while(ex&&t<8);
  await db.ref('rooms/'+c).set({created:firebase.database.ServerValue.TIMESTAMP,act:{id:'lobby',key:'lobby',phase:'in'}});if(!wk)LSS('deck-room',c);return c}
 function use(c){
- if(P){['players','act','entrega','eval','vres','hist'].forEach(x=>db.ref(P+'/'+x).off())}ENT={};EV={};VR={};HIST={};
+ if(P){['players','act','entrega','eval','vres','hist','proj'].forEach(x=>db.ref(P+'/'+x).off())}ENT={};EV={};VR={};HIST={};PROJ={};
  C=c;P='rooms/'+c;curKey=null;
  db.ref(P+'/players').on('value',s=>{players=cleanP(s.val()||{});refresh()});
  db.ref(P+'/act').on('value',s=>{act=s.val()||{id:'lobby',key:'lobby',phase:'in'};subs();refresh()});
- db.ref(P+'/entrega').on('value',s=>{ENT=s.val()||{};refresh()});db.ref(P+'/eval').on('value',s=>{EV=s.val()||{};refresh()});db.ref(P+'/vres').on('value',s=>{VR=s.val()||{};refresh()});db.ref(P+'/hist').on('value',s=>{HIST=s.val()||{};refresh()});
+ db.ref(P+'/entrega').on('value',s=>{ENT=s.val()||{};refresh()});db.ref(P+'/eval').on('value',s=>{EV=s.val()||{};refresh()});db.ref(P+'/vres').on('value',s=>{VR=s.val()||{};refresh()});db.ref(P+'/hist').on('value',s=>{HIST=s.val()||{};refresh()});db.ref(P+'/proj').on('value',s=>{PROJ=s.val()||{};refresh()});
 }
 function subs(){if(act.key===curKey)return;curKey=act.key;ans={};vt={};if(unA)unA();if(unV)unV();
  const ra=db.ref(P+'/ans/'+curKey),rv=db.ref(P+'/vt/'+curKey);
@@ -5002,6 +5039,23 @@ const hsN=f=>hsFields().filter(x=>String((f||{})[x.k]||'').trim()).length;
 const histH=f=>{const SP=hsSteps().find(s=>s.story).f;
  return `<div class="lv-hs"><div class="lv-hsl"><div class="lv-wbc"><small>A empresa</small><b>${tx_(f.emp)}</b><p>${tx_(f.faz)}</p>${String(f.trunfo||'').trim()?`<small>O trunfo</small><p>${H(f.trunfo)}</p>`:''}</div><div class="lv-wbc"><small>O herói: o cliente</small><b>${tx_(f.pnome)}</b><p>${tx_(f.precisa)}</p></div><div class="lv-wbc"><small>A frase do trabalho</small><q>${unq(f.frase)?H(unq(f.frase)):'—'}</q><small>O número que prova</small><p>${tx_(f.kpi)}</p></div></div>
  <ol class="lv-hsr">${SP.map(x=>`<li><span class="lv-hst">${H(x.tag)}</span><div><small>${H(x.l)}</small> ${WK.line(x.l,f[x.k])?H(WK.line(x.l,f[x.k])):'<span class="mut">—</span>'}</div></li>`).join('')}</ol></div>`};
+/* o projeto de cada grupo: estado e, depois, a ideia de cada um no ecrã para a venderem */
+const pjD=()=>ACT.projeto||{steps:[]};
+const pjF=id=>(PROJ[id]&&PROJ[id].f)||null;
+const pjDr=id=>(PROJ[id]&&(PROJ[id].d||PROJ[id].f))||{};
+const pjN=f=>pjD().steps.flatMap(s=>s.f).filter(x=>String((f||{})[x.k]||'').trim()).length;
+const pjH=f=>{const g=k=>String(f[k]||'').trim(),t=k=>g(k)?H(g(k)):'<span class="mut">—</span>';
+ return `<div class="lv-pj"><div class="lv-pjl"><div class="lv-wbc"><small>A empresa</small><b>${t('emp')}</b><p>${t('faz')}</p><small>O gap</small><p>${t('gap')}</p></div><div class="lv-wbc"><small>A solução</small><p>${t('solucao')}</p><small>As tecnologias</small><p>${t('tecs')}</p></div><div class="lv-wbc"><small>O roadmap</small><p>1 · ${t('r1')}<br>2 · ${t('r2')}<br>3 · ${t('r3')}</p></div></div>
+ <div class="lv-pjr"><div class="lv-wbc lv-pjq"><small>O gancho</small><q>${t('gancho')}</q></div><div class="lv-wbc"><small>O herói: ${t('pnome')}</small><div class="lv-wbt" style="margin-top:6px;max-height:190px;overflow:auto">${g('hist')?H(g('hist')):'—'}</div></div><div class="lv-pj2"><div class="lv-wbc"><small>A frase que fica</small><q>${t('frase')}</q></div><div class="lv-wbc"><small>O que prometem</small><p>${t('prova')}</p></div></div></div></div>`};
+V.proj={
+ body(){if(!online())return offMsg();const t=teams(),N=pjD().steps.flatMap(s=>s.f).length,sel=act.sel&&players[act.sel]?Object.assign({id:act.sel},players[act.sel]):null;
+  if(sel){const f=pjF(sel.id)||(pjN(pjDr(sel.id))?pjDr(sel.id):null);return `<div style="display:flex;align-items:center;gap:22px;margin-bottom:14px"><div class="lv-rt" style="font-size:48px;line-height:1.05">${tmName(sel)}</div><div class="lv-pl" style="margin-left:auto">${['«Gostei de…»','«Mudava…»','«E se…?»'].map(x=>`<span class="lv-chip">${x}</span>`).join('')}</div></div>${f?pjH(f):'<p class="lead mut">Este grupo ainda não preencheu nada.</p>'}`}
+  return `<p class="lead" style="margin-bottom:22px">Cada grupo estrutura a ideia e prepara a venda no telemóvel do responsável. Toca num grupo para mostrar a ideia no ecrã.</p><div class="lv-tiles">${t.map(p=>{const s=!!pjF(p.id),k=pjN(pjDr(p.id));return `<div class="card lv-tile${s?' win':''}${k?' lv-click':''}"${k?` data-t="${p.id}"`:''}><div class="lv-nm">${dot(p.color)}${H(tnm(p))}<span style="margin-left:auto;font-size:22px" class="${s?'':'mut'}">${s?'Guardado ✓':k?'A preencher':'Por começar'}</span></div>${bar(Math.round(k/N*100),s)}<div class="mut" style="font-size:20px">${k} de ${N} campos</div></div>`}).join('')||'<p class="lead mut">Ainda nenhum grupo entrou na sala.</p>'}</div>`},
+ wire(b){if(!online())return;b.querySelectorAll('[data-t]').forEach(el=>el.onclick=()=>patch({sel:el.dataset.t}))},
+ ctl(){if(!online())return mode==='offline'?offCtl():[];const S=teams().filter(p=>pjN(pjDr(p.id)));
+  if(act.sel){const i=S.findIndex(p=>p.id===act.sel);return [...(S[i+1]?[{t:'Grupo seguinte',p:1,f:()=>patch({sel:S[i+1].id})}]:[]),{t:'Voltar aos grupos',p:S[i+1]?0:1,f:()=>patch({sel:null})}]}
+  return S.length?[{t:'Mostrar o primeiro grupo',p:1,f:()=>patch({sel:S[0].id})}]:[]}
+};
 V.story={
  body(){if(!online())return offMsg();const t=teams(),N=hsFields().length,sel=act.sel&&players[act.sel]?Object.assign({id:act.sel},players[act.sel]):null;
   if(sel){const f=hsF(sel.id);return `<div style="display:flex;align-items:center;gap:22px;margin-bottom:16px"><div class="lv-rt" style="font-size:48px;line-height:1.05">${tmName(sel)}</div><div class="lv-pl" style="margin-left:auto">${['«Gostei de…»','«Mudava…»','«E se…?»'].map(x=>`<span class="lv-chip">${x}</span>`).join('')}</div></div>${f?histH(f):'<p class="lead mut">Este grupo ainda não enviou a história.</p>'}`}
@@ -5530,6 +5584,32 @@ S('tr-fim','cream','Trabalho','A vossa história já é o trabalho',FT,`
   <div data-a="pop" data-at=".6" class="card" style="position:absolute;left:1240px;top:${tpY(k)}px;width:552px;height:110px;padding:0 30px;display:flex;align-items:center;gap:24px;border:3px solid var(--acc)"><span class="num" style="font-size:52px;color:var(--acc)">${p[0]}</span><span class="t3" style="font-size:34px;line-height:1.1">${p[1]}</span></div></div>`).join('')}
  <div data-step data-a="up" style="${abs(128,900,'width:1664px;text-align:center')}"><div class="lead" style="font-size:34px">Cada frase aponta para uma fase. <b>Agora é investigar cada uma.</b></div></div>`);
 
+
+/* ================= A AULA DO PROJETO: capas, a atividade e o fecho ================= */
+const capa=(id,g,ebt,ht,sub,pills)=>S(id,'violet',g,ht.replace(/<[^>]+>/g,''),'',`<div style="${abs(128,230,'width:1560px')}">${eb(ebt)}<h2 class="hero" data-a="words" style="font-size:136px;margin-top:34px;line-height:1.02">${ht}</h2><p class="sub" data-a="up" style="margin-top:40px;max-width:1150px;font-size:40px;color:var(--fg);opacity:.85">${sub}</p></div><div style="${abs(128,860)}display:flex;gap:14px" data-a="kids">${pills.map(x=>`<span class="pill">${x}</span>`).join('')}</div>`);
+capa('pj-capa','O projeto','O projeto','Transformação <span class="acc">digital</span>','Uma empresa real, um gap digital e uma solução para o fechar.',['Grupos de 3 a 4','Empresa real','Duas tecnologias']);
+capa('cs-capa','O meu trabalho','Um exemplo','Como eu <span class="acc">fiz</span>','O meu trabalho de aluno: o processo, passo a passo, e o que resultou.',['City School 2030','Quatro fases','Os resultados']);
+capa('at-capa','Atividade','Atividade','Agora, a <span class="acc">vossa</span> ideia','Primeiro estruturam o projeto. Depois vendem-no com uma história.',['Estruturar','Vender','Guardar']);
+const FA2='Atividade · O vosso projeto';
+const AP1=[['bld','A empresa'],['bulb','Para onde vai'],['net','Como se organiza'],['arrow','Como se faz']],AP2=[['person','O herói'],['story','A história'],['quote','O pitch']];
+S('at-guia','ink','Atividade','O que vão preencher',FA2,`
+ ${eb('Atividade · No telemóvel do responsável')}${ti('Estruturar e vender')}
+ <div class="timer" data-min="30" data-a="pop" style="right:128px;top:84px;--sz:210px"></div>
+ <div data-a="up" data-at=".2" class="k" style="${abs(128,318,'font-size:22px')}">Parte 1 · Estruturar a ideia</div>
+ ${AP1.map((e,i)=>{const x=230+i*250;return `<div data-a="pop" data-at="${(.3+i*.15).toFixed(2)}" style="position:absolute;left:${x-85}px;top:370px;width:170px;height:170px;border-radius:50%;background:var(--card);border:4px solid var(--acc);display:flex;align-items:center;justify-content:center">${svgI(IC[e[0]],86,'var(--acc)',5,(.5+i*.15).toFixed(2),'.8')}</div><div data-a="up" data-at="${(.6+i*.15).toFixed(2)}" class="t3" style="position:absolute;left:${x-120}px;top:560px;width:240px;text-align:center;font-size:32px;line-height:1.1">${e[1]}</div>`}).join('')}
+ <svg data-a="draw" data-at="1.3" data-dur=".8" viewBox="0 0 1920 1080" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none" fill="none"><path d="M1095,455 L1180,455 M1150,425 L1180,455 L1150,485" stroke="var(--acc)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+ <div data-a="up" data-at="1.5" class="k" style="${abs(1220,318,'font-size:22px')}">Parte 2 · Vender a ideia</div>
+ ${AP2.map((e,i)=>{const x=1300+i*200;return `<div data-a="pop" data-at="${(1.6+i*.15).toFixed(2)}" style="position:absolute;left:${x-80}px;top:375px;width:160px;height:160px;border-radius:50%;background:var(--acc);display:flex;align-items:center;justify-content:center">${svgI(IC[e[0]],80,'var(--pc,#06120B)',5,(1.8+i*.15).toFixed(2),'.8')}</div><div data-a="up" data-at="${(1.9+i*.15).toFixed(2)}" class="t3" style="position:absolute;left:${x-110}px;top:560px;width:220px;text-align:center;font-size:32px;line-height:1.1">${e[1]}</div>`}).join('')}
+ <div data-a="up" data-at="2.3" style="${abs(128,760,'width:1664px;text-align:center')}">${big('Como na minha atividade: o herói é o <span class="acc">cliente.</span>','font-size:50px')}<div class="lead mut" style="font-size:30px;margin-top:16px">Cada termo técnico tem um «?» no telemóvel. A qualquer momento, transferem tudo em .txt.</div></div>`,
+ {init:()=>{try{LV.cue('projeto')}catch(e){}}});
+liveS('live-proj','projeto','Atividade',FA2,'Atividade · Partilha','A ideia de cada grupo','Cada grupo vende a sua ideia. A turma responde com uma frase.');
+S('at-fim','cream','Atividade','Guardem o que fizeram',FA2,`
+ ${eb('Antes de saírem')}${ti('Guardem o que fizeram')}
+ <div data-a="pop" data-at=".2" style="${abs(1420,250,'width:340px;height:680px;border-radius:50px;border:14px solid color-mix(in srgb,var(--fg) 85%,transparent);background:var(--card);overflow:hidden;padding:60px 30px 30px;display:flex;flex-direction:column;gap:16px')}"><div class="wf" style="width:60%;height:20px"></div>${[0,1,2,3].map(()=>`<div class="wf" style="width:100%;height:64px;border-radius:16px"></div>`).join('')}<div class="at-dl" style="margin-top:auto;height:70px;border-radius:35px;border:3px dashed var(--acc);display:flex;align-items:center;justify-content:center;font:700 22px 'DM Sans';color:var(--acc)">⬇ Transferir tudo (.txt)</div></div>
+ <div data-step data-a="up" style="${abs(128,360,'width:960px')}"><div class="num" style="font-size:120px;line-height:1;color:var(--acc)">1</div><div class="t3" style="font-size:52px;margin-top:8px">Transferir o ficheiro</div><div class="lead mut" style="font-size:30px;margin-top:10px">No telemóvel do responsável, o botão está em todos os ecrãs.</div></div>
+ <div data-step data-a="up" style="${abs(128,660,'width:960px')}"><div class="num" style="font-size:120px;line-height:1;color:var(--acc)">2</div><div class="t3" style="font-size:52px;margin-top:8px">Continuar no computador</div><div class="lead mut" style="font-size:30px;margin-top:10px">É o esqueleto do relatório e da apresentação.</div></div>`,
+ {init:r=>{G.fromTo(q('.at-dl',r),{scale:1},{scale:1.05,duration:.7,repeat:-1,yoyo:true,ease:'sine.inOut'})}});
+
 liveS('live-ranking','ranking','Fecho',PN+' · Pódio final','Ao vivo · Pontuação','Pódio final','Os pontos de todas as atividades e do quiz. Depois, o workshop.');
 liveS('live-quiz','quiz','Fecho',FF,'Ao vivo · Revisão','Quiz final','12 perguntas sobre toda a aula. Quanto mais rápido, mais pontos.');
 
@@ -5824,10 +5904,10 @@ const N2={
 /* ---- Ordem final ---- */
 Object.assign(N2,N3,N4);
 const ORDER=[
- ['Workshop',['d5','wk-regras','live-equipas','wk-dados','wk-entregaveis','live-entrega','wk-criterios','wk-palco','live-votacao','live-avaliacao','live-resultado']],
- ['O meu trabalho',['cs-intro','rel-faz','cs-dvt','cs-mapa','cs-p1','cs-p2','cs-p2b','cs-ilhas','cs-p3','cs-tec','cs-p3b','cs-arq','cs-ciclo','cs-proto','cs-p4','cs-kpi','cs-fio']],
+ ['O projeto',['pj-capa']],
+ ['O meu trabalho',['cs-capa','cs-intro','cs-dvt','cs-mapa','cs-p1','cs-p2','cs-p2b','cs-ilhas','cs-p3','cs-tec','cs-p3b','cs-arq','cs-ciclo','cs-proto','cs-p4','cs-kpi','cs-fio']],
  ['Entregas',['rel-o','rel-est']],
- ['Trabalho',['tr-ponte','tr-historia','tr-heroi','live-tsala','tr-guia','live-historia','tr-fim']]
+ ['Atividade',['at-capa','tr-historia','tr-heroi','live-tsala','at-guia','live-proj','at-fim']]
 ];
 
 Object.assign(N2,{
@@ -5881,10 +5961,21 @@ Object.assign(N2,{
 'tr-guia':'Ao chegar a este slide, o formulário abre no telemóvel dos responsáveis: a empresa, o herói (o cliente), a história em seis frases (cada uma marcada com a fase do trabalho) e, por fim, a frase e o número. Liga o cronómetro e passa pelos grupos. Ajuda com perguntas: quem é o cliente? o que mudou no mercado? qual é o gap?',
 'tr-fim':'Fecho da atividade. As seis frases ficam à esquerda; cada clique liga-as a uma fase: as quatro primeiras à auditoria As-Is, «Até que finalmente» à estratégia e à arquitetura, «E desde então» ao roadmap e KPIs. Lembra-os de copiar o texto no telemóvel (botão «Copiar o texto») para o terem quando começarem a investigar.'
 });
+Object.assign(N2,{
+'pj-capa':'Capa da parte da Filomena: ela volta a falar do projeto que os grupos vão desenvolver (empresa real, gap digital, solução com pelo menos duas tecnologias). Quando ela acabar, avanças para o teu exemplo.',
+'cs-capa':'Capa do teu exemplo. Diz em duas frases o que vem: como fizeste o teu trabalho de aluno, fase a fase, e no fim o que resultou. É para lhes dar o caminho, não para apresentar o trabalho todo.',
+'at-capa':'Capa da atividade. Primeiro estruturam a ideia do projeto deles (as quatro fases, com perguntas para pensar). Depois vendem-na com o método da atividade de storytelling: o herói é o cliente, a história, o gancho e a frase que fica. Sem votações nem avaliações.',
+'tr-historia':'Antes de passarem ao telemóvel: o exemplo de como vender uma ideia com uma história. O teu trabalho cabe numa Story Spine e cada frase cai numa fase. A Rita é um cliente inventado para tornar a história concreta. Termina com a frase que fica e «Alguma dúvida?».',
+'tr-heroi':'O princípio que vão usar na Parte 2: o herói não é a empresa, é o cliente; a empresa é o mentor que o ajuda.',
+'live-tsala':'O responsável de cada grupo do trabalho lê o QR e entra com o nome do grupo. Só um telemóvel por grupo.',
+'at-guia':'Ao chegar a este slide, o formulário abre no telemóvel dos responsáveis. Parte 1, estruturar a ideia: a empresa (o trunfo e o gap), para onde vai (a visão, a solução e as tecnologias), como se organiza (o que o cliente vê e os dados por trás) e como se faz (o roadmap em três passos e o KPI). Cada ecrã tem perguntas para pensar com dicas no +. Parte 2, vender a ideia: o herói (o cliente), a história e o pitch (gancho, frase que fica e o que prometem). Os termos técnicos têm um «?». Há sempre um botão para transferir tudo em .txt. Liga o cronómetro e passa pelos grupos.',
+'live-proj':'Vês o estado de cada grupo. Toca num grupo para mostrar a ideia no ecrã: à esquerda a estrutura (empresa, gap, solução, tecnologias, roadmap), à direita a venda (gancho, história, frase e promessa). O grupo vende a ideia em voz alta; a turma responde com uma frase. Não há votos nem notas.',
+'at-fim':'Fecho: lembra-os de transferir o ficheiro .txt (o botão está em todos os ecrãs do telemóvel do responsável) e de continuar no computador ou em papel. O ficheiro tem tudo organizado pela ordem do trabalho.'
+});
 const BYID={};SLIDES.forEach(s=>BYID[s.id]=s);
 const FINAL=[];ORDER.forEach(([g,ids])=>ids.forEach(id=>{const s=BYID[id];if(!s)throw new Error('slide em falta: '+id);s.g=g;if(N2[id])s.n=N2[id];FINAL.push(s)}));
 /* alternância claro/escuro */
-(()=>{const FD={'ct-serie':'cream',cover:'ink',d1:'violet',d2:'violet',d3:'violet',d4:'violet',d5:'violet','d-ia':'violet',pausa:'violet',fecho:'ink'};
+(()=>{const FD={'pj-capa':'violet','cs-capa':'violet','at-capa':'violet','ct-serie':'cream',cover:'ink',d1:'violet',d2:'violet',d3:'violet',d4:'violet',d5:'violet','d-ia':'violet',pausa:'violet',fecho:'ink'};
  let prevDark=false;
  FINAL.forEach(s=>{
   if(FD[s.id]){s.th=FD[s.id];prevDark=s.th!=='cream';return}
@@ -5892,7 +5983,7 @@ const FINAL=[];ORDER.forEach(([g,ids])=>ids.forEach(id=>{const s=BYID[id];if(!s)
   if(prevDark){s.th='cream';prevDark=false}
   else{s.th=act?'ember':'ink';prevDark=true}
  })})();
-FINAL.forEach(s=>{if(!/^(cs-|rel-|tr-)/.test(s.id))return;const f=s.init;s.init=(r,tl)=>{r.style.setProperty('--pc',s.th==='cream'?'#FFFFFF':'#06120B');return f&&f(r,tl)}});
+FINAL.forEach(s=>{if(!/^(cs-|rel-|tr-|at-|pj-)/.test(s.id))return;const f=s.init;s.init=(r,tl)=>{r.style.setProperty('--pc',s.th==='cream'?'#FFFFFF':'#06120B');return f&&f(r,tl)}});
 /* «pergunta primeiro»: nestes slides aparece só o título; o resto entra no 1.º clique */
 const ASK={
  'mr-quanti':'Qual é a diferença entre saber «quantos» e saber «porquê»? Que exemplo dão de cada um?',

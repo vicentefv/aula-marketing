@@ -241,3 +241,4 @@ textarea.wbig{min-height:320px;line-height:1.5}
 .wdl{border-style:dashed}
 .wtools{display:flex;flex-direction:column;gap:8px;margin-top:16px;padding-top:14px;border-top:1px dashed var(--line)}
 .wtools .btn{width:100%;margin:0;font-size:.92rem;padding:.75em 1em}
+.wrow{display:grid;grid-template-columns:1fr 1fr;gap:8px}

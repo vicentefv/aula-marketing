@@ -217,6 +217,67 @@ window.PJ={
    if(cur)buf.push(line.replace(/\s+$/,''))});
   flush();return out}
 };
+/* projeto: documento Word com a estrutura do relatório (gerado no browser, sem serviços externos) */
+PJ.docx=(d,f,nm)=>{f=f||{};const g=k=>String(f[k]||'').trim();
+ const X=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+ const run=(t,o={})=>String(t).split('\n').map((l,i)=>(i?'<w:r><w:br/></w:r>':'')+'<w:r><w:rPr>'+(o.b?'<w:b/>':'')+(o.i?'<w:i/>':'')+(o.c?'<w:color w:val="'+o.c+'"/>':'')+(o.sz?'<w:sz w:val="'+o.sz+'"/>':'')+'</w:rPr><w:t xml:space="preserve">'+X(l)+'</w:t></w:r>').join('');
+ const P=(t,st,o)=>'<w:p>'+(st?'<w:pPr><w:pStyle w:val="'+st+'"/></w:pPr>':'')+run(t,o)+'</w:p>';
+ const H1=t=>P(t,'Heading1'),H2=t=>P(t,'Heading2');
+ const HINT=t=>P(t,'',{i:1,c:'8A8A8A'});
+ const V=(k,hint)=>g(k)?P(g(k)):HINT(hint);
+ const LB=(l,k,hint)=>'<w:p>'+run(l+': ',{b:1})+(g(k)?run(g(k)):run(hint,{i:1,c:'8A8A8A'}))+'</w:p>';
+ const BR='<w:p><w:r><w:br w:type="page"/></w:r></w:p>';
+ const cell=(t,w,o={})=>'<w:tc><w:tcPr><w:tcW w:w="'+w+'" w:type="dxa"/>'+(o.fill?'<w:shd w:val="clear" w:color="auto" w:fill="'+o.fill+'"/>':'')+'</w:tcPr>'+String(t).split('\n\n').map(x=>'<w:p>'+run(x,o)+'</w:p>').join('')+'</w:tc>';
+ const TB=(rows,ws,hd=[0])=>'<w:tbl><w:tblPr><w:tblW w:w="0" w:type="auto"/><w:tblBorders>'+['top','left','bottom','right','insideH','insideV'].map(b=>'<w:'+b+' w:val="single" w:sz="4" w:color="BFBFBF"/>').join('')+'</w:tblBorders><w:tblCellMar><w:top w:w="80" w:type="dxa"/><w:left w:w="100" w:type="dxa"/><w:bottom w:w="80" w:type="dxa"/><w:right w:w="100" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>'+ws.map(w=>'<w:gridCol w:w="'+w+'"/>').join('')+'</w:tblGrid>'+rows.map((r,i)=>'<w:tr>'+r.map((c,j)=>cell(c,ws[j],hd.includes(i)?{b:1,fill:'E6F4EC'}:(c.startsWith('(')?{i:1,c:'8A8A8A'}:{}))).join('')+'</w:tr>').join('')+'</w:tbl>'+P('');
+ const emp=g('emp')||'A empresa',dt=new Date().toLocaleDateString('pt-PT');
+ const sum=[g('emp')&&g('faz')?g('emp')+': '+g('faz').replace(/\.$/,'')+'.':'',g('gap')?'Hoje, o problema é este: '+g('gap').replace(/\.$/,'')+'.':'',g('solucao')?'Propomos '+g('solucao').charAt(0).toLowerCase()+g('solucao').slice(1).replace(/\.$/,'')+'.':'',g('tecs')?'Tecnologias: '+g('tecs').replace(/\.$/,'')+'.':'',g('kpi')?'Vamos medir o sucesso com: '+g('kpi').replace(/\.$/,'')+'.':''].filter(Boolean).join(' ');
+ const B=[
+  P(emp+' 2030','Title'),P('Relatório de consultoria tecnológica · Transformação digital','Subtitle'),P(''),
+  '<w:p>'+run('Grupo: ',{b:1})+(nm?run(nm):run('(nome do grupo)',{i:1,c:'8A8A8A'}))+'</w:p>',
+  '<w:p>'+run('Data: ',{b:1})+run(dt)+'</w:p>',P(''),
+  g('frase')?P('«'+g('frase').replace(/^[«"“]+|[»"”]+$/g,'')+'»','Quote'):HINT('(A frase que fica: a ideia toda numa frase.)'),
+  BR,
+  H1('Sumário executivo'),sum?P(sum):HINT('(O trabalho todo numa página: o problema, a solução, as tecnologias e o resultado esperado.)'),HINT('Reescrevam o sumário no fim, quando o relatório estiver pronto. O relatório tem no máximo 15 páginas.'),
+  H1('1. Enquadramento'),H2('1.1 Digitalizar ou transformar?'),HINT('(Expliquem a diferença: digitalizar muda o formato; transformar muda a forma de trabalhar e a experiência do cliente.)'),H2('1.2 Maturidade digital'),HINT('(O que é maturidade digital e porque é importante para esta empresa.)'),
+  H1('2. Diagnóstico As-Is'),H2('2.1 Situação atual'),LB('A empresa','emp','(nome)'),LB('O que faz','faz','(o que vende, a quem e onde)'),LB('O que já faz bem','trunfo','(o trunfo)'),
+  H2('2.2 Maturidade digital por dimensão'),TB([['Dimensão','O que já existe','O que falta'],['Conteúdos','(…)','(…)'],['Experiência do cliente','(…)','(…)'],['Comercial e marketing','(…)','(…)'],['Operação','(…)','(…)'],['Dados e decisão','(…)','(…)']],[2400,3300,3300]),
+  H2('2.3 O gap digital'),V('gap','(O que falta à empresa no digital: onde perde clientes, tempo ou dados.)'),g('pdor')?'<w:p>'+run('Como o cliente o sente: ',{b:1})+run(g('pdor'))+'</w:p>':'',
+  H2('2.4 SWOT'),TB([['Forças','Fraquezas'],[g('trunfo')||'(…)',g('gap')||'(…)'],['Oportunidades','Ameaças'],['(…)','(…)']],[4500,4500],[0,2]),
+  H1('3. Estratégia To-Be'),H2('3.1 A visão'),V('visao','(A ideia numa frase: de… para…)'),H2('3.2 Proposta de valor'),HINT('(O que o cliente ganha com a transformação. Se houver mais de um público, um parágrafo para cada.)'),
+  H2('3.3 A solução'),V('solucao','(A solução digital que fecha o gap.)'),H2('3.4 Tecnologias escolhidas'),V('tecs','(Pelo menos duas tecnologias e porque resolvem o problema.)'),H2('3.5 Modelo de negócio'),HINT('(Novos produtos, serviços ou fontes de receita que a solução permite.)'),
+  H1('4. Arquitetura de informação'),H2('4.1 O que o cliente vê'),V('ve','(Ecrãs e canais: site, app, área de cliente, redes…)'),H2('4.2 Conteúdos e dados'),V('dados','(Que conteúdos a empresa cria e que dados recolhe.)'),H2('4.3 Fluxo de informação'),HINT('(Do primeiro contacto até o cliente voltar: que informação passa de etapa em etapa.)'),
+  H1('5. A tecnologia na prática'),H2('5.1 Exemplo: '+(g('pnome')||'o percurso de um cliente')),g('hist')?P(g('hist')):HINT('(A história do cliente antes e depois da solução.)'),H2('5.2 Protótipo'),HINT('(Os ecrãs principais na perspetiva do cliente, navegáveis ou simulados. Coloquem aqui as imagens.)'),
+  H1('6. Roadmap de implementação'),H2('6.1 Fases'),TB([['Fase','O que se faz'],['1. Primeiro',g('r1')||'(…)'],['2. Depois',g('r2')||'(…)'],['3. No fim',g('r3')||'(…)']],[2400,6600]),
+  H2('6.2 KPIs'),LB('O número que prova que resultou','kpi','(um número que se conta)'),LB('O que prometemos','prova','(o resultado, com um número)'),H2('6.3 Riscos e como se evitam'),TB([['Risco','Como se evita'],['(…)','(…)'],['(…)','(…)']],[4500,4500]),H2('6.4 Governança'),HINT('(Regras para os dados e para a tecnologia: o que se automatiza e o que fica nas pessoas.)'),
+  H1('Conclusão'),g('frase')?P('«'+g('frase').replace(/^[«"“]+|[»"”]+$/g,'')+'»','Quote'):'',HINT('(O que fica e porque a empresa deve avançar.)'),
+  H1('Anexo · O pitch'),LB('Gancho','gancho','(a primeira frase da apresentação)'),LB('A frase que fica','frase','(…)'),LB('O que prometemos','prova','(…)')
+ ].join('');
+ const doc='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>'+B+'<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1418" w:right="1418" w:bottom="1418" w:left="1418" w:header="708" w:footer="708" w:gutter="0"/></w:sectPr></w:body></w:document>';
+ const sty='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/><w:sz w:val="22"/><w:lang w:val="pt-PT"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="140" w:line="288" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults>'+
+  '<w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/></w:style>'+
+  '<w:style w:type="paragraph" w:styleId="Title"><w:name w:val="Title"/><w:basedOn w:val="Normal"/><w:pPr><w:spacing w:before="2400" w:after="200"/></w:pPr><w:rPr><w:b/><w:color w:val="0E8A4F"/><w:sz w:val="64"/></w:rPr></w:style>'+
+  '<w:style w:type="paragraph" w:styleId="Subtitle"><w:name w:val="Subtitle"/><w:basedOn w:val="Normal"/><w:rPr><w:color w:val="555555"/><w:sz w:val="30"/></w:rPr></w:style>'+
+  '<w:style w:type="paragraph" w:styleId="Heading1"><w:name w:val="heading 1"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:pPr><w:keepNext/><w:spacing w:before="480" w:after="160"/><w:outlineLvl w:val="0"/></w:pPr><w:rPr><w:b/><w:color w:val="0E8A4F"/><w:sz w:val="34"/></w:rPr></w:style>'+
+  '<w:style w:type="paragraph" w:styleId="Heading2"><w:name w:val="heading 2"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:pPr><w:keepNext/><w:spacing w:before="280" w:after="100"/><w:outlineLvl w:val="1"/></w:pPr><w:rPr><w:b/><w:color w:val="222222"/><w:sz w:val="26"/></w:rPr></w:style>'+
+  '<w:style w:type="paragraph" w:styleId="Quote"><w:name w:val="Quote"/><w:basedOn w:val="Normal"/><w:pPr><w:spacing w:before="200" w:after="200"/></w:pPr><w:rPr><w:i/><w:color w:val="0E8A4F"/><w:sz w:val="30"/></w:rPr></w:style></w:styles>';
+ const F={'[Content_Types].xml':'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>',
+  '_rels/.rels':'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>',
+  'word/_rels/document.xml.rels':'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>',
+  'word/document.xml':doc,'word/styles.xml':sty};
+ return PJ.zip(F)};
+/* zip sem compressão (suficiente para o Word abrir) */
+PJ.zip=files=>{const enc=new TextEncoder(),T=PJ._crc||(PJ._crc=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})());
+ const crc=b=>{let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=T[(c^b[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0};
+ const parts=[],cent=[];let off=0;
+ const u16=v=>[v&255,(v>>>8)&255],u32=v=>[v&255,(v>>>8)&255,(v>>>16)&255,(v>>>24)&255];
+ Object.keys(files).forEach(name=>{const nb=enc.encode(name),db=enc.encode(files[name]),c=crc(db);
+  const h=new Uint8Array([...u32(0x04034b50),...u16(20),...u16(0x0800),...u16(0),...u16(0),...u16(0x21),...u32(c),...u32(db.length),...u32(db.length),...u16(nb.length),...u16(0)]);
+  parts.push(h,nb,db);
+  cent.push(new Uint8Array([...u32(0x02014b50),...u16(20),...u16(20),...u16(0x0800),...u16(0),...u16(0),...u16(0x21),...u32(c),...u32(db.length),...u32(db.length),...u16(nb.length),...u16(0),...u16(0),...u16(0),...u16(0),...u32(0),...u32(off)]),nb);
+  off+=h.length+nb.length+db.length});
+ const cs=cent.reduce((a,b)=>a+b.length,0),n=Object.keys(files).length;
+ const end=new Uint8Array([...u32(0x06054b50),...u16(0),...u16(0),...u16(n),...u16(n),...u32(cs),...u32(off),...u16(0)]);
+ return new Blob([...parts,...cent,end],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'})};
 window.ACTS=Object.keys(ACT).map(id=>({id,t:ACT[id].t}));
 
 window.ASSIGN={

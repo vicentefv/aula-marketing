@@ -5506,7 +5506,7 @@ S('cs-proto','cream','O meu trabalho','O protótipo',FP,`
   onUnstep:(r,el,i)=>{if(i>1)return;G.to(q('.pr-st',r),{x:-i*392,duration:.6,ease:'power3.inOut'});G.to(qq('.pr-cap',r)[i],{autoAlpha:1,duration:.3})}});
 
 /* 15 · fase 4: o roadmap, ano a ano */
-const RM5=[['2026','Fundação digital'],['2027','Produto híbrido'],['2028','IA a funcionar'],['2029','Empresas'],['2030','Escala']];
+const RM5=[['2026','Fundação digital','CRM, dados limpos, website e teste de nível'],['2027','Produto híbrido','aulas presenciais + plataforma: portal do aluno, biblioteca e certificados'],['2028','IA a funcionar','o Agente Gestor e os agentes em piloto'],['2029','Empresas','área B2B, academias por setor e relatórios para RH'],['2030','Escala','modelo replicável, parcerias e subscrição digital']];
 S('cs-p4','ink','O meu trabalho','O roadmap',FP,`
  ${stepHead('04','Roadmap e KPIs · o roadmap')}
  <div style="${abs(128,200,'width:1664px')}">${big('Um passo por ano','font-size:72px')}</div>
@@ -5514,7 +5514,7 @@ S('cs-p4','ink','O meu trabalho','O roadmap',FP,`
   <svg data-a="draw" data-dur=".6" viewBox="0 0 1920 1080" style="position:absolute;inset:0;width:100%;height:100%" fill="none"><path d="M${i?x-330+40:128},560 L${x-40},560" stroke="var(--acc)" stroke-width="12" stroke-linecap="round"/></svg>
   <div data-a="pop" data-at=".35" style="position:absolute;left:${x-40}px;top:520px;width:80px;height:80px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 12px color-mix(in srgb,var(--acc) 20%,transparent)"></div>
   <div data-a="up" data-at=".45" class="num" style="position:absolute;left:${x-150}px;top:410px;width:300px;text-align:center;font-size:66px;color:var(--acc)">${r[0]}</div>
-  <div data-a="up" data-at=".55" class="t3" style="position:absolute;left:${x-150}px;top:640px;width:300px;text-align:center;font-size:36px;line-height:1.15">${r[1]}</div></div>`}).join('')}
+  <div data-a="up" data-at=".55" style="position:absolute;left:${x-155}px;top:632px;width:310px;text-align:center"><div class="t3" style="font-size:32px;line-height:1.15;white-space:nowrap">${r[1]}</div><div class="txt mut" style="font-size:21px;line-height:1.3;margin-top:10px">${r[2]}</div></div></div>`}).join('')}
  <div data-step data-a="up" style="${abs(128,830,'width:1664px;text-align:center')}">${big('Primeiro a base, <span class="acc">depois a IA.</span>','font-size:56px')}</div>`);
 
 /* 16 · fase 4: os KPIs num funil */
@@ -6047,7 +6047,7 @@ Object.assign(N2,{
 'cs-p2b':'Ainda o passo 2: o mercado. As apps ganham em preço e rapidez; a City School ganha em pessoas, certificação e proximidade. Daí sai o problema que o trabalho resolve: o valor existe, mas não se vê.',
 'cs-p3':'Passo 3, como deve ser: a visão para 2030 numa frase. «De aulas para percursos»: deixar de vender horas de aula e vender um percurso personalizado, acompanhado e comprovado.',
 'cs-p3b':'A solução que propusemos, por ordem: primeiro a base (a Plataforma City School: website com CRM, LMS, app do aluno e área para empresas), depois a IA (uma equipa de seis agentes coordenada por um Agente Gestor). E a regra: a IA ajuda, as pessoas decidem.',
-'cs-p4':'Passo 4, como se faz: o nosso roadmap, um passo por ano. 2026 fundação digital, 2027 produto híbrido, 2028 IA a funcionar, 2029 empresas, 2030 escala. E mede-se com números: captação, conversão, aprendizagem e retenção.',
+'cs-p4':'Fase 4, Roadmap e KPIs. O nosso roadmap, um passo por ano. 2026, fundação digital: CRM, dados limpos, website revisto e teste de nível. 2027, produto híbrido: híbrido quer dizer aulas presenciais e plataforma digital a funcionar juntas (portal do aluno, biblioteca de conteúdos validada, microaprendizagem, certificados e painéis simples). 2028, IA a funcionar: o Agente Gestor e os agentes especializados em piloto, com política de IA. 2029, empresas: área B2B, academias por setor e relatórios para RH. 2030, escala: modelo replicável, parcerias e subscrição digital. Último clique: primeiro a base, depois a IA.',
 'cs-fio':'O que dá força ao trabalho: cada solução responde a um problema do diagnóstico. Revela linha a linha. Se uma ideia não responde a nenhum problema, sai do trabalho.'
 });
 Object.assign(N2,{

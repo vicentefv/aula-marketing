@@ -207,3 +207,5 @@ textarea.ta:focus{border-color:var(--violet)}
 .wdraw{display:flex;flex-direction:column;gap:10px}
 .wdraw div{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
 .wdraw b{font-family:'Syne';font-size:1.45rem;line-height:1.2}
+.wtag{display:inline-block;margin-top:14px;padding:3px 10px;border-radius:999px;background:var(--bg3);color:var(--amber);font-size:.72rem;font-weight:700;letter-spacing:.04em}
+.wb-sp li .wtag{display:block;width:max-content;max-width:100%;margin:0 0 4px}

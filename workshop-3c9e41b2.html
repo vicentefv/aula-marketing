@@ -410,6 +410,13 @@ mark.s::after{content:attr(data-n);display:inline-block;vertical-align:top;font:
 .lv-done{opacity:.5}
 .lv-b.sug{border-style:dashed;border-color:var(--acc)}
 .lv-evb .lv-b{justify-content:center}
+.lv-hs{display:grid;grid-template-columns:560px minmax(0,1fr);gap:22px;align-items:start}
+.lv-hsl{display:flex;flex-direction:column;gap:12px}
+.lv-hsl .lv-wbc{padding:14px 20px}.lv-hsl .lv-wbc b{font-size:26px}.lv-hsl .lv-wbc p{font-size:20px}.lv-hsl .lv-wbc q{font-size:26px;margin-bottom:8px}
+.lv-hsr{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.lv-hsr li{display:grid;grid-template-columns:200px minmax(0,1fr);gap:16px;align-items:center;padding:10px 18px;border-radius:14px;background:var(--card);border:1px solid var(--cardb);font:500 23px/1.3 'DM Sans'}
+.lv-hsr li small{font:700 22px 'DM Sans';color:var(--acc)}
+.lv-hst{font:700 14px/1.25 'DM Sans';letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
 .reel{background:var(--card);border:2px solid var(--cardb);box-shadow:none;transition:border-color .3s,box-shadow .3s}
 .reel::after{display:none}
 .reel .rw{position:absolute;inset:0;overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent)}
@@ -2937,6 +2944,26 @@ window.ACT={
   crit:[['Persona','Percebe-se quem é e que problema tem.'],['Objetivo e KPI','Tem número, prazo e um KPI que o mede.'],['História','Há conflito e a persona muda no fim.'],['Gancho','Pararia o scroll.'],['Canal e peça','A peça respeita o canal e acaba com um pedido.'],['Originalidade','Foge ao cliché.']],
   rub:[['Só nome ou idade','Tem um problema','Problema concreto e onde está online'],['Vago','Tem número ou prazo','Número, prazo e KPI que mede o objetivo'],['Lista de factos','Tem conflito','Conflito, viragem e mudança no fim'],['Genérico','Desperta curiosidade','Pararia o scroll'],['Peça vaga ou fora do canal','Peça descrita e adequada','Respeita o formato e pede uma ação ligada ao objetivo'],['Cliché','Tem um pormenor próprio','Só esta marca podia contar isto']]},
  resultado:{wk:true,type:'result',t:'Resultado do workshop'},
+ /* depois do workshop: a mesma metodologia aplicada ao trabalho de cada grupo (a versão deles da City School 2030) */
+ tsala:{wk:true,type:'lobby'},
+ historia:{wk:true,type:'story',path:'hist',t:'A história do vosso trabalho',sentT:'História enviada',sentS:'Guardem-na: é o esqueleto do vosso trabalho. Podem corrigir até ao fim da aula.',steps:[
+  {t:'A empresa',s:'A empresa que o vosso grupo escolheu para o trabalho.',f:[
+   {k:'emp',l:'Nome da empresa',ph:'City School'},
+   {k:'faz',l:'O que faz, numa frase',ph:'Escola de línguas com três polos.'},
+   {k:'trunfo',l:'O que já faz bem (o trunfo)',ph:'50 anos de confiança e professores certificados.',ta:1}]},
+  {t:'O herói',s:'O herói não é a empresa: é o cliente. A empresa é quem o ajuda.',f:[
+   {k:'pnome',l:'Quem é o cliente? Nome e idade',ph:'Rita, 34 anos'},
+   {k:'precisa',l:'O que precisa da empresa?',ph:'Inglês para as reuniões no trabalho.',ta:1}]},
+  {t:'A história do trabalho',s:'Uma frase em cada linha. Cada linha é uma parte do vosso trabalho.',story:1,ctx:['emp','pnome'],f:[
+   {k:'h1',l:'Era uma vez…',tag:'Parte 01 · A empresa e o cliente',ph:'o cliente e a empresa onde vai'},
+   {k:'h2',l:'Todos os dias…',tag:'Parte 02 · Como é hoje',ph:'como o cliente usa a empresa hoje'},
+   {k:'h3',l:'Até que um dia…',tag:'Parte 02 · O que mudou no mercado',ph:'a concorrência ou a mudança que apareceu'},
+   {k:'h4',l:'Por causa disso…',tag:'Parte 02 · O problema',ph:'o que falta à empresa hoje'},
+   {k:'h5',l:'Até que finalmente…',tag:'Parte 03 · A vossa solução digital',ph:'o que a empresa passa a fazer'},
+   {k:'h6',l:'E desde então…',tag:'Parte 04 · O resultado',ph:'como fica a vida do cliente'}]},
+  {t:'A frase e o número',s:'O que fica na cabeça de quem vos ouve e como vão provar que resultou.',f:[
+   {k:'frase',l:'A frase que resume o trabalho',ph:'De aulas para percursos.'},
+   {k:'kpi',l:'Que número vai provar que resultou?',ph:'Alunos que renovam o curso, medido todos os trimestres.',ta:1}]}]},
 
  votacao:{wk:true,type:'rate',t:'Votação dos pitches',pitch:120,
   crit:[['História','Prendeu-nos do início ao fim.'],['Gancho e peça','Parávamos o scroll para ver.'],['Apresentação','Clara e convincente.']]}
@@ -4769,7 +4796,7 @@ const LSG=k=>{try{return localStorage.getItem(k)}catch(e){return null}},LSS=(k,v
 const ALPHA='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const H=s=>esc(s);
-let ENT={},EV={},VR={};let db=null,mode='idle',off=0,C=null,P=null,players={},act={id:'lobby',key:'lobby',phase:'in'},ans={},vt={},curKey=null,unA=null,unV=null,cto=null,listening=false;
+let ENT={},EV={},VR={},HIST={};let db=null,mode='idle',off=0,C=null,P=null,players={},act={id:'lobby',key:'lobby',phase:'in'},ans={},vt={},curKey=null,unA=null,unV=null,cto=null,listening=false;
 let M=null;const OFF={};
 const now=()=>Date.now()+off;
 const online=()=>mode==='online';
@@ -4803,11 +4830,11 @@ async function ensureRoom(){
 async function newRoom(wk){let c,t=0,ex;do{c=Array.from({length:4},()=>ALPHA[Math.floor(Math.random()*ALPHA.length)]).join('');ex=(await db.ref('rooms/'+c+'/created').get()).val();t++}while(ex&&t<8);
  await db.ref('rooms/'+c).set({created:firebase.database.ServerValue.TIMESTAMP,act:{id:'lobby',key:'lobby',phase:'in'}});if(!wk)LSS('deck-room',c);return c}
 function use(c){
- if(P){['players','act','entrega','eval','vres'].forEach(x=>db.ref(P+'/'+x).off())}ENT={};EV={};VR={};
+ if(P){['players','act','entrega','eval','vres','hist'].forEach(x=>db.ref(P+'/'+x).off())}ENT={};EV={};VR={};HIST={};
  C=c;P='rooms/'+c;curKey=null;
  db.ref(P+'/players').on('value',s=>{players=cleanP(s.val()||{});refresh()});
  db.ref(P+'/act').on('value',s=>{act=s.val()||{id:'lobby',key:'lobby',phase:'in'};subs();refresh()});
- db.ref(P+'/entrega').on('value',s=>{ENT=s.val()||{};refresh()});db.ref(P+'/eval').on('value',s=>{EV=s.val()||{};refresh()});db.ref(P+'/vres').on('value',s=>{VR=s.val()||{};refresh()});
+ db.ref(P+'/entrega').on('value',s=>{ENT=s.val()||{};refresh()});db.ref(P+'/eval').on('value',s=>{EV=s.val()||{};refresh()});db.ref(P+'/vres').on('value',s=>{VR=s.val()||{};refresh()});db.ref(P+'/hist').on('value',s=>{HIST=s.val()||{};refresh()});
 }
 function subs(){if(act.key===curKey)return;curKey=act.key;ans={};vt={};if(unA)unA();if(unV)unV();
  const ra=db.ref(P+'/ans/'+curKey),rv=db.ref(P+'/vt/'+curKey);
@@ -4853,9 +4880,9 @@ const V={};
 V.lobby={
  body(){
   if(online())return `<div class="lv-lobby"><div class="lv-qrbig">${qrSVG(joinURL(),8)}</div><div style="display:flex;flex-direction:column;gap:22px;min-width:0">
-   ${isWk(M.id)?'<div class="k" style="color:var(--acc)">Só os responsáveis, com o nome da equipa</div>':''}<div class="k">Lê o QR ou abre</div><div style="font:700 40px 'DM Sans'">${SHORT}</div>
+   ${isWk(M.id)?`<div class="k" style="color:var(--acc)">Só os responsáveis, com o nome ${M.id==='tsala'?'do grupo':'da equipa'}</div>`:''}<div class="k">Lê o QR ou abre</div><div style="font:700 40px 'DM Sans'">${SHORT}</div>
    <div class="k" style="margin-top:14px">e escreve o código</div><div class="lv-code">${C}</div>
-   <div class="k" style="margin-top:10px;color:var(--mut)">${plist().length} ${isWk(M.id)?(plist().length===1?'equipa':'equipas'):'na sala'}</div><div class="lv-pl">${plist().slice(-40).map(p=>`<span class="lv-chip">${dot(p.color)}${H(p.name)}<button class="lv-rm" data-rm="${p.id}" title="Remover este nome">×</button></span>`).join('')}</div></div></div>`;
+   <div class="k" style="margin-top:10px;color:var(--mut)">${plist().length} ${isWk(M.id)?(M.id==='tsala'?(plist().length===1?'grupo':'grupos'):(plist().length===1?'equipa':'equipas')):'na sala'}</div><div class="lv-pl">${plist().slice(-40).map(p=>`<span class="lv-chip">${dot(p.color)}${H(p.name)}<button class="lv-rm" data-rm="${p.id}" title="Remover este nome">×</button></span>`).join('')}</div></div></div>`;
   if(mode==='connecting'||mode==='idle')return `<div class="lv-msg"><div class="lv-spin"></div><div class="t3">A ligar à sala dos telemóveis…</div></div>`;
   return offMsg()},
  wire(b){if(!online())return;b.querySelectorAll('[data-rm]').forEach(el=>el.onclick=e=>{e.stopPropagation();db.ref(P+'/players/'+el.dataset.rm).set(null)})},
@@ -4922,6 +4949,25 @@ V.result={
   return `${rv&&R[0]?winH(Object.assign({},R[0].p,{name:tnm(R[0].p)}),f1(R[0].tot)+' de 5'):''}<div class="lv-evt lv-res4"><div class="lv-evr lv-evh"><span>Equipa</span><span>Avaliação</span><span>Votação</span><span>Total</span></div>${(rv?R:R.slice().sort((a,b)=>tnm(a.p).localeCompare(tnm(b.p)))).map(row).join('')}</div><p class="mut" style="margin-top:14px;font-size:22px">Total = média entre a avaliação do trabalho e a votação da turma (as duas de 1 a 5). Sem trabalho enviado, a avaliação é 1. Cada equipa vê as suas notas no telemóvel.</p>${!rv&&R.some(r=>r.e==null)?`<p style="margin-top:10px;font:700 24px 'DM Sans';color:#E8735A">Ainda falta avaliar: ${R.filter(r=>r.e==null).map(r=>H(tnm(r.p))).join(', ')}.</p>`:''}`},
  ctl(){if(!online())return mode==='offline'?offCtl():[];
   return act.phase==='rev'?[{t:'Esconder',f:()=>{db.ref(P+'/fin').set(null);patch({phase:'in'})}}]:[{t:'Revelar vencedor',p:1,f:()=>{const R=resRows(),fin={};R.forEach((r,i)=>{fin[r.p.id]={e:r.e,v:r.v,t:r.tot,r:i+1,n:R.length,ev:EV[r.p.id]||null}});db.ref(P+'/fin').set(fin).then(()=>patch({phase:'rev',t0:TS()}))}}]}
+};
+/* trabalho do grupo: estado de cada grupo e, depois, a história de cada um no ecrã para partilhar */
+const hsSteps=()=>((ACT.historia||{}).steps||[]);
+const hsFields=()=>hsSteps().flatMap(s=>s.f);
+const hsF=id=>(HIST[id]&&HIST[id].f)||null;
+const hsD=id=>(HIST[id]&&(HIST[id].d||HIST[id].f))||{};
+const hsN=f=>hsFields().filter(x=>String((f||{})[x.k]||'').trim()).length;
+const histH=f=>{const SP=hsSteps().find(s=>s.story).f;
+ return `<div class="lv-hs"><div class="lv-hsl"><div class="lv-wbc"><small>A empresa</small><b>${tx_(f.emp)}</b><p>${tx_(f.faz)}</p>${String(f.trunfo||'').trim()?`<small>O trunfo</small><p>${H(f.trunfo)}</p>`:''}</div><div class="lv-wbc"><small>O herói: o cliente</small><b>${tx_(f.pnome)}</b><p>${tx_(f.precisa)}</p></div><div class="lv-wbc"><small>A frase do trabalho</small><q>${unq(f.frase)?H(unq(f.frase)):'—'}</q><small>O número que prova</small><p>${tx_(f.kpi)}</p></div></div>
+ <ol class="lv-hsr">${SP.map(x=>`<li><span class="lv-hst">${H(x.tag)}</span><div><small>${H(x.l)}</small> ${WK.line(x.l,f[x.k])?H(WK.line(x.l,f[x.k])):'<span class="mut">—</span>'}</div></li>`).join('')}</ol></div>`};
+V.story={
+ body(){if(!online())return offMsg();const t=teams(),N=hsFields().length,sel=act.sel&&players[act.sel]?Object.assign({id:act.sel},players[act.sel]):null;
+  if(sel){const f=hsF(sel.id);return `<div style="display:flex;align-items:center;gap:22px;margin-bottom:16px"><div class="lv-rt" style="font-size:48px;line-height:1.05">${tmName(sel)}</div><div class="lv-pl" style="margin-left:auto">${['«Gostei de…»','«Mudava…»','«E se…?»'].map(x=>`<span class="lv-chip">${x}</span>`).join('')}</div></div>${f?histH(f):'<p class="lead mut">Este grupo ainda não enviou a história.</p>'}`}
+  const n=t.filter(p=>hsF(p.id)).length;
+  return `${cnt('Enviadas',n+' / '+t.length)}<p class="lead" style="margin-bottom:22px">Cada grupo conta a história do seu trabalho no telemóvel do responsável. Depois, toca num grupo para a mostrar no ecrã.</p><div class="lv-tiles">${t.map(p=>{const s=!!hsF(p.id),k=hsN(hsD(p.id));return `<div class="card lv-tile${s?' win lv-click':''}"${s?` data-t="${p.id}"`:''}><div class="lv-nm">${dot(p.color)}${H(tnm(p))}<span style="margin-left:auto;font-size:22px" class="${s?'':'mut'}">${s?'Enviada ✓':k?'A preencher':'Por começar'}</span></div>${bar(Math.round(k/N*100),s)}<div class="mut" style="font-size:20px">${k} de ${N} campos</div></div>`}).join('')||'<p class="lead mut">Ainda nenhum grupo entrou na sala.</p>'}</div>`},
+ wire(b){if(!online())return;b.querySelectorAll('[data-t]').forEach(el=>el.onclick=()=>patch({sel:el.dataset.t}))},
+ ctl(){if(!online())return mode==='offline'?offCtl():[];const S=teams().filter(p=>hsF(p.id));
+  if(act.sel){const i=S.findIndex(p=>p.id===act.sel);return [...(S[i+1]?[{t:'Grupo seguinte',p:1,f:()=>patch({sel:S[i+1].id})}]:[]),{t:'Voltar aos grupos',p:S[i+1]?0:1,f:()=>patch({sel:null})}]}
+  return S.length?[{t:'Mostrar o primeiro grupo',p:1,f:()=>patch({sel:S[0].id})}]:[]}
 };
 function offMsg(){return `<div class="lv-msg"><div class="t3">${IN_CLAUDE?'Dentro do Claude, a apresentação não pode ligar-se aos telemóveis.':'Esta página não conseguiu ligar-se à sala dos telemóveis.'}</div>
  <p class="lead" style="max-width:1300px">${IN_CLAUDE?'Para usar os telemóveis, abre a apresentação no endereço abaixo, no Chrome. Aqui, as atividades funcionam em modo apresentador: a turma responde em voz alta e tu registas.':'Confirma a ligação à internet e tenta outra vez. Enquanto isso, as atividades funcionam em modo apresentador.'}</p>
@@ -5124,6 +5170,49 @@ liveS('live-entrega','entrega','Workshop',FW,'Workshop · Entrega','O trabalho d
 liveS('live-votacao','votacao','Workshop',FW,'Palco · Votação','Palco e votação','Uma equipa apresenta, as outras votam no telemóvel. Depois, a seguinte.');
 liveS('live-avaliacao','avaliacao','Workshop',FW,'Workshop · Avaliação','Avaliação do trabalho','A mesma grelha de seis critérios para todos os trabalhos.');
 liveS('live-resultado','resultado','Workshop',FW,'Workshop · Resultado','E o vencedor é…','Avaliação do trabalho + votação da turma.');
+/* ================= DO EXERCÍCIO AO TRABALHO ================= */
+const FT='Trabalho · A história do vosso projeto';
+S('tr-ponte','violet','Trabalho','Agora, o vosso trabalho',FT,`<div style="${abs(128,230,'width:1500px')}">${eb('Do exercício ao trabalho')}<h2 class="hero" data-a="words" style="font-size:136px;margin-top:34px;line-height:1.02">Agora, o <span class="acc">vosso</span> trabalho</h2><p class="sub" data-a="up" style="margin-top:40px;max-width:1150px;font-size:40px;color:var(--fg);opacity:.85">O mesmo método do exercício, numa empresa a sério.</p></div><div style="${abs(128,860)}display:flex;gap:14px" data-a="kids">${['Escolher a empresa','Encontrar o herói','Contar a história'].map(x=>`<span class="pill">${x}</span>`).join('')}</div>`);
+
+const CSX=[['Era uma vez…','a Rita, 34 anos, que precisa de inglês para o trabalho.','01','A empresa e o cliente'],['Todos os dias…','vai às aulas, mas entre aulas não pratica nem vê progresso.','02','Como é hoje'],['Até que um dia…','aparece uma app barata que promete o mesmo.','02','O mercado'],['Por causa disso…','o valor da escola deixa de se ver.','02','O problema'],['Até que finalmente…','a escola liga aulas, app e tutor de IA, com o professor no centro.','03','A solução'],['E desde então…','a Rita vê o progresso todas as semanas.','04','O resultado']];
+S('tr-historia','cream','Trabalho','A City School é uma história',FT,`
+ ${eb('Do exercício ao trabalho')}${ti('A City School é uma história')}
+ <div style="${abs(128,286,'width:1664px;display:flex;flex-direction:column;gap:12px')}">
+ ${CSX.map(r=>`<div class="card" data-step data-a="left" style="display:grid;grid-template-columns:350px minmax(0,1fr) 330px;align-items:center;gap:26px;padding:15px 30px"><div class="t3" style="font-size:30px;color:var(--acc);white-space:nowrap">${r[0]}</div><div class="txt" style="font-size:29px;line-height:1.25">${r[1]}</div><div style="display:grid;grid-template-columns:70px minmax(0,1fr);align-items:center;gap:14px"><span class="num" style="font-size:40px;color:var(--acc)">${r[2]}</span><span class="txt mut" style="font-size:22px;line-height:1.2">${r[3]}</span></div></div>`).join('')}
+ </div>
+ <div data-step data-a="up" style="${abs(128,880,'width:1664px;display:flex;align-items:baseline;gap:26px')}"><div class="k">A frase</div><div class="title" style="font-size:54px;margin:0">«De aulas para percursos.»</div></div>`);
+
+S('tr-heroi','ink','Trabalho','O herói é o cliente',FT,`
+ ${eb('Do exercício ao trabalho')}${ti('O herói é o cliente')}
+ <div data-a="kids" style="${abs(128,330,'width:1664px;display:grid;grid-template-columns:minmax(0,1fr) 150px minmax(0,1fr);align-items:center;gap:24px')}">
+  <div class="card" style="height:360px;padding:44px 48px;border-top:8px solid var(--g1);display:flex;flex-direction:column"><div class="k">O herói</div><div class="t3" style="font-size:64px;margin-top:14px">O cliente</div><div class="txt mut" style="font-size:30px;margin-top:auto">Na City School: a Rita, que quer falar inglês no trabalho.</div></div>
+  <div style="text-align:center"><div class="num" style="font-size:80px;color:var(--acc)">←</div><div class="k" style="margin-top:6px">ajuda</div></div>
+  <div class="card" style="height:360px;padding:44px 48px;border-top:8px solid var(--g3);display:flex;flex-direction:column"><div class="k">O mentor</div><div class="t3" style="font-size:64px;margin-top:14px">A empresa</div><div class="txt mut" style="font-size:30px;margin-top:auto">Na City School: a escola, com os professores e a plataforma.</div></div>
+ </div>
+ <div data-a="up" class="lead mut" style="${abs(128,770,'width:1664px;text-align:center;font-size:32px')}">Como no exercício: a marca ajuda, mas quem muda é a persona.</div>`);
+
+liveS('live-tsala','tsala','Trabalho',FT,'Trabalho · Grupos','Grupos, entrem','O responsável de cada grupo do trabalho entra com o nome do grupo.');
+
+const ENH=[['A empresa','Qual é e o que já faz bem.','var(--g2)'],['O herói','O cliente e o que precisa.','var(--g1)'],['A história','Seis frases, uma por parte do trabalho.','var(--g4)'],['A frase e o número','O que fica na cabeça e o que prova.','var(--g6)']];
+S('tr-guia','ink','Trabalho','O que vão preencher',FT,`
+ ${eb('Do exercício ao trabalho')}${ti('O que vão preencher')}
+ <div class="timer" data-min="15" data-a="pop" style="right:128px;top:84px;--sz:210px"></div>
+ <div data-a="kids" style="${abs(128,320,'width:1664px;display:grid;grid-template-columns:repeat(4,1fr);gap:24px')}">
+ ${ENH.map((e,i)=>`<div class="card" style="height:360px;padding:36px 34px;border-top:8px solid ${e[2]};display:flex;flex-direction:column"><div class="num" style="font-size:92px;color:${e[2]}">${i+1}</div><div class="t3" style="font-size:42px;margin-top:auto">${e[0]}</div><div class="txt mut" style="margin-top:12px;font-size:27px">${e[1]}</div></div>`).join('')}
+ </div>
+ <div data-a="up" style="${abs(128,730,'width:1664px')}"><div class="title" style="font-size:52px;margin:0">No telemóvel do responsável, <span class="acc">em grupo.</span></div><div class="lead mut" style="font-size:30px;margin-top:14px">No fim, a história fica organizada no telemóvel para guardarem.</div></div>`,
+ {init:()=>{try{LV.cue('historia')}catch(e){}}});
+
+liveS('live-historia','historia','Trabalho',FT,'Trabalho · Partilha','A história de cada grupo','Cada grupo lê a sua história. A turma responde com uma frase.');
+
+const PT4=[['01','Quem é a empresa','Era uma vez…'],['02','Como é hoje, o mercado e o problema','Todos os dias… Até que um dia… Por causa disso…'],['03','A solução digital','Até que finalmente…'],['04','Como se faz e como se mede','E desde então… e o número']];
+S('tr-fim','cream','Trabalho','A história é o esqueleto',FT,`
+ ${eb('Do exercício ao trabalho')}${ti('A história é o esqueleto')}
+ <div data-a="kids" style="${abs(128,320,'width:1664px;display:grid;grid-template-columns:repeat(4,1fr);gap:24px')}">
+ ${PT4.map(p=>`<div class="card" style="height:400px;padding:38px 34px;display:flex;flex-direction:column"><div class="num" style="font-size:88px;color:var(--acc)">${p[0]}</div><div class="t3" style="font-size:38px;margin-top:18px;line-height:1.15">${p[1]}</div><div class="txt mut" style="margin-top:auto;font-size:25px;line-height:1.3">${p[2]}</div></div>`).join('')}
+ </div>
+ <div data-a="up" class="lead" style="${abs(128,790,'width:1664px;text-align:center;font-size:34px')}">Cada frase da vossa história é uma parte do trabalho. Agora é investigar cada uma.</div>`);
+
 liveS('live-ranking','ranking','Fecho',PN+' · Pódio final','Ao vivo · Pontuação','Pódio final','Os pontos de todas as atividades e do quiz. Depois, o workshop.');
 liveS('live-quiz','quiz','Fecho',FF,'Ao vivo · Revisão','Quiz final','12 perguntas sobre toda a aula. Quanto mais rápido, mais pontos.');
 
@@ -5418,8 +5507,19 @@ const N2={
 /* ---- Ordem final ---- */
 Object.assign(N2,N3,N4);
 const ORDER=[
- ['Workshop',['d5','wk-regras','live-equipas','wk-dados','wk-entregaveis','live-entrega','wk-criterios','wk-palco','live-votacao','live-avaliacao','live-resultado']]
+ ['Workshop',['d5','wk-regras','live-equipas','wk-dados','wk-entregaveis','live-entrega','wk-criterios','wk-palco','live-votacao','live-avaliacao','live-resultado']],
+ ['Trabalho',['tr-ponte','tr-historia','tr-heroi','live-tsala','tr-guia','live-historia','tr-fim']]
 ];
+
+Object.assign(N2,{
+'tr-ponte':'Depois de apresentares a City School 2030. Ponte para o trabalho deles: vão fazer a versão deles, cada grupo com uma empresa à escolha. A ideia desta atividade é usarem o método do exercício (herói, conflito, Story Spine, frase e número) para arrumar o pensamento antes de começarem a investigar.',
+'tr-historia':'Vai revelando linha a linha. O trabalho da City School cabe numa Story Spine: cada frase corresponde a uma parte do trabalho (01 quem é a empresa, 02 como é hoje, o mercado e o problema, 03 a solução, 04 o resultado). A Rita é um exemplo de cliente para tornar a história concreta. No fim, a frase que resume tudo: «De aulas para percursos.»',
+'tr-heroi':'O mesmo princípio do exercício: o herói não é a empresa, é o cliente. A empresa é o mentor que o ajuda. Isto obriga-os a olhar para o trabalho a partir do cliente: o problema que ele sente é o gap, e a vida dele depois é o resultado.',
+'live-tsala':'Os responsáveis entram com o nome do grupo do trabalho. Se os grupos forem os mesmos do workshop, já estão na sala e podes avançar. Se forem diferentes, carrega em «Nova sala do workshop» e voltam a entrar pelo QR.',
+'tr-guia':'Ao chegar a este slide, o formulário abre no telemóvel dos responsáveis: a empresa, o herói (o cliente), a história em seis frases (cada uma marcada com a parte do trabalho a que corresponde) e, por fim, a frase e o número. Liga o cronómetro e passa pelos grupos. Ajuda com perguntas: quem é o cliente? o que mudou no mercado? o que falta hoje?',
+'live-historia':'Vês quem já enviou. Toca num grupo para mostrar a história no ecrã: o grupo lê em voz alta e a turma responde com uma frase («Gostei de…», «Mudava…», «E se…?»). «Grupo seguinte» passa ao próximo. Não há pontos nem votação: é para pensarem no trabalho.',
+'tr-fim':'Fecho da atividade. A história que escreveram é o esqueleto do trabalho: cada frase aponta para uma parte. Lembra-os de copiar o texto no telemóvel (botão «Copiar o texto») para o terem quando começarem a investigar.'
+});
 
 const BYID={};SLIDES.forEach(s=>BYID[s.id]=s);
 const FINAL=[];ORDER.forEach(([g,ids])=>ids.forEach(id=>{const s=BYID[id];if(!s)throw new Error('slide em falta: '+id);s.g=g;if(N2[id])s.n=N2[id];FINAL.push(s)}));

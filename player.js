@@ -40,7 +40,7 @@ function joinForm(wk){
 function start(){
  STORE.on(P+'/players',v=>{players=v||{};if(pid&&me&&!players[pid]){pid=null;me=null;try{localStorage.removeItem(PK)}catch(e){}joinForm(!!window.__WK);const er=$('#er');if(er)er.textContent='O teu nome foi removido. Escolhe outro.';return}me=players[pid]||me;top();update()});
  STORE.on(P+'/act',v=>{act=v||{id:'lobby',key:'lobby',phase:'in'};subAns();render()});
- if(window.__WK&&window.__diceSub!==pid){window.__diceSub=pid;STORE.on(P+'/dados/'+pid,v=>{const ch=JSON.stringify(v||null)!==JSON.stringify(window.DICE||null);window.DICE=v||null;if(!ch)return;if(T()==='lobby')render();else if(T()==='deliver'&&local.ent&&v&&v.marca){['marca','heroi','conflito','canal'].forEach(k=>{local.ent[k]=v[k]});const was=local.dice;local.dice=true;if(!was&&local.view==='form')local.st=0;const a=document.activeElement;if(!(a&&(a.tagName==='INPUT'||a.tagName==='TEXTAREA')))render()}})}
+ if(window.__WK&&window.__diceSub!==pid){window.__diceSub=pid;STORE.on(P+'/dados/'+pid,v=>{const ch=JSON.stringify(v||null)!==JSON.stringify(window.DICE||null);window.DICE=v||null;if(!ch)return;if(T()==='lobby')render();else if(T()==='deliver'&&!D().path&&local.ent&&v&&v.marca){['marca','heroi','conflito','canal'].forEach(k=>{local.ent[k]=v[k]});const was=local.dice;local.dice=true;if(!was&&local.view==='form')local.st=0;const a=document.activeElement;if(!(a&&(a.tagName==='INPUT'||a.tagName==='TEXTAREA')))render()}})}
  STORE.on(P+'/pool',v=>{const n=Array.isArray(v)?v:null;const ch=JSON.stringify(n)!==JSON.stringify(window.POOL);window.POOL=n;if(ch&&T()==='form'&&act.phase==='in')render()});
 }
 function subAns(){
@@ -61,8 +61,8 @@ const chipH=ch=>ch.map(x=>'<span class="chip '+(x[1]?'ok':'no')+'">'+(x[1]?'✓ 
 const head=()=>'<p class="sub" style="text-transform:uppercase;letter-spacing:.12em;font-weight:700;font-size:.75rem;color:var(--coral)">'+esc(D().t||'')+'</p>';
 
 /* ---------- workshop: rascunho, trabalho organizado ---------- */
-const wkClean=e=>{const o={};WK.fields().forEach(f=>{const v=String((e||{})[f.k]||'').trim();if(v)o[f.k]=v.slice(0,500)});return o};
-const wkSave=now=>{clearTimeout(local.svT);const L=local,go=()=>{try{STORE.set(P+'/entrega/'+pid+'/d',wkClean(L.ent))}catch(e){}};if(now)go();else local.svT=setTimeout(go,700)};
+const wkClean=(e,fl)=>{const o={};(fl||WK.fields()).forEach(f=>{const v=String((e||{})[f.k]||'').trim();if(v)o[f.k]=v.slice(0,500)});return o};
+const wkSave=now=>{clearTimeout(local.svT);const L=local,dp=L.dp||'entrega',fl=L.fl,go=()=>{try{STORE.set(P+'/'+dp+'/'+pid+'/d',wkClean(L.ent,fl))}catch(e){}};if(now)go();else local.svT=setTimeout(go,700)};
 const rerender=()=>{const f=VIEWS[T()];if(f)f.render()};
 const loadMy=cb=>{if(local.myL)return;local.myL=1;STORE.get(P+'/entrega/'+pid).then(v=>{local.my=(v&&v.f)||null;if(cb)cb()}).catch(()=>{local.my=null})};
 const myWorkBtn=()=>'<button class="btn ghost" id="mw" style="width:100%">'+(local.showW?'Esconder o nosso trabalho':'Ver o nosso trabalho')+'</button>'+(local.showW?(local.my?boardP(local.my):'<p class="sub">'+(local.my===null?'A vossa equipa não enviou o trabalho.':'A abrir…')+'</p>'):'');
@@ -76,33 +76,45 @@ function boardP(f){f=f||{};const has=k=>!!String(f[k]||'').trim(),e=k=>has(k)?es
 
 /* no brief escrito à mão, o herói e o conflito propostos são os que combinam com a marca escolhida */
 const wkOpts=f=>{const B=window.WK_BRIEF&&window.WK_BRIEF[local.ent&&local.ent.marca];return B&&(f.k==='heroi'||f.k==='conflito')?B[f.k==='heroi'?'h':'c']:f.opts};
-const DLAB={marca:'Marca',heroi:'Herói',conflito:'Conflito',canal:'Canal'};
+const DLAB={marca:'Marca',heroi:'Herói',conflito:'Conflito',canal:'Canal',emp:'Empresa',pnome:'Herói'};
 const diceH=d=>'<div class="wdraw">'+['marca','heroi','conflito','canal'].map(k=>'<div><small>'+DLAB[k]+'</small><b>'+esc((d||{})[k]||'—')+'</b></div>').join('')+'</div>';
+/* trabalho do grupo: a história da empresa organizada pelas partes do trabalho */
+function boardHist(f){f=f||{};const has=k=>!!String(f[k]||'').trim(),e=k=>has(k)?esc(String(f[k]).trim()):'<span class="sub">—</span>',uq=t=>String(t||'').trim().replace(/^[«"“'‘]+|[»"”'’]+$/g,'');
+ const SP=ACT.historia.steps.find(s=>s.story).f;
+ return '<div class="wb"><div class="wb-c"><small>A empresa</small><strong>'+e('emp')+'</strong><p>'+e('faz')+'</p>'+(has('trunfo')?'<small>O trunfo</small><p>'+e('trunfo')+'</p>':'')+'</div>'+
+  '<div class="wb-c"><small>O herói: o cliente</small><strong>'+e('pnome')+'</strong><p>'+e('precisa')+'</p></div>'+
+  '<div class="wb-h"><b>→</b>A história do trabalho</div><ol class="wb-sp">'+SP.map(x=>{const t=WK.line(x.l,f[x.k]);return '<li><span class="wtag">'+esc(x.tag)+'</span><small>'+esc(x.l)+'</small> '+(t?esc(t):'<span class="sub">—</span>')+'</li>'}).join('')+'</ol>'+
+  '<div class="wb-c"><small>A frase do trabalho</small><q>'+(uq(f.frase)?esc(uq(f.frase)):'—')+'</q></div><div class="wb-c"><small>O número que prova</small><p>'+e('kpi')+'</p></div></div>'}
+const histText=(f,nm)=>{f=f||{};const SP=ACT.historia.steps.find(s=>s.story).f,g=k=>String(f[k]||'').trim()||'—';
+ return ['A história do nosso trabalho'+(nm?' ('+nm+')':''),'','Empresa: '+g('emp')+' — '+g('faz'),'Trunfo: '+g('trunfo'),'Herói (o cliente): '+g('pnome')+' — '+g('precisa'),'',...SP.map(x=>x.l+' '+(WK.line(x.l,f[x.k])||'—')+'   ['+x.tag+']'),'','Frase: '+g('frase'),'Número que prova: '+g('kpi')].join('\n')};
+function fallbackCopy(t){const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove()}
+
 /* ---------- vistas por tipo ---------- */
 const VIEWS={
-deliver:{render(){const d=D(),TM=Object.values(players).some(x=>x.team);
+deliver:{render(){const d=D(),TM=Object.values(players).some(x=>x.team),dp=d.path||'entrega',isW=dp==='entrega',FL=d.steps.flatMap(s=>s.f),BRD=isW?boardP:boardHist;local.dp=dp;local.fl=FL;
   if(TM&&!(me&&me.team)){setMain(head()+'<div class="center rise"><div class="bigdot" style="background:'+(me?me.color:'var(--violet)')+'"></div><h2>O responsável envia</h2><p class="sub">Ajuda a tua equipa a preencher no telemóvel do responsável.</p></div>');return}
   if(!local.dl){local.dl=1;setMain(head()+'<div class="center"><p class="sub">A abrir o vosso trabalho…</p></div>');
-   Promise.all([STORE.get(P+'/entrega/'+pid),window.DICE?Promise.resolve(window.DICE):STORE.get(P+'/dados/'+pid).catch(()=>null)]).then(([v,dd])=>{local.dice=!!(dd&&dd.marca);local.ent=Object.assign({},dd||{},(v&&(v.d||v.f))||{});local.sent=!!(v&&v.f);local.view=local.sent?'board':'form';local.st=local.st||0;if(T()==='deliver')VIEWS.deliver.render()}).catch(()=>{local.ent={};local.view='form';local.st=0;VIEWS.deliver.render()});return}
+   Promise.all([STORE.get(P+'/'+dp+'/'+pid),!isW?Promise.resolve(null):window.DICE?Promise.resolve(window.DICE):STORE.get(P+'/dados/'+pid).catch(()=>null)]).then(([v,dd])=>{local.dice=!!(dd&&dd.marca);local.ent=Object.assign({},dd||{},(v&&(v.d||v.f))||{});local.sent=!!(v&&v.f);local.view=local.sent?'board':'form';local.st=local.st||0;if(T()==='deliver'||T()==='story')VIEWS.deliver.render()}).catch(()=>{local.ent={};local.view='form';local.st=0;VIEWS.deliver.render()});return}
   if(!local.ent)return;
   const S_=(local.dice?[{intro:1,t:'O vosso sorteio',f:[]}]:[]).concat(d.steps.filter(s=>!(s.brief&&local.dice))),i=local.st||0,nm=me&&(me.team||me.name)||'';
   if(local.view==='board'){
-   setMain(head()+'<div class="verdict ok pop"><b>Trabalho enviado</b><div class="sub" style="margin-top:6px">É isto que vão apresentar. Podem corrigir até ao palco.</div></div><h2 style="font-size:clamp(22px,6vw,30px)">'+esc(nm)+'</h2>'+boardP(local.ent)+'<button class="btn ghost" id="ed" style="width:100%">Corrigir o trabalho</button>');
+   setMain(head()+'<div class="verdict ok pop"><b>'+esc(d.sentT||'Trabalho enviado')+'</b><div class="sub" style="margin-top:6px">'+esc(d.sentS||'É isto que vão apresentar. Podem corrigir até ao palco.')+'</div></div><h2 style="font-size:clamp(22px,6vw,30px)">'+esc(nm)+'</h2>'+BRD(local.ent)+(isW?'':'<button class="btn" id="cp" style="width:100%">Copiar o texto</button><p class="sub" id="cpm" style="text-align:center"></p>')+'<button class="btn ghost" id="ed" style="width:100%">Corrigir</button>');
+   if($('#cp'))$('#cp').onclick=()=>{const t=histText(local.ent,nm);const ok=()=>{$('#cpm').textContent='Copiado. Colem nas notas ou enviem ao grupo.';vib(20)};try{navigator.clipboard.writeText(t).then(ok,()=>{fallbackCopy(t);ok()})}catch(e){fallbackCopy(t);ok()}};
    $('#ed').onclick=()=>{local.view='form';local.st=0;VIEWS.deliver.render();scrollTo(0,0)};return}
   const dots='<div class="wsteps">'+S_.map((s,j)=>'<i class="'+(j<=i?'on':'')+'"></i>').join('')+'<i class="'+(i>=S_.length?'on':'')+'"></i></div>';
-  if(i>=S_.length){const N=WK.fields().length,k=WK.filled(local.ent);
-   setMain(head()+dots+'<h2 style="font-size:clamp(22px,6vw,30px)">Rever e enviar</h2><p class="sub">'+(k<N?'Faltam '+(N-k)+' de '+N+' campos. Podem voltar atrás para completar.':'Está tudo preenchido.')+'</p>'+boardP(local.ent)+'<div class="wnav"><button class="btn ghost" id="bk">Voltar</button><button class="btn" id="sd">Enviar trabalho</button></div><p class="sub" id="ms"></p>');
+  if(i>=S_.length){const N=FL.length,k=FL.filter(x=>String(local.ent[x.k]||'').trim()).length;
+   setMain(head()+dots+'<h2 style="font-size:clamp(22px,6vw,30px)">Rever e enviar</h2><p class="sub">'+(k<N?'Faltam '+(N-k)+' de '+N+' campos. Podem voltar atrás para completar.':'Está tudo preenchido.')+'</p>'+BRD(local.ent)+'<div class="wnav"><button class="btn ghost" id="bk">Voltar</button><button class="btn" id="sd">Enviar</button></div><p class="sub" id="ms"></p>');
    $('#bk').onclick=()=>{local.st=S_.length-1;local.ok=0;VIEWS.deliver.render();scrollTo(0,0)};
-   $('#sd').onclick=()=>{const o=wkClean(local.ent);if(!Object.keys(o).length){$('#ms').textContent='Preencham pelo menos um campo.';vib(40);return}
+   $('#sd').onclick=()=>{const o=wkClean(local.ent,FL);if(!Object.keys(o).length){$('#ms').textContent='Preencham pelo menos um campo.';vib(40);return}
     if(Object.values(o).some(isBad)){$('#ms').textContent='Há palavras não permitidas. Corrijam antes de enviar.';vib(40);return}
     if(k<N&&!local.ok){local.ok=1;$('#ms').textContent='Ainda faltam campos. Toquem outra vez em Enviar para enviar assim.';vib(30);return}
-    STORE.set(P+'/entrega/'+pid,{f:o,d:o,at:STORE.TS});local.sent=1;local.view='board';vib(25);VIEWS.deliver.render();scrollTo(0,0)};return}
+    STORE.set(P+'/'+dp+'/'+pid,{f:o,d:o,at:STORE.TS});local.sent=1;local.view='board';vib(25);VIEWS.deliver.render();scrollTo(0,0)};return}
   const s=S_[i],off=local.dice?1:0;
   if(s.intro){setMain(head()+dots+'<h2 style="font-size:clamp(24px,6.4vw,32px)">O vosso sorteio</h2><p class="sub">É isto que vos saiu. Vão criar a campanha a partir daqui.</p>'+diceH(local.ent)+'<div class="wnav"><button class="btn" id="nx">Começar</button></div>');$('#nx').onclick=()=>{local.st=1;VIEWS.deliver.render();scrollTo(0,0)};return}
   const cx=(s.ctx||[]).filter(k=>String(local.ent[k]||'').trim());
   setMain(head()+dots+'<p class="sub" style="font-weight:700">Passo '+(i+1-off)+' de '+(S_.length-off)+'</p><h2 style="font-size:clamp(24px,6.4vw,32px)">'+esc(s.t)+'</h2>'+(cx.length?'<div class="wctx">'+cx.map(k=>'<div><small>'+DLAB[k]+'</small><b>'+esc(local.ent[k])+'</b></div>').join('')+'</div>':'')+'<p class="sub">'+esc(s.s)+'</p><div>'+s.f.map((f,j)=>{const v=esc(local.ent[f.k]||'');
-    return '<label class="wl">'+(s.spine?'<em>'+(j+1)+'</em>':'')+esc(f.l)+'</label>'+(f.opts?'<div class="wopts">'+wkOpts(f).map(o=>'<button class="wop'+(local.ent[f.k]===o?' sel':'')+'" data-o="'+f.k+'">'+esc(o)+'</button>').join('')+'</div>':'')+
-     (f.ta||s.spine?'<textarea class="ta" data-k="'+f.k+'" maxlength="'+(s.spine?220:500)+'" placeholder="'+esc(s.spine?f.ph:'Ex.: '+f.ph)+'" style="min-height:'+(s.spine?64:96)+'px">'+v+'</textarea>':'<input class="fi" data-k="'+f.k+'" maxlength="'+(s.spine?220:160)+'" placeholder="'+esc(s.spine?f.ph:'Ex.: '+f.ph)+'" value="'+v+'">')+(f.chk?'<div class="chips" id="ck-'+f.k+'" style="margin-top:8px"></div>':'')}).join('')+'</div><div class="wnav">'+(i?'<button class="btn ghost" id="bk">Anterior</button>':'')+'<button class="btn" id="nx">'+(i<S_.length-1?'Seguinte':'Rever')+'</button></div>');
+    return (f.tag?'<div class="wtag">'+esc(f.tag)+'</div>':'')+'<label class="wl"'+(f.tag?' style="margin-top:4px"':'')+'>'+(s.spine||s.story?'<em>'+(j+1)+'</em>':'')+esc(f.l)+'</label>'+(f.opts?'<div class="wopts">'+wkOpts(f).map(o=>'<button class="wop'+(local.ent[f.k]===o?' sel':'')+'" data-o="'+f.k+'">'+esc(o)+'</button>').join('')+'</div>':'')+
+     (f.ta||s.spine||s.story?'<textarea class="ta" data-k="'+f.k+'" maxlength="'+(s.spine||s.story?240:500)+'" placeholder="'+esc(s.spine||s.story?f.ph:'Ex.: '+f.ph)+'" style="min-height:'+(s.spine||s.story?64:96)+'px">'+v+'</textarea>':'<input class="fi" data-k="'+f.k+'" maxlength="'+(s.spine?220:160)+'" placeholder="'+esc(s.spine?f.ph:'Ex.: '+f.ph)+'" value="'+v+'">')+(f.chk?'<div class="chips" id="ck-'+f.k+'" style="margin-top:8px"></div>':'')}).join('')+'</div><div class="wnav">'+(i?'<button class="btn ghost" id="bk">Anterior</button>':'')+'<button class="btn" id="nx">'+(i<S_.length-1?'Seguinte':'Rever')+'</button></div>');
   const chk=k=>{const el=$('#ck-'+k),f=s.f.find(x=>x.k===k);if(!el||!f)return;const t=local.ent[k]||'';el.innerHTML=t.trim()?chipH(f.chk==='smart'?smartCheck(t):hookCheck(t)):''};
   main.querySelectorAll('[data-k]').forEach(el=>{chk(el.dataset.k);el.oninput=()=>{local.ent[el.dataset.k]=el.value;chk(el.dataset.k);wkSave();if(el.dataset.k in {marca:1,heroi:1,conflito:1,canal:1})main.querySelectorAll('[data-o="'+el.dataset.k+'"]').forEach(b=>b.classList.toggle('sel',b.textContent===el.value))}});
   main.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{const k=b.dataset.o;local.ent[k]=b.textContent;if(k==='marca'){wkSave();const y=scrollY;VIEWS.deliver.render();scrollTo(0,y);return}const inp=main.querySelector('[data-k="'+k+'"]');if(inp)inp.value=b.textContent;main.querySelectorAll('[data-o="'+k+'"]').forEach(x=>x.classList.toggle('sel',x===b));vib();wkSave()});
@@ -126,7 +138,7 @@ team:{render(){const t=me&&me.team;
 rank:{render(){const ps=Object.keys(players).map(k=>({id:k,c:players[k].color,t:Object.values(players[k].pts||{}).reduce((a,b)=>a+(+b||0),0)})).sort((a,b)=>b.t-a.t);const i=ps.findIndex(p=>p.id===pid);
   const rv=act.phase==='rev';setMain(head()+'<div class="center rise"><div class="bigdot" style="background:'+(me?me.color:'var(--violet)')+'"></div><h2>'+(rv&&i>=0?(i+1)+'.º lugar':'Olha para o ecrã')+'</h2><p class="sub">'+(i>=0?ps[i].t+' pontos'+(rv?' · de '+ps.length:''):'')+'</p></div>')},
  update(){VIEWS.rank.render()}},
-lobby:{render(){if(window.__WK&&window.DICE&&window.DICE.marca){setMain(head()+'<div class="center rise" style="flex:none;padding-top:6px"><h2>O vosso sorteio</h2><p class="sub">É com isto que vão trabalhar. No próximo passo começam a preencher.</p></div>'+diceH(window.DICE));return}setMain('<div class="center rise"><div class="bigdot" style="background:'+(me?me.color:'var(--violet)')+'"></div><h2>Estás dentro'+(me?', '+esc(me.name):'')+'</h2><p class="sub">Olha para o ecrã. A próxima atividade aparece aqui sozinha.</p></div>')}},
+lobby:{render(){if(window.__WK&&act.id==='wsala'&&window.DICE&&window.DICE.marca){setMain(head()+'<div class="center rise" style="flex:none;padding-top:6px"><h2>O vosso sorteio</h2><p class="sub">É com isto que vão trabalhar. No próximo passo começam a preencher.</p></div>'+diceH(window.DICE));return}setMain('<div class="center rise"><div class="bigdot" style="background:'+(me?me.color:'var(--violet)')+'"></div><h2>Estás dentro'+(me?', '+esc(me.name):'')+'</h2><p class="sub">Olha para o ecrã. A próxima atividade aparece aqui sozinha.</p></div>')}},
 
 cloud:{render(){setMain(head()+'<h2>'+esc(D().q)+'</h2><div class="join" style="margin-top:0"><input id="w" maxlength="24" placeholder="Escreve aqui"><button class="btn" id="sw">Enviar</button></div><div class="chips" id="mine"></div><p class="sub" id="lim"></p>');
   const send=()=>{const v=$('#w').value.trim();if(!v)return;if(isBad(v)){$('#lim').textContent='Isso não é permitido.';$('#w').value='';vib(40);return}const mine=(ans[pid]&&ans[pid].w)?Object.keys(ans[pid].w).length:0;if(mine>=3)return;STORE.set(P+'/ans/'+curKey+'/'+pid+'/w/'+uid(),v.slice(0,24));$('#w').value='';vib()};
@@ -202,6 +214,7 @@ quiz:{render(){const QS=QSETS[act.id]||[],Q=QS[act.idx];
   }else{setMain('<div class="center"><h2>Fim</h2><p class="sub">Vê o ranking no ecrã.</p></div>')}},
  update(){if(act.phase!=='q')return;const a=ans[pid];document.querySelectorAll('.opt').forEach(b=>{const s=a&&+b.dataset.i===a.c;b.classList.toggle('sel',!!s);b.classList.toggle('dim',!!a&&!s)});const s=$('#st');if(s)s.textContent=a?'Resposta enviada. Espera pelos outros…':''}}
 };
+VIEWS.story=VIEWS.deliver;
 
 function paint(){const cur=act.cur,v=local.rv&&local.rv[cur];if(!v)return;main.querySelectorAll('.rrow').forEach(r=>{const x=v[+r.dataset.i];r.querySelectorAll('.rn').forEach(b=>b.classList.toggle('sel',+b.dataset.n===x))})}
 

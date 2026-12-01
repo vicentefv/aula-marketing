@@ -112,6 +112,26 @@ window.ACT={
   crit:[['Persona','Percebe-se quem é e que problema tem.'],['Objetivo e KPI','Tem número, prazo e um KPI que o mede.'],['História','Há conflito e a persona muda no fim.'],['Gancho','Pararia o scroll.'],['Canal e peça','A peça respeita o canal e acaba com um pedido.'],['Originalidade','Foge ao cliché.']],
   rub:[['Só nome ou idade','Tem um problema','Problema concreto e onde está online'],['Vago','Tem número ou prazo','Número, prazo e KPI que mede o objetivo'],['Lista de factos','Tem conflito','Conflito, viragem e mudança no fim'],['Genérico','Desperta curiosidade','Pararia o scroll'],['Peça vaga ou fora do canal','Peça descrita e adequada','Respeita o formato e pede uma ação ligada ao objetivo'],['Cliché','Tem um pormenor próprio','Só esta marca podia contar isto']]},
  resultado:{wk:true,type:'result',t:'Resultado do workshop'},
+ /* depois do workshop: a mesma metodologia aplicada ao trabalho de cada grupo (a versão deles da City School 2030) */
+ tsala:{wk:true,type:'lobby'},
+ historia:{wk:true,type:'story',path:'hist',t:'A história do vosso trabalho',sentT:'História enviada',sentS:'Guardem-na: é o esqueleto do vosso trabalho. Podem corrigir até ao fim da aula.',steps:[
+  {t:'A empresa',s:'A empresa que o vosso grupo escolheu para o trabalho.',f:[
+   {k:'emp',l:'Nome da empresa',ph:'City School'},
+   {k:'faz',l:'O que faz, numa frase',ph:'Escola de línguas com três polos.'},
+   {k:'trunfo',l:'O que já faz bem (o trunfo)',ph:'50 anos de confiança e professores certificados.',ta:1}]},
+  {t:'O herói',s:'O herói não é a empresa: é o cliente. A empresa é quem o ajuda.',f:[
+   {k:'pnome',l:'Quem é o cliente? Nome e idade',ph:'Rita, 34 anos'},
+   {k:'precisa',l:'O que precisa da empresa?',ph:'Inglês para as reuniões no trabalho.',ta:1}]},
+  {t:'A história do trabalho',s:'Uma frase em cada linha. Cada linha é uma parte do vosso trabalho.',story:1,ctx:['emp','pnome'],f:[
+   {k:'h1',l:'Era uma vez…',tag:'Parte 01 · A empresa e o cliente',ph:'o cliente e a empresa onde vai'},
+   {k:'h2',l:'Todos os dias…',tag:'Parte 02 · Como é hoje',ph:'como o cliente usa a empresa hoje'},
+   {k:'h3',l:'Até que um dia…',tag:'Parte 02 · O que mudou no mercado',ph:'a concorrência ou a mudança que apareceu'},
+   {k:'h4',l:'Por causa disso…',tag:'Parte 02 · O problema',ph:'o que falta à empresa hoje'},
+   {k:'h5',l:'Até que finalmente…',tag:'Parte 03 · A vossa solução digital',ph:'o que a empresa passa a fazer'},
+   {k:'h6',l:'E desde então…',tag:'Parte 04 · O resultado',ph:'como fica a vida do cliente'}]},
+  {t:'A frase e o número',s:'O que fica na cabeça de quem vos ouve e como vão provar que resultou.',f:[
+   {k:'frase',l:'A frase que resume o trabalho',ph:'De aulas para percursos.'},
+   {k:'kpi',l:'Que número vai provar que resultou?',ph:'Alunos que renovam o curso, medido todos os trimestres.',ta:1}]}]},
 
  votacao:{wk:true,type:'rate',t:'Votação dos pitches',pitch:120,
   crit:[['História','Prendeu-nos do início ao fim.'],['Gancho e peça','Parávamos o scroll para ver.'],['Apresentação','Clara e convincente.']]}

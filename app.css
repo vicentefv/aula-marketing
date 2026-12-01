@@ -232,3 +232,8 @@ h2 .hq{width:26px;height:26px;font-size:15px;vertical-align:4px}
 .wg-n{font-size:.78rem;color:var(--mut);padding:2px 4px 0}
 textarea.wbig{min-height:320px;line-height:1.5}
 .wcount{text-align:right;margin-top:4px;font-size:.8rem}
+.wgi{border-radius:12px;background:var(--bg3);border:1px solid transparent}
+.wgi .wg{width:100%;background:none}
+.wgi.open{border-color:rgba(46,224,138,.5)}
+.wg-x{display:none;padding:0 12px 12px 42px;font-size:.88rem;line-height:1.45;color:var(--ink)}
+.wgi.open .wg-x{display:block}

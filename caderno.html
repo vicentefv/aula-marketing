@@ -5,7 +5,7 @@
 <title>O nosso projeto</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=20261201j">
+<link rel="stylesheet" href="app.css?v=20261201k">
 <style>
 body{overflow-y:auto}
 .cw{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:32px 24px 80px}
@@ -36,9 +36,9 @@ body{overflow-y:auto}
 <div class="cw" id="cw"><p class="sub">A abrir o projeto…</p></div>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
-<script src="config.js?v=20261201j"></script>
-<script src="store.js?v=20261201j"></script>
-<script src="activities.js?v=20261201j"></script>
+<script src="config.js?v=20261201k"></script>
+<script src="store.js?v=20261201k"></script>
+<script src="activities.js?v=20261201k"></script>
 <script>
 /* Caderno do grupo no computador: o mesmo projeto do telemóvel do responsável, sempre atualizado, para continuar a escrever e transferir em .txt */
 (()=>{
@@ -54,7 +54,7 @@ const save=()=>{clearTimeout(tmr);tmr=setTimeout(()=>{const o={};Object.keys(dir
  Promise.all(ps).then(()=>msg('Guardado às '+new Date().toLocaleTimeString('pt-PT',{hour:'2-digit',minute:'2-digit'})+'. Aparece também no telemóvel.')).catch(()=>msg('Não foi possível guardar. Verifiquem a internet.'))},600)};
 function render(){let pt='',pn=0;
  W.innerHTML='<header><div><div class="tag">'+esc(d.t)+'</div><h1>'+esc(nm||'O nosso projeto')+'</h1></div></header>'+
-  '<div class="bar"><button class="btn" id="dw">⬇ Transferir em Word</button><button class="btn ghost" id="dl">⬇ .txt</button><label class="btn ghost" for="ul">⬆ Abrir um .txt<input type="file" id="ul" accept=".txt,text/plain" hidden></label><span class="st" id="st">Tudo o que escrevem aqui fica guardado e aparece no telemóvel do responsável.</span></div>'+
+  '<div class="bar"><button class="btn" id="dw">⬇ Transferir em Word</button><span class="st" id="st">Tudo o que escrevem aqui fica guardado e aparece no telemóvel do responsável.</span></div>'+
   d.steps.map((s,i)=>{const hd=s.part&&s.part!==pt?(pt=s.part,pn++,'<div class="part"><b>'+pn+'</b>'+esc(s.part.replace(/^Parte \d · /,''))+'</div>'):'';
    const two=s.f.length>=4&&!s.f.some(x=>x.big);
    return hd+'<section class="stp"><h2>'+(i+1)+'. '+esc(s.t)+hq(s.h)+'</h2><p>'+esc(s.s||'')+'</p>'+(s.guide?'<details><summary>'+esc(s.gh||'As etapas da Story Spine')+'</summary><ul>'+s.guide.map(g=>'<li><b>'+esc(g[0])+'</b> '+esc(g[2]||g[1])+'</li>').join('')+'</ul></details>':'')+
@@ -62,9 +62,7 @@ function render(){let pt='',pn=0;
   '<p class="msg" id="msg"></p>';
  W.querySelectorAll('textarea').forEach(t=>{fit(t);t.oninput=()=>{ent[t.dataset.k]=t.value;dirty[t.dataset.k]=1;fit(t);msg('A guardar…');save()}});
  $('#dw').onclick=()=>{const fn=('Projeto - '+(String(ent.emp||'').trim()||nm||'grupo')).replace(/[\\/:*?"<>|]+/g,'')+'.docx',u=URL.createObjectURL(PJ.docx(d,ent,nm)),a=document.createElement('a');a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);msg('Documento Word transferido: '+fn)};
- $('#dl').onclick=()=>{const fn=('Projeto - '+(nm||'grupo')).replace(/[\\/:*?"<>|]+/g,'')+'.txt',u=URL.createObjectURL(new Blob(['﻿'+PJ.txt(d,ent,nm)],{type:'text/plain;charset=utf-8'})),a=document.createElement('a');a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);msg('Ficheiro transferido: '+fn)};
- $('#ul').onchange=e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const v=PJ.parse(d,r.result),ks=Object.keys(v);if(!ks.length){msg('Este ficheiro não é o do projeto (ou as linhas com dois pontos foram apagadas).');return}
-  ks.forEach(k=>{ent[k]=v[k];dirty[k]=1});render();save();msg('Ficheiro aberto: '+ks.length+' campos carregados.')};r.readAsText(f,'utf-8')}}
+}
 const fit=t=>{t.style.height='auto';t.style.height=Math.max(t.classList.contains('big')?280:52,t.scrollHeight+4)+'px'};
 /* o que o telemóvel escreve aparece aqui (sem mexer no campo onde estão a escrever) */
 const apply=v=>{v=v||{};const a=document.activeElement;FL.forEach(x=>{if(dirty[x.k])return;const nv=v[x.k]||'';if((ent[x.k]||'')===nv)return;ent[x.k]=nv;const t=W.querySelector('textarea[data-k="'+x.k+'"]');if(t&&t!==a){t.value=nv;fit(t)}})};

@@ -104,15 +104,9 @@ function boardGen(f,d){f=f||{};const e=k=>String(f[k]||'').trim()?esc(String(f[k
   return hd+'<div class="wb-c"><small>'+esc(s.t)+'</small>'+s.f.map(x=>s.f.length>1?'<p style="margin-top:6px"><b style="font-size:.82rem;color:var(--mut)">'+esc(x.l)+'</b><br>'+e(x.k)+'</p>':'<p style="white-space:pre-line">'+e(x.k)+'</p>').join('')+'</div>'}).join('')+'</div>'}
 const projTxt=(d,f,nm)=>PJ.txt(d,f,nm);
 const cadernoURL=()=>location.href.replace(/jogar\.html.*$/,'')+'caderno.html?c='+C+'&g='+pid;
-const dlBtn=()=>'<div class="wtools"><button class="btn wdl" id="dw">⬇ Transferir em Word</button><div class="wrow"><button class="btn ghost wdl" id="dl">⬇ .txt</button><label class="btn ghost wdl" for="ul">⬆ Abrir .txt<input type="file" id="ul" accept=".txt,text/plain" hidden></label></div><button class="btn ghost wdl" id="pc">💻 Continuar no computador</button><p class="sub" id="dlm" style="text-align:center;font-size:.8rem"></p></div>';
-function wireDl(d,nm){const b=$('#dl');if(!b)return;const msg=t=>{const m=$('#dlm');if(m)m.textContent=t};
+const dlBtn=()=>'<div class="wtools"><button class="btn wdl" id="dw">⬇ Transferir em Word</button><button class="btn ghost wdl" id="pc">💻 Continuar no computador</button><p class="sub" id="dlm" style="text-align:center;font-size:.8rem"></p></div>';
+function wireDl(d,nm){const b=$('#dw');if(!b)return;const msg=t=>{const m=$('#dlm');if(m)m.textContent=t};
  const dw=$('#dw');if(dw)dw.onclick=()=>{try{const fn=('Projeto - '+(String(local.ent.emp||'').trim()||nm||'grupo')).replace(/[\\/:*?"<>|]+/g,'')+'.docx',u=URL.createObjectURL(PJ.docx(d,local.ent,nm)),a=document.createElement('a');a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);msg('Documento Word transferido: '+fn+'. Se continuarem a escrever aqui, transfiram outra vez.');vib(20)}catch(e){msg('Não deu para criar o Word neste telemóvel. Usem o .txt ou continuem no computador.')}};
- b.onclick=()=>{const t=projTxt(d,local.ent,nm),fn=('Projeto - '+(nm||'grupo')).replace(/[\\/:*?"<>|]+/g,'')+'.txt';
-  try{const u=URL.createObjectURL(new Blob(['﻿'+t],{type:'text/plain;charset=utf-8'})),a=document.createElement('a');a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);msg('Ficheiro transferido: '+fn+'. Se continuarem a escrever, transfiram outra vez para ter a versão nova.');vib(20)}
-  catch(e){copyT(t);msg('Não deu para transferir aqui: o texto foi copiado. Colem-no nas notas.')}};
- const ul=$('#ul');if(ul)ul.onchange=()=>{const fl=ul.files&&ul.files[0];if(!fl)return;const r=new FileReader();r.onload=()=>{const v=PJ.parse(d,r.result),ks=Object.keys(v);
-  if(!ks.length){msg('Este ficheiro não é o do projeto (ou as linhas com dois pontos foram apagadas).');vib(40);return}
-  ks.forEach(k=>{local.ent[k]=v[k];(local.dirty=local.dirty||{})[k]=1});wkSave(true);const y=scrollY;rerender();scrollTo(0,y);msg('Ficheiro aberto: '+ks.length+' campos carregados.');vib(20)};r.readAsText(fl,'utf-8')};
  const pc=$('#pc');if(pc)pc.onclick=()=>{const u=cadernoURL();
   if(navigator.share){navigator.share({title:'O nosso projeto',text:'Abram no computador para continuar o projeto:',url:u}).catch(()=>{})}
   else copyT(u);

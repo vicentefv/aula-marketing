@@ -384,6 +384,7 @@ mark.s::after{content:attr(data-n);display:inline-block;vertical-align:top;font:
 .lv-rn .f{background:color-mix(in srgb,var(--acc) 16%,transparent);box-shadow:inset 0 0 0 2px var(--acc)}
 .lv-rn .f b.lv-rv{color:var(--acc)}
 .lv-rv{animation:lvpop .5s cubic-bezier(.2,1.4,.4,1) both}
+.lv-rg.pj{grid-template-columns:repeat(auto-fit,minmax(520px,1fr))}.lv-rg.pj .lv-rn{gap:8px}.lv-rg.pj .lv-rn>div{padding:10px 12px}.lv-rg.pj .lv-rn small{font-size:14px;letter-spacing:0;text-transform:none;font-weight:700;white-space:nowrap}.lv-rg.pj .lv-rn b{font-size:40px}
 .wf{background:color-mix(in srgb,var(--fg) 14%,transparent);border-radius:8px}
 .il-f{width:100%;height:100%;border-radius:50%;background:var(--card);border:3px solid var(--cardb);display:flex;align-items:center;justify-content:center;text-align:center;animation:ilf 3.4s ease-in-out infinite alternate;transition:border-color .5s,background .5s}
 @keyframes ilf{from{transform:translateY(-10px)}to{transform:translateY(12px)}}
@@ -4935,7 +4936,7 @@ const LSG=k=>{try{return localStorage.getItem(k)}catch(e){return null}},LSS=(k,v
 const ALPHA='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const H=s=>esc(s);
-let ENT={},EV={},VR={},HIST={},PROJ={};let db=null,mode='idle',off=0,C=null,P=null,players={},act={id:'lobby',key:'lobby',phase:'in'},ans={},vt={},curKey=null,unA=null,unV=null,cto=null,listening=false;
+let ENT={},EV={},VR={},HIST={},PROJ={},PVOTE={};let db=null,mode='idle',off=0,C=null,P=null,players={},act={id:'lobby',key:'lobby',phase:'in'},ans={},vt={},curKey=null,unA=null,unV=null,cto=null,listening=false;
 let M=null;const OFF={};
 const now=()=>Date.now()+off;
 const online=()=>mode==='online';
@@ -4969,11 +4970,11 @@ async function ensureRoom(){
 async function newRoom(wk){let c,t=0,ex;do{c=Array.from({length:4},()=>ALPHA[Math.floor(Math.random()*ALPHA.length)]).join('');ex=(await db.ref('rooms/'+c+'/created').get()).val();t++}while(ex&&t<8);
  await db.ref('rooms/'+c).set({created:firebase.database.ServerValue.TIMESTAMP,act:{id:'lobby',key:'lobby',phase:'in'}});if(!wk)LSS('deck-room',c);return c}
 function use(c){
- if(P){['players','act','entrega','eval','vres','hist','proj'].forEach(x=>db.ref(P+'/'+x).off())}ENT={};EV={};VR={};HIST={};PROJ={};
+ if(P){['players','act','entrega','eval','vres','hist','proj','pvote'].forEach(x=>db.ref(P+'/'+x).off())}ENT={};EV={};VR={};HIST={};PROJ={};PVOTE={};
  C=c;P='rooms/'+c;curKey=null;
  db.ref(P+'/players').on('value',s=>{players=cleanP(s.val()||{});refresh()});
  db.ref(P+'/act').on('value',s=>{act=s.val()||{id:'lobby',key:'lobby',phase:'in'};subs();refresh()});
- db.ref(P+'/entrega').on('value',s=>{ENT=s.val()||{};refresh()});db.ref(P+'/eval').on('value',s=>{EV=s.val()||{};refresh()});db.ref(P+'/vres').on('value',s=>{VR=s.val()||{};refresh()});db.ref(P+'/hist').on('value',s=>{HIST=s.val()||{};refresh()});db.ref(P+'/proj').on('value',s=>{PROJ=s.val()||{};refresh()});
+ db.ref(P+'/entrega').on('value',s=>{ENT=s.val()||{};refresh()});db.ref(P+'/eval').on('value',s=>{EV=s.val()||{};refresh()});db.ref(P+'/vres').on('value',s=>{VR=s.val()||{};refresh()});db.ref(P+'/hist').on('value',s=>{HIST=s.val()||{};refresh()});db.ref(P+'/proj').on('value',s=>{PROJ=s.val()||{};refresh()});db.ref(P+'/pvote').on('value',s=>{PVOTE=s.val()||{};refresh()});
 }
 function subs(){if(act.key===curKey)return;curKey=act.key;ans={};vt={};if(unA)unA();if(unV)unV();
  const ra=db.ref(P+'/ans/'+curKey),rv=db.ref(P+'/vt/'+curKey);
@@ -5105,11 +5106,21 @@ const pjN=f=>pjD().steps.flatMap(s=>s.f).filter(x=>String((f||{})[x.k]||'').trim
 const pjH=f=>{const g=k=>String(f[k]||'').trim(),t=k=>g(k)?H(g(k)):'<span class="mut">—</span>';
  return `<div class="lv-pj"><div class="lv-pjl"><div class="lv-wbc"><small>A empresa</small><b>${t('emp')}</b><p>${t('faz')}</p><small>O gap</small><p>${t('gap')}</p></div><div class="lv-wbc"><small>A solução</small><p>${t('solucao')}</p><small>As tecnologias</small><p>${t('tecs')}</p></div><div class="lv-wbc"><small>O roadmap</small><p>1 · ${t('r1')}<br>2 · ${t('r2')}<br>3 · ${t('r3')}</p></div></div>
  <div class="lv-pjr"><div class="lv-wbc lv-pjq"><small>O gancho</small><q>${t('gancho')}</q></div><div class="lv-wbc"><small>O herói: ${t('pnome')}</small><div class="lv-wbt" style="margin-top:6px;max-height:190px;overflow:auto">${g('hist')?H(g('hist')):'—'}</div></div><div class="lv-pj2"><div class="lv-wbc"><small>A frase que fica</small><q>${t('frase')}</q></div><div class="lv-wbc"><small>O que prometem</small><p>${t('prova')}</p></div></div></div></div>`};
+const PJCR=['A ideia','A história','A apresentação'];
+const pjRes=()=>teams().map(p=>{const vs=Object.keys(PVOTE).filter(v=>v!==p.id&&PVOTE[v]&&PVOTE[v][p.id]).map(v=>PVOTE[v][p.id]);
+ const cr=PJCR.map((_,i)=>{const xs=vs.map(a=>+a[i]).filter(x=>x>=1);return xs.length?xs.reduce((a,b)=>a+b,0)/xs.length:null}),ok=cr.filter(x=>x!=null);
+ return {p,cr,n:vs.filter(a=>PJCR.every((_,i)=>+a[i]>=1)).length,tot:ok.length?ok.reduce((a,b)=>a+b,0)/ok.length:null}}).sort((a,b)=>tnm(a.p).localeCompare(tnm(b.p)));
+const pjVoted=id=>{const t=teams().filter(p=>p.id!==id),v=PVOTE[id]||{};return [t.filter(p=>v[p.id]&&PJCR.every((_,i)=>+v[p.id][i]>=1)).length,t.length]};
 V.proj={
- body(){if(!online())return offMsg();const t=teams(),N=pjD().steps.flatMap(s=>s.f).length;
+ body(){if(!online())return offMsg();const t=teams(),N=pjD().steps.flatMap(s=>s.f).length,ph=act.phase;
+  if(ph==='res'){const R=pjRes();return `<div class="lv-rg pj">${R.map((r,i)=>`<div class="card lv-rc"><div class="lv-nm">${dot(r.p.color)}${H(tnm(r.p))}<span class="mut" style="margin-left:auto;font-size:18px">${r.n} ${r.n===1?'voto':'votos'}</span></div><div class="lv-rn" style="grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.1fr)">${PJCR.map((c,j)=>`<div><small>${c.replace(/^A (.)/,(m,x)=>x.toUpperCase())}</small><b class="lv-rv" style="animation-delay:${(i*4+j)*.1}s">${r.cr[j]!=null?f1(r.cr[j]):'–'}</b></div>`).join('')}<div class="f"><small>Média</small><b class="lv-rv" style="animation-delay:${(i*4+3)*.1}s">${r.tot!=null?f1(r.tot):'–'}</b></div></div></div>`).join('')||'<p class="lead mut">Ainda não há grupos.</p>'}</div><p class="mut" style="margin-top:16px;font-size:22px">Média dos votos dos outros grupos, de 1 a 5. Sem vencedores: os grupos estão por ordem alfabética.</p>`}
+  if(ph==='vote')return `<p class="lead" style="margin-bottom:22px">Votação aberta. Cada grupo apresenta com o que tem no telemóvel e vota nos outros, de 1 a 5.</p><div class="lv-tiles">${t.map(p=>{const [a,b]=pjVoted(p.id),ok=b&&a>=b;return `<div class="card lv-tile${ok?' win':''}"><div class="lv-nm">${dot(p.color)}${H(tnm(p))}<span style="margin-left:auto;font-size:22px" class="${ok?'':'mut'}">${ok?'Votou ✓':a?'A votar':'Por votar'}</span></div>${bar(b?Math.round(a/b*100):0,ok)}<div class="mut" style="font-size:20px">Votou em ${a} de ${b} grupos</div></div>`}).join('')||'<p class="lead mut">Ainda nenhum grupo entrou na sala.</p>'}</div>`;
   return `<p class="lead" style="margin-bottom:22px">O progresso de cada grupo, campo a campo. O que escrevem fica no telemóvel do responsável.</p><div class="lv-tiles">${t.map(p=>{const s=!!pjF(p.id),k=pjN(pjDr(p.id));return `<div class="card lv-tile${s?' win':''}"><div class="lv-nm">${dot(p.color)}${H(tnm(p))}<span style="margin-left:auto;font-size:22px" class="${s?'':'mut'}">${s?'Guardado ✓':k?'A preencher':'Por começar'}</span></div>${bar(Math.round(k/N*100),s)}<div class="mut" style="font-size:20px">${k} de ${N} campos</div></div>`}).join('')||'<p class="lead mut">Ainda nenhum grupo entrou na sala.</p>'}</div>`},
  wire(){},
- ctl(){return online()?[]:mode==='offline'?offCtl():[]}
+ ctl(){if(!online())return mode==='offline'?offCtl():[];const ph=act.phase;
+  if(ph==='res')return [{t:'Voltar à votação',f:()=>patch({phase:'vote'})}];
+  if(ph==='vote')return [{t:'Fechar a votação e ver os resultados',p:1,f:()=>patch({phase:'res'})},{t:'Reabrir os trabalhos',f:()=>patch({phase:'in'})}];
+  return [{t:'Parar os trabalhos e abrir a votação',p:1,f:()=>patch({phase:'vote',t0:TS()})}]}
 };
 V.story={
  body(){if(!online())return offMsg();const t=teams(),N=hsFields().length,sel=act.sel&&players[act.sel]?Object.assign({id:act.sel},players[act.sel]):null;
@@ -5726,7 +5737,7 @@ S('at-guia','ink','Atividade','O que vão preencher',FA2,`
  ${AP2.map((e,i)=>{const x=1300+i*200;return `<div data-a="pop" data-at="${(1.6+i*.15).toFixed(2)}" style="position:absolute;left:${x-80}px;top:375px;width:160px;height:160px;border-radius:50%;background:var(--acc);display:flex;align-items:center;justify-content:center">${svgI(IC[e[0]],80,'var(--pc,#06120B)',5,(1.8+i*.15).toFixed(2),'.8')}</div><div data-a="up" data-at="${(1.9+i*.15).toFixed(2)}" class="t3" style="position:absolute;left:${x-110}px;top:560px;width:220px;text-align:center;font-size:32px;line-height:1.1">${e[1]}</div>`}).join('')}
  <div data-a="up" data-at="2.3" style="${abs(128,760,'width:1664px;text-align:center')}">${big('Como na minha atividade: o herói é o <span class="acc">cliente.</span>','font-size:50px')}<div class="lead mut" style="font-size:30px;margin-top:16px">Cada termo técnico tem um «?» no telemóvel. A qualquer momento, transferem tudo em Word.</div></div>`,
  {init:()=>{try{LV.cue('projeto')}catch(e){}}});
-liveS('live-proj','projeto','Atividade',FA2,'Atividade · Progresso','O progresso dos grupos','Quanto cada grupo já preencheu.');
+liveS('live-proj','projeto','Atividade',FA2,'Atividade · Grupos','Os grupos','Progresso, apresentações e votação.');
 S('at-fim','cream','Atividade','Guardem o que fizeram',FA2,`
  ${eb('Antes de saírem')}${ti('Guardem o que fizeram')}
  <div data-a="pop" data-at=".2" style="${abs(1420,250,'width:340px;height:680px;border-radius:50px;border:14px solid color-mix(in srgb,var(--fg) 85%,transparent);background:var(--card);overflow:hidden;padding:60px 30px 30px;display:flex;flex-direction:column;gap:16px')}"><div class="wf" style="width:60%;height:20px"></div>${[0,1,2,3].map(()=>`<div class="wf" style="width:100%;height:64px;border-radius:16px"></div>`).join('')}<div class="at-dl" style="margin-top:auto;height:70px;border-radius:35px;border:3px dashed var(--acc);display:flex;align-items:center;justify-content:center;font:700 22px 'DM Sans';color:var(--acc)">⬇ Transferir em Word</div></div>
@@ -6093,7 +6104,7 @@ Object.assign(N2,{
 'tr-heroi':'O princípio que vão usar na Parte 2: o herói não é a empresa, é o cliente; a empresa é o mentor que o ajuda.',
 'live-tsala':'O responsável de cada grupo do trabalho lê o QR e entra com o nome do grupo. Só um telemóvel por grupo.',
 'at-guia':'Ao chegar a este slide, o formulário abre no telemóvel dos responsáveis. Parte 1, estruturar a ideia: a empresa (o trunfo e o gap), para onde vai (a visão, a solução e as tecnologias), como se organiza (o que o cliente vê e os dados por trás) e como se faz (o roadmap em três passos e o KPI). Cada ecrã tem perguntas para pensar com dicas no +. Parte 2, vender a ideia: o herói (o cliente), a história e o pitch (gancho, frase que fica e o que prometem). Os termos técnicos têm um «?». Há sempre um botão para transferir tudo em Word, organizado por passos. Passa pelos grupos.',
-'live-proj':'O progresso de cada grupo: por começar, a preencher (com a barra) ou guardado. Não mostra o conteúdo do trabalho de nenhum grupo.',
+'live-proj':'Primeiro vês o progresso de cada grupo (por começar, a preencher, guardado). Quando quiseres, carrega em «Parar os trabalhos e abrir a votação»: os telemóveis deixam de editar e cada grupo vê o seu trabalho, com tudo o que preencheu, para apresentar a partir dele. Na outra aba do telemóvel votam nos outros grupos (1 a 5 em três critérios: a ideia, a história e a apresentação). No ecrã vês quem já votou. No fim, «Fechar a votação e ver os resultados» mostra a média de cada grupo, por ordem alfabética, sem vencedor. Se precisares, «Reabrir os trabalhos» volta ao preenchimento.',
 'at-fim':'Fecho: lembra-os de transferir o documento Word (o botão está em todos os ecrãs do telemóvel do responsável). O Word tem tudo o que preencheram, organizado pelas duas partes e pelos sete passos, com os títulos e as respostas. Também podem continuar no computador pelo link «Continuar no computador», que fica sincronizado com o telemóvel.'
 });
 Object.assign(N2,{

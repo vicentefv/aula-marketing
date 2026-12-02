@@ -112,6 +112,21 @@ function wireDl(d,nm){const b=$('#dw');if(!b)return;const msg=t=>{const m=$('#dl
   else copyT(u);
   msg('Link para o computador: '+u+' (enviem-no a vocês próprios).')}}
 
+/* projeto: votação. Os trabalhos fecham; cada grupo apresenta com o que preencheu e vota nos outros (1 a 5, três critérios) */
+const PJCR=['A ideia','A história','A apresentação'];
+function pjVote(d,BRD,nm){
+ const wd='<div class="wtools"><button class="btn wdl" id="dw">⬇ Transferir em Word</button><p class="sub" id="dlm" style="text-align:center;font-size:.8rem"></p></div>';
+ if(act.phase==='res'){setMain(head()+'<div class="center rise"><div class="bigdot" style="background:'+(me?me.color:'var(--violet)')+'"></div><h2>Resultados no ecrã</h2><p class="sub">Obrigado pelos votos.</p></div>'+wd);wireDl(d,nm);return}
+ const tab=local.pvt||'nosso',others=Object.keys(players).filter(k=>k!==pid&&players[k]);
+ if(!local.pvs){local.pvs=1;local.pv={};STORE.get(P+'/pvote/'+pid).then(v=>{local.pv=v||{};if(T()==='proj'&&act.phase==='vote'&&local.pvt==='votar')rerender()}).catch(()=>{})}
+ const full=k=>{const a=(local.pv||{})[k];return !!a&&PJCR.every((_,i)=>a[i]>=1)},done=others.filter(full).length;
+ const body=tab==='nosso'?'<p class="sub">É isto que vão apresentar.</p>'+BRD(local.ent)+wd
+  :'<p class="sub">Depois de ouvirem cada grupo, dêem uma nota de 1 a 5. Não votam em vocês.</p>'+(others.map(k=>{const a=(local.pv||{})[k]||[];return '<div class="card pv"><div class="pv-h">'+esc(players[k].team||players[k].name||'Grupo')+(full(k)?'<span class="pv-ok">✓</span>':'')+'</div>'+PJCR.map((c,i)=>'<div class="pv-r"><span>'+c+'</span><div class="pv-b">'+[1,2,3,4,5].map(n=>'<button class="pvn'+(a[i]===n?' on':'')+'" data-t="'+k+'" data-c="'+i+'" data-n="'+n+'">'+n+'</button>').join('')+'</div></div>').join('')+'</div>'}).join('')||'<p class="sub">Ainda não há outros grupos.</p>');
+ setMain(head()+'<div class="verdict ok pop"><b>Votação aberta</b><div class="sub" style="margin-top:6px">Os trabalhos fecharam. Apresentem com o que preencheram e votem nos outros grupos.</div></div><div class="pvtabs"><button class="'+(tab==='nosso'?'on':'')+'" data-tab="nosso">O nosso trabalho</button><button class="'+(tab==='votar'?'on':'')+'" data-tab="votar">Votar · '+done+'/'+others.length+'</button></div>'+body);
+ main.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{local.pvt=b.dataset.tab;rerender();scrollTo(0,0)});
+ main.querySelectorAll('.pvn').forEach(b=>b.onclick=()=>{const k=b.dataset.t,i=+b.dataset.c,n=+b.dataset.n,a=((local.pv||{})[k]||[0,0,0]).slice();a[i]=n;(local.pv=local.pv||{})[k]=a;try{STORE.set(P+'/pvote/'+pid+'/'+k,a)}catch(e){}vib(10);const y=scrollY;rerender();scrollTo(0,y)});
+ if($('#dw'))wireDl(d,nm)}
+
 /* ---------- vistas por tipo ---------- */
 const VIEWS={
 deliver:{render(){const d=D(),TM=Object.values(players).some(x=>x.team),dp=d.path||'entrega',isW=dp==='entrega',FL=d.steps.flatMap(s=>s.f),BRD=isW?boardP:dp==='hist'?boardHist:(f=>boardGen(f,d));local.dp=dp;local.fl=FL;
@@ -121,6 +136,7 @@ deliver:{render(){const d=D(),TM=Object.values(players).some(x=>x.team),dp=d.pat
   if(!local.ent)return;
   if(dp==='proj'&&!local.psub){local.psub=STORE.on(P+'/proj/'+pid+'/d',v=>{if(!v||!local.ent)return;let ch=0;FL.forEach(x=>{const k=x.k,a=document.activeElement;if((a&&a.dataset&&a.dataset.k===k)||(local.dirty&&local.dirty[k]))return;const nv=v[k]||'';if((local.ent[k]||'')!==nv){local.ent[k]=nv;ch=1}});
    if(!ch)return;main.querySelectorAll('[data-k]').forEach(el=>{if(el!==document.activeElement&&el.value!==(local.ent[el.dataset.k]||''))el.value=local.ent[el.dataset.k]||''});if(local.view==='board'){const y=scrollY;VIEWS.deliver.render();scrollTo(0,y)}})}
+  if(dp==='proj'&&(act.phase==='vote'||act.phase==='res')){pjVote(d,BRD,me&&(me.team||me.name)||'');return}
   const S_=(local.dice?[{intro:1,t:'O vosso sorteio',f:[]}]:[]).concat(d.steps.filter(s=>!(s.brief&&local.dice))),i=local.st||0,nm=me&&(me.team||me.name)||'';
   if(local.view==='board'){
    setMain(head()+'<div class="verdict ok pop"><b>'+esc(d.sentT||'Trabalho enviado')+'</b><div class="sub" style="margin-top:6px">'+esc(d.sentS||'É isto que vão apresentar. Podem corrigir até ao palco.')+'</div></div><h2 style="font-size:clamp(22px,6vw,30px)">'+esc(nm)+'</h2>'+BRD(local.ent)+(d.dl?dlBtn():isW?'':'<button class="btn" id="cp" style="width:100%">Copiar o texto</button><p class="sub" id="cpm" style="text-align:center"></p>')+'<button class="btn ghost" id="ed" style="width:100%">Corrigir</button>');wireDl(d,nm);

@@ -5,7 +5,7 @@
 <title>O nosso projeto</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=20261201k">
+<link rel="stylesheet" href="app.css?v=20261202a">
 <style>
 body{overflow-y:auto}
 .cw{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:32px 24px 80px}
@@ -36,9 +36,9 @@ body{overflow-y:auto}
 <div class="cw" id="cw"><p class="sub">A abrir o projeto…</p></div>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
-<script src="config.js?v=20261201k"></script>
-<script src="store.js?v=20261201k"></script>
-<script src="activities.js?v=20261201k"></script>
+<script src="config.js?v=20261202a"></script>
+<script src="store.js?v=20261202a"></script>
+<script src="activities.js?v=20261202a"></script>
 <script>
 /* Caderno do grupo no computador: o mesmo projeto do telemóvel do responsável, sempre atualizado, para continuar a escrever e transferir em .txt */
 (()=>{
@@ -46,7 +46,7 @@ const q=new URLSearchParams(location.search),C=(q.get('c')||'').toUpperCase().re
 const W=document.getElementById('cw'),$=s=>document.querySelector(s);
 if(!C||!G){W.innerHTML='<h1>Link incompleto</h1><p class="sub">Abram o link que aparece no telemóvel do responsável, em «Continuar no computador».</p>';return}
 const P='rooms/'+C,PATH=P+'/proj/'+G,d=ACT.projeto,FL=d.steps.flatMap(s=>s.f);
-let ent={},hasF=false,dirty={},tmr=null,nm='';
+let ent={},hasF=false,dirty={},tmr=null,nm='',lock=false;
 const hq=k=>k&&window.GLOSS&&GLOSS[k]?' <span class="hq" title="'+esc(GLOSS[k][0]+': '+GLOSS[k][1])+'">?</span>':'';
 const msg=t=>{const m=$('#st');if(m)m.textContent=t};
 const save=()=>{clearTimeout(tmr);tmr=setTimeout(()=>{const o={};Object.keys(dirty).forEach(k=>{const v=String(ent[k]||'').trim();o[k]=v?v.slice(0,4000):null});dirty={};if(!Object.keys(o).length)return;
@@ -60,14 +60,14 @@ function render(){let pt='',pn=0;
    return hd+'<section class="stp"><h2>'+(i+1)+'. '+esc(s.t)+hq(s.h)+'</h2><p>'+esc(s.s||'')+'</p>'+(s.guide?'<details><summary>'+esc(s.gh||'As etapas da Story Spine')+'</summary><ul>'+s.guide.map(g=>'<li><b>'+esc(g[0])+'</b> '+esc(g[2]||g[1])+'</li>').join('')+'</ul></details>':'')+
     '<div class="'+(two?'two':'')+'">'+s.f.map(x=>'<div><label>'+esc(x.l)+hq(x.h)+'</label><textarea data-k="'+x.k+'" class="'+(x.big?'big':'')+'" placeholder="'+esc(x.big?x.ph:'Ex.: '+x.ph)+'">'+esc(ent[x.k]||'')+'</textarea></div>').join('')+'</div></section>'}).join('')+
   '<p class="msg" id="msg"></p>';
- W.querySelectorAll('textarea').forEach(t=>{fit(t);t.oninput=()=>{ent[t.dataset.k]=t.value;dirty[t.dataset.k]=1;fit(t);msg('A guardar…');save()}});
+ W.querySelectorAll('textarea').forEach(t=>{fit(t);t.readOnly=lock;t.oninput=()=>{ent[t.dataset.k]=t.value;dirty[t.dataset.k]=1;fit(t);msg('A guardar…');save()}});
  $('#dw').onclick=()=>{const fn=('Projeto - '+(String(ent.emp||'').trim()||nm||'grupo')).replace(/[\\/:*?"<>|]+/g,'')+'.docx',u=URL.createObjectURL(PJ.docx(d,ent,nm)),a=document.createElement('a');a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);msg('Documento Word transferido: '+fn)};
 }
 const fit=t=>{t.style.height='auto';t.style.height=Math.max(t.classList.contains('big')?280:52,t.scrollHeight+4)+'px'};
 /* o que o telemóvel escreve aparece aqui (sem mexer no campo onde estão a escrever) */
 const apply=v=>{v=v||{};const a=document.activeElement;FL.forEach(x=>{if(dirty[x.k])return;const nv=v[x.k]||'';if((ent[x.k]||'')===nv)return;ent[x.k]=nv;const t=W.querySelector('textarea[data-k="'+x.k+'"]');if(t&&t!==a){t.value=nv;fit(t)}})};
 Promise.all([STORE.get(P+'/players/'+G),STORE.get(PATH)]).then(([pl,v])=>{nm=pl&&(pl.team||pl.name)||'';hasF=!!(v&&v.f);ent=Object.assign({},(v&&v.f)||{},(v&&v.d)||{});document.title=(nm?nm+' · ':'')+'O nosso projeto';render();
- STORE.on(PATH+'/d',apply);STORE.on(PATH+'/f',f=>{hasF=!!f})}).catch(()=>{W.innerHTML='<h1>Sem ligação</h1><p class="sub">Não foi possível abrir o projeto. Verifiquem a internet e voltem a abrir o link.</p>'});
+ STORE.on(PATH+'/d',apply);STORE.on(P+'/act',a=>{lock=!!(a&&a.id==='projeto'&&(a.phase==='vote'||a.phase==='res'));W.querySelectorAll('textarea').forEach(t=>t.readOnly=lock);msg(lock?'Os trabalhos estão fechados: é altura de apresentar. Podem transferir o Word.':'Tudo o que escrevem aqui fica guardado e aparece no telemóvel do responsável.')});STORE.on(PATH+'/f',f=>{hasF=!!f})}).catch(()=>{W.innerHTML='<h1>Sem ligação</h1><p class="sub">Não foi possível abrir o projeto. Verifiquem a internet e voltem a abrir o link.</p>'});
 })();
 </script>
 </body></html>

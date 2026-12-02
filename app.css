@@ -242,3 +242,14 @@ textarea.wbig{min-height:320px;line-height:1.5}
 .wtools{display:flex;flex-direction:column;gap:8px;margin-top:16px;padding-top:14px;border-top:1px dashed var(--line)}
 .wtools .btn{width:100%;margin:0;font-size:.92rem;padding:.75em 1em}
 .wrow{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pvtabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:14px 0 12px;padding:5px;border-radius:16px;background:var(--bg2);border:1px solid var(--line)}
+.pvtabs button{padding:.7em .5em;border-radius:12px;background:none;color:var(--ink);font-weight:700;font-size:.92rem}
+.pvtabs button.on{background:var(--coral);color:#06120B}
+.pv{padding:16px;margin-bottom:12px}
+.pv-h{font-family:'Syne';font-weight:800;font-size:1.15rem;display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.pv-ok{color:var(--coral)}
+.pv-r{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.pv-r>span{font-size:.85rem;font-weight:700;color:var(--mut)}
+.pv-b{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.pvn{height:44px;border-radius:12px;background:var(--bg3);border:1px solid var(--line);color:var(--ink);font-weight:800;font-size:1.05rem}
+.pvn.on{background:var(--coral);color:#06120B;border-color:var(--coral)}
